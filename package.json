@@ -1,5 +1,5 @@
 {
-  "name": "modelo",
+  "name": "ulysses-apoio-maritimo",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "build": "vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "validate:template": "node scripts/verify-template.mjs",
-    "check": "pnpm run typecheck && pnpm run validate:template && pnpm run build"
+    "validate:ulysses": "node scripts/verify-ulysses.mjs",
+    "check": "pnpm run typecheck && pnpm run build && pnpm run validate:ulysses"
   },
   "devDependencies": {
     "@types/node": "^25.3.3",
