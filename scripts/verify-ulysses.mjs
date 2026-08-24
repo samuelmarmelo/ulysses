@@ -15,9 +15,11 @@ const index = await readFile(resolve(root, "index.html"), "utf8");
 const content = await readFile(resolve(root, "assets/js/data/landing-content.ts"), "utf8").catch(() => "");
 const bundleFiles = await readFile(resolve(root, "dist/index.html"), "utf8").catch(() => "");
 const component = await readFile(resolve(root, "assets/js/components/landing.ts"), "utf8").catch(() => "");
+const heroSlider = await readFile(resolve(root, "assets/js/components/HeroFleetSlider.tsx"), "utf8").catch(() => "");
 const mainScript = await readFile(resolve(root, "assets/js/main.ts"), "utf8").catch(() => "");
 const styles = await readFile(resolve(root, "assets/css/style.css"), "utf8").catch(() => "");
 const assetManifest = await readFile(resolve(root, "public/img/ulysses/asset-manifest.json"), "utf8").catch(() => "");
+const packageJson = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 
 check(index.includes("Ulysses Apoio Marítimo"), "index: marca Ulysses ausente");
 check(index.includes("https://ulyssesapoiomaritmo.vercel.app/"), "index: URL canônica ausente");
@@ -40,18 +42,22 @@ check(component.includes('class="mobile-contact-bar"'), "mobile: barra de contat
 check(styles.includes(".mobile-contact-bar"), "mobile: estilos da barra de contato ausentes");
 check(styles.includes("aspect-ratio: 1.84 / 1"), "mobile: proporção fotográfica das embarcações ausente");
 check(component.includes('class="hero__background"'), "hero: fotografia da Baía não está no fundo");
-check(component.includes('class="hero-marquee"'), "hero: carrossel da frota ausente");
-check(component.includes("decorative ? ' aria-hidden=\"true\"'"), "hero: duplicação decorativa do carrossel não está oculta");
+check(component.includes('id="hero-fleet-slider"'), "hero: ponto de montagem do slider React ausente");
 check(component.includes("/img/ulysses/hero-baia-clean.webp"), "hero: fundo limpo da Baía ausente");
-check(!component.includes("framer-motion"), "hero: dependência React/Framer Motion adicionada indevidamente");
-check(styles.includes("@keyframes hero-fleet-marquee"), "hero: animação contínua da frota ausente");
-check(styles.includes(".hero.is-visible .hero-marquee__track"), "hero: animação não para fora da viewport");
-check(styles.includes("animation-play-state: paused"), "hero: carrossel não inicia em estado seguro");
-check(styles.includes(".hero-marquee__track { animation: none; transform: none; }"), "hero: fallback para redução de movimento ausente");
-check(styles.includes(".is-page-visible .hero.is-visible"), "hero: animação não respeita visibilidade da página");
-check(mainScript.includes('document.addEventListener("visibilitychange"'), "hero: animação não pausa em aba oculta");
+check(packageJson.dependencies?.react, "hero: React não está habilitado");
+check(packageJson.dependencies?.["react-dom"], "hero: React DOM não está habilitado");
+check(packageJson.dependencies?.["framer-motion"], "hero: Framer Motion não está habilitado");
+check(heroSlider.includes('from "framer-motion"'), "hero: slider não usa Framer Motion");
+check(heroSlider.includes('x: ["-50%", "0%"]'), "hero: deslocamento contínuo do slider ausente");
+check(heroSlider.includes("duration: 40"), "hero: duração de referência do slider ausente");
+check(heroSlider.includes("useReducedMotion"), "hero: preferência de movimento reduzido ausente");
+check(heroSlider.includes("useInView"), "hero: slider não pausa fora da viewport");
+check(mainScript.includes('import("./components/HeroFleetSlider")'), "hero: ilha React não é carregada sob demanda");
+check(styles.includes("aspect-ratio: 3 / 4"), "hero: proporção vertical dos cartões ausente");
+check(styles.includes("--card-rotation: -2deg"), "hero: inclinação alternada dos cartões ausente");
 check(styles.includes(".hero { height: 100svh; min-height: 24rem; }"), "hero: altura horizontal pode ultrapassar a viewport");
-check(styles.includes(".hero-marquee__item { width: 8.5rem; }"), "hero: carrossel horizontal invade o CTA");
+check(styles.includes(".hero-fleet-slider { height: 8rem; }"), "hero: slider invade o CTA em orientação horizontal");
+check(styles.includes(".hero-fleet-slider__card { height: 6.75rem; }"), "hero: cartões invadem o CTA em orientação horizontal");
 
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
