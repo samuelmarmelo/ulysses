@@ -54,12 +54,16 @@ safeInit("section-observer", () => {
 });
 }
 
-function initPageVisibility(): void {
-  const syncVisibility = (): void => {
-    document.documentElement.classList.toggle("is-page-visible", document.visibilityState === "visible");
-  };
-  syncVisibility();
-  document.addEventListener("visibilitychange", syncVisibility);
+async function initHeroFleetSlider(): Promise<void> {
+  const container = document.getElementById("hero-fleet-slider");
+  if (!container) return;
+
+  try {
+    const { mountHeroFleetSlider } = await import("./components/HeroFleetSlider");
+    mountHeroFleetSlider(container);
+  } catch {
+    container.dataset.enhancement = "fallback";
+  }
 }
 
 async function boot(): Promise<void> {
@@ -77,7 +81,7 @@ async function boot(): Promise<void> {
   }
 
   app.innerHTML = renderLandingPage();
-  initPageVisibility();
+  void initHeroFleetSlider();
   initNavigation();
   initSmoothScroll();
   initSectionObserver();
