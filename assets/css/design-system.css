@@ -43,12 +43,12 @@ img { display: block; max-width: 100%; }
 .button--whatsapp { margin: .5rem 0; border-color: var(--cyan-400); background: var(--blue-600); }
 
 @media (max-width: 720px) {
-  h1 { font-size: 6vw; }
-  h2 { font-size: 5vw; }
-  h3 { font-size: 4.5vw; }
-  h4 { font-size: 4vw; font-weight: 600; }
-  p, li, a, button { font-size: 4vw; }
-  :root { --content: calc(100vw - 8vw); }
+  h1 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
+  h2 { font-size: clamp(1.9rem, 8vw, 2.65rem); }
+  h3 { font-size: clamp(1.2rem, 5vw, 1.45rem); }
+  h4 { font-size: clamp(1rem, 4.25vw, 1.15rem); font-weight: 600; }
+  p, li, a, button { font-size: clamp(.95rem, 4vw, 1.05rem); }
+  :root { --content: calc(100vw - 10vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {

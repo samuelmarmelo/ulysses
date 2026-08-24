@@ -1,0 +1,13 @@
+{
+  "vessels": {
+    "kind": "inner-photo",
+    "source": "APT - ULYSSES 2026 rev5 (1).pdf",
+    "crop": [981, 384, 1823, 842],
+    "output": [842, 458],
+    "pages": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  },
+  "logo": {
+    "source": "Logo Ullysses - BRANCO.webp",
+    "output": [218, 71]
+  }
+}
