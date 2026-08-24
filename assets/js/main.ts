@@ -28,19 +28,28 @@ safeInit("navigation", () => {
     header.classList.toggle("is-hidden", current > lastScroll && current > 320 && !header.classList.contains("is-open"));
     lastScroll = current;
   }, { passive: true });
-});
-}
 
-function initSmoothScroll(): void {
-safeInit("smooth-scroll", () => {
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const target = document.querySelector(anchor.hash);
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    });
-  });
+  if ("IntersectionObserver" in window) {
+    const visibleApprovedSections = new Set<Element>();
+    const desktopViewport = matchMedia("(min-width: 901px)");
+    const syncApprovedHeader = (): void => {
+      const hidden = desktopViewport.matches && visibleApprovedSections.size > 0;
+      header.classList.toggle("is-over-approved", hidden);
+      header.inert = hidden;
+      header.toggleAttribute("inert", hidden);
+      if (hidden) header.setAttribute("aria-hidden", "true");
+      else header.removeAttribute("aria-hidden");
+    };
+    const approvedObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleApprovedSections.add(entry.target);
+        else visibleApprovedSections.delete(entry.target);
+      });
+      syncApprovedHeader();
+    }, { threshold: 0.42 });
+    document.querySelectorAll(".approved-section:not(.hero)").forEach((section) => approvedObserver.observe(section));
+    desktopViewport.addEventListener("change", syncApprovedHeader);
+  }
 });
 }
 
@@ -64,13 +73,11 @@ async function boot(): Promise<void> {
     app.innerHTML = renderPage(page);
     const year = document.getElementById("ano-atual");
     if (year) year.textContent = String(new Date().getFullYear());
-    initSmoothScroll();
     return;
   }
 
   app.innerHTML = renderLandingPage();
   initNavigation();
-  initSmoothScroll();
   initSectionObserver();
 }
 

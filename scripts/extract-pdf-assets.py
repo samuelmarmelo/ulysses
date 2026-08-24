@@ -1,16 +1,53 @@
+from argparse import ArgumentParser
 from pathlib import Path
 from shutil import copyfile
 
 from pypdf import PdfReader
 from PIL import Image
 
-PDF = Path("/Users/samuelneves/Downloads/APT - ULYSSES 2026 rev5 (1).pdf")
-OUT = Path("public/img/ulysses")
-SUPPLIED_LOGO = Path("/Users/samuelneves/Downloads/Logo Ullysses - BRANCO.webp")
+parser = ArgumentParser(description="Extrai os ativos aprovados da apresentação Ulysses.")
+parser.add_argument("pdf", type=Path, help="PDF aprovado com 19 páginas em 1920×1080")
+parser.add_argument("logo", type=Path, help="Logo branca fornecida em WebP")
+parser.add_argument("--out", type=Path, default=Path("public/img/ulysses"), help="Diretório de saída")
+args = parser.parse_args()
+
+PDF = args.pdf
+OUT = args.out
+SUPPLIED_LOGO = args.logo
+if not PDF.is_file():
+    parser.error(f"PDF não encontrado: {PDF}")
+if not SUPPLIED_LOGO.is_file():
+    parser.error(f"Logo não encontrada: {SUPPLIED_LOGO}")
 OUT.mkdir(parents=True, exist_ok=True)
 
 reader = PdfReader(PDF)
-pages = [page.images[0].image.convert("RGB") for page in reader.pages]
+if len(reader.pages) != 19:
+    raise ValueError(f"Esperadas 19 páginas; recebidas {len(reader.pages)}")
+
+pages = []
+for page_number, page in enumerate(reader.pages, start=1):
+    if len(page.images) != 1:
+        raise ValueError(f"Página {page_number}: esperada uma imagem integral; recebidas {len(page.images)}")
+    page_image = page.images[0].image.convert("RGB")
+    if page_image.size != (1920, 1080):
+        raise ValueError(f"Página {page_number}: esperado 1920×1080; recebido {page_image.size[0]}×{page_image.size[1]}")
+    pages.append(page_image)
+
+# As quatro primeiras páginas têm composição aprovada e são preservadas
+# integralmente no desktop. O conteúdo semântico continua no HTML e recebe
+# uma composição própria no mobile.
+for page_number in range(4):
+    pages[page_number].save(
+        OUT / f"page-{page_number + 1:02d}-approved.webp",
+        "WEBP",
+        quality=90,
+        method=6,
+    )
+
+# Recorte sem textos incorporados para a leitura vertical da hero no celular.
+pages[0].crop((0, 600, 760, 1080)).save(
+    OUT / "hero-mobile.webp", "WEBP", quality=88, method=6
+)
 
 # Recortes são derivados exclusivamente das fotografias incorporadas no PDF aprovado.
 crops = {
