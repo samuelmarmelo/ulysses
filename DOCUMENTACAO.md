@@ -1,0 +1,321 @@
+# DOCUMENTAÇÃO TÉCNICA — Template Base Site
+
+> Documento técnico para onboarding de desenvolvedores e manutenção do projeto.
+> Leia o `SENTINEL.md` antes de qualquer modificação.
+
+---
+
+## Visão Geral
+
+Template base para sites institucionais e de landing page, construído em HTML + CSS + TypeScript Vanilla, compilado e servido via **Vite**.
+
+### Stack
+
+| Tecnologia       | Versão        | Função                          |
+|------------------|---------------|---------------------------------|
+| HTML5            | —             | Marcação semântica              |
+| CSS3             | —             | Design system com custom props  |
+| TypeScript       | ^5.9          | JavaScript com tipagem          |
+| Vite             | catalog:      | Dev server + build              |
+| DM Sans          | variável      | Tipografia auto-hospedada       |
+
+---
+
+## Estrutura de Arquivos
+
+```
+/ (raiz do repositório)
+│
+├── index.html                      ← Landing page principal
+├── politica-de-privacidade.html    ← Governança LGPD
+├── termos-de-uso.html              ← Governança legal
+├── politica-de-cookies.html        ← Governança cookies
+├── sitemap.xml                     ← Sitemap para SEO
+├── vercel.json                     ← Configuração de deploy Vercel
+├── .htaccess                       ← Headers HTTP + GZIP (Apache)
+│
+├── assets/                         ← APENAS arquivos-fonte compilados pelo Vite
+│   ├── css/
+│   │   ├── style.css               ← Compatibilidade e estilos legados
+│   │   └── design-system.css        ← Camada editorial de tokens e componentes
+│   └── js/
+│       ├── main.ts                 ← Entry point compartilhado de todas as páginas
+│       ├── pages/
+│       │   └── page-templates.ts   ← Conteúdo renderizado por data-page
+│       ├── config/
+│       │   └── site-config.ts      ← Chaves e configuração transversal
+│       ├── utils/
+│       │   ├── safe-widget.ts      ← Isolamento sync/async/eventos
+│       │   └── smooth-scroll.ts    ← Scroll seguro e motion-aware
+│       └── components/
+│           ├── cookie-banner.ts    ← Consentimento LGPD reutilizável
+│           └── navbar.ts           ← Componente reutilizável: navbar
+│
+├── public/                         ← Arquivos estáticos servidos na raiz do build
+│   ├── fonts/
+│   │   ├── dmsans-regular.woff2    ← Fonte auto-hospedada (ver instruções)
+│   │   └── dmsans-bold.woff2       ← Fonte auto-hospedada (ver instruções)
+│   ├── img/
+│   │   ├── hero-foto.webp          ← Foto principal do hero
+│   │   ├── sobre.webp              ← Foto da seção Sobre
+│   │   ├── og-image.jpg            ← Imagem para Open Graph (1200×630)
+│   │   └── video-thumb.webp        ← Thumbnail do vídeo
+│   ├── logo/
+│   │   └── logo.webp               ← Logo principal
+│   ├── media/
+│   │   └── apresentacao.mp4        ← Vídeo de apresentação (opcional)
+│   ├── favicon/
+│   │   ├── favicon.ico             ← Favicon clássico
+│   │   ├── favicon.webp            ← Favicon moderno
+│   │   └── apple-touch-icon.png    ← 180×180px para iOS
+│   ├── favicon.svg                 ← Favicon SVG (navegadores modernos)
+│   └── robots.txt                  ← Diretivas para crawlers
+│
+├── inject/
+│   ├── header.html                 ← Scripts de terceiros para o <head>
+│   └── footer.html                 ← Scripts de terceiros antes do </body>
+│
+├── vite.config.ts                  ← Configuração do Vite (MPA)
+├── tsconfig.json                   ← Configuração TypeScript
+├── package.json                    ← Dependências e scripts
+├── SENTINEL.md                     ← Regras absolutas do projeto
+├── DOCUMENTACAO.md                 ← Este arquivo
+├── CHECKLIST-PROJETO.md            ← Checklist de entrega
+└── REGRAS_DOCUMENTACAO.md          ← Padrões de documentação
+```
+
+> ⚠️ **Atenção — pasta `public/` vs `assets/`:**
+> A pasta `public/` é o diretório estático do Vite. Todos os arquivos dentro dela são copiados integralmente para a raiz do build (ex: `public/fonts/` → `dist/fonts/`), sendo servidos com caminhos absolutos como `/fonts/dmsans-regular.woff2`.
+> A pasta `assets/` contém exclusivamente **arquivos-fonte** (CSS, TypeScript) que o Vite compila e otimiza. Nunca colocar fontes, imagens ou mídias em `assets/`.
+
+---
+
+## Comandos
+
+```bash
+# Instalar dependências
+pnpm install
+
+# Iniciar servidor de desenvolvimento
+pnpm run dev
+
+# Build para produção
+pnpm run build
+
+# Visualizar build de produção localmente
+pnpm run serve
+
+# Verificar tipos TypeScript
+pnpm run typecheck
+
+# Validar SEO mínimo, headers, workflow e entradas do template
+pnpm run validate:template
+
+# Rodar o gate completo local
+pnpm run check
+```
+
+---
+
+## Design System — CSS Custom Properties
+
+Todas as cores e valores customizáveis estão em `assets/css/style.css` na seção `:root`:
+
+```css
+:root {
+  --primary:       #2563eb;  /* ← COR PRINCIPAL DO CLIENTE */
+  --primary-dark:  #1d4ed8;
+  --primary-light: #3b82f6;
+  --primary-fg:    #ffffff;
+  --bg:            #ffffff;
+  --bg2:           #f8fafc;
+  --fg:            #0f172a;
+  --fg-muted:      #64748b;
+  ...
+}
+```
+
+Para trocar a identidade visual, altere apenas estas variáveis.
+
+---
+
+## Design System Editorial — Camada de Personalização
+
+`assets/css/design-system.css` é carregado depois de `style.css` e funciona como uma camada compatível de personalização. O arquivo não remove estilos legados: sobrescreve tokens e estados visuais para entregar uma base editorial, humana e orientada à conversão.
+
+A arquitetura usa três níveis. **Primitivas** representam pigmentos, superfícies e medidas; **semântica** associa esses valores a intenções como `--primary`, `--bg` e `--fg-muted`; **componentes** consomem os tokens sem repetir cores ou sombras. Para criar um novo site, personalize primeiro os tokens primitivos e mantenha os nomes semânticos estáveis.
+
+A direção visual padrão evita gradientes decorativos excessivos, cards flutuantes sem hierarquia, métricas sem fonte, texto em caixa alta como recurso principal e blocos de placeholder que parecem conteúdo final. A composição privilegia contraste editorial, uma única ação principal, ritmo de espaçamento, superfícies com textura discreta e prova social verificável.
+
+A tipografia agora segue um contrato único em todos os shells: `h1` em `2em` no desktop e `6vw` no mobile; `h2` em `1.5em` e `5vw`; `h3` em `1.2em` e `4.5vw`; `h4` semibold em `1em` e `4vw`; botões e parágrafos em `1em` e `4vw`. O `line-height` global é `1.5em`. O `.container` usa `padding: 4em 1em` no desktop e `padding: 12vw 3vw` em telas de até 768px. Essa camada é carregada por último e neutraliza exceções legadas para que novas páginas recebam a mesma hierarquia por padrão.
+
+A camada inclui estados `:focus-visible`, comportamento para `prefers-reduced-motion`, breakpoints para 375px, 768px, 1024px e 1440px, e fallback visual para componentes que ainda não receberam imagens reais. O HTML anterior continua válido; o atributo `data-template="editorial"` identifica a intenção visual sem acoplar o JavaScript a ela.
+
+## Navbar e Logo Redonda
+
+O componente `assets/js/components/navbar.ts` é a única fonte do cabeçalho, do menu mobile e do overlay. Ele aplica link ativo por pathname, fecha com Escape, devolve o foco ao botão de abertura, mantém `aria-expanded` e `aria-hidden` sincronizados e bloqueia o scroll do body enquanto o drawer está aberto. A ausência do placeholder `#site-navbar` continua sendo tolerada pelo Safe Widget.
+
+A configuração `BRAND_CONFIG.logoShape` em `assets/js/config/site-config.ts` aceita `standard` ou `round`. O padrão `standard` preserva o comportamento de wordmarks; para uma marca circular, altere somente para `round`. Essa variante cria espaço visual para o emblema atravessar a barra no desktop, reduz a escala no mobile e mantém a navegação independente da geometria da logo. Não copie cores, links, CTAs ou dados de um projeto específico para o template.
+
+O drawer lateral é preferido ao menu que apenas aparece no fluxo porque preserva uma camada clara de navegação em telas estreitas. A animação usa somente `transform` e `opacity`, e é desativada em `prefers-reduced-motion`.
+
+## Fonte DM Sans — Auto-hospedagem
+
+### Passo 1: Baixar os arquivos woff2
+
+Acesse [google-webfonts-helper](https://gwfh.mranftl.com/fonts/dm-sans) e baixe os arquivos `.woff2` para Regular (400) e Bold (700).
+
+### Passo 2: Adicionar na pasta correta
+
+```
+public/fonts/dmsans-regular.woff2
+public/fonts/dmsans-bold.woff2
+```
+
+> ⚠️ Sempre em `public/fonts/` — nunca em `assets/fonts/`.
+> O CSS referencia `/fonts/dmsans-regular.woff2` (caminho absoluto a partir do `public/`).
+
+---
+
+## Páginas de Governança (LGPD)
+
+As páginas de governança compartilham a mesma entrada `assets/js/main.ts`, o CSS global importado por ela e os templates de `assets/js/pages/page-templates.ts`:
+
+| Shell | `data-page` | Template | Componentes Carregados |
+|---------|---------------|----------|------------------------|
+| `politica-de-privacidade.html` | `privacy` | `PRIVACY_BODY` | navbar, cookie banner, smooth scroll |
+| `termos-de-uso.html` | `terms` | `TERMS_BODY` | navbar, cookie banner, smooth scroll |
+| `politica-de-cookies.html` | `cookies` | `COOKIES_BODY` | navbar, cookie banner, smooth scroll |
+
+Os estilos exclusivos das páginas de governança (`.gov-page`, `.gov-breadcrumb`, `.cookies-table`) estão em `assets/css/style.css` — nunca em `<style>` inline. O shell mantém apenas metadata SEO, favicon e o mount `#app`. Não existe entry point legal separado.
+
+---
+
+## Módulos JavaScript (main.ts)
+
+| Função               | Seletor principal             | Comportamento               |
+|----------------------|-------------------------------|-----------------------------|
+| `initNavbarComponent()` | `#site-navbar`            | Componente reutilizável     |
+| `initFaq()`          | `.faq__item`                  | Accordion — um por vez      |
+| `initVideoOverlay()` | `#video-overlay`, `#video-main` | Play overlay customizado  |
+| `initCarousel()`     | `[data-carousel]`             | Carrossel com dots          |
+| `initCookieBanner()` | `#cookie-banner`              | Banner LGPD com localStorage |
+| `initFadeIn()`       | `.fade-in`                    | Intersection Observer       |
+| `initSmoothScroll()` | `a[href^="#"]`                | Smooth scroll âncoras       |
+| `renderPage()`       | `html[data-page]`, `#app`      | Renderização dos quatro templates |
+
+---
+
+## Pipeline Compartilhado de Páginas
+
+Os quatro HTMLs da raiz (`index.html`, `politica-de-privacidade.html`, `politica-de-cookies.html` e `termos-de-uso.html`) são shells SEO do Vite: preservam `title`, description, canonical, favicon e dados estruturados, mas não carregam markup de conteúdo nem stylesheet diretamente. Cada shell declara `data-page` e aponta para a mesma entrada `assets/js/main.ts`.
+
+O `main.ts` importa `style.css` e `design-system.css` como CSS global, resolve o `data-page`, injeta o template correspondente de `assets/js/pages/page-templates.ts` no mount `#app` e inicializa os widgets com `safeInit`. Assim, todas as páginas são compiladas como entradas multi-page pelo Vite, mas conteúdo, comportamento e estilo têm uma única fonte de edição.
+
+Para adicionar uma nova página, crie um shell com metadata SEO, um novo `data-page`, um template em `page-templates.ts`, a entrada correspondente em `vite.config.ts` e uma asserção no `scripts/verify-template.mjs`. Não conecte uma segunda entrada JavaScript específica da página.
+
+---
+
+## SafeWidget e Componentes Reutilizáveis
+
+Todo módulo inicializado no navegador deve ser tratado como um widget independente. `safeInit(name, initialize)` captura falhas inesperadas no mount; `safeAction(name, action)` protege ações de interação; `safeWidgetAsync` está disponível para módulos que futuramente carregarem dados. Em desenvolvimento, a falha é registrada com o nome do widget. Em produção, o fallback é nulo e o restante da página continua operando.
+
+A estrutura reutilizável segue uma direção única: `main.ts` consome componentes de `components/`, utilitários de `utils/` e templates de `pages/`; nenhum componente depende de um avô ou de estado global não declarado. O banner LGPD e o smooth scroll agora vivem em um único lugar, removendo duplicação entre a landing page e as páginas legais. O FAQ sincroniza `aria-expanded` e `aria-controls` no mesmo ciclo em que troca o estado visual.
+
+Ao criar um novo widget, defina uma guard de entrada para ausência de dados/DOM, extraia a estrutura para arquivo próprio quando ela aparecer pela segunda vez, proteja o mount com `safeInit` e adicione o comportamento a um único entry point apropriado. Não use `innerHTML` com conteúdo vindo de usuário sem sanitização e não faça a inicialização de um widget depender da presença de outro.
+
+---
+
+## Seções da Landing Page
+
+| Seção           | ID/Âncora    | Componentes CSS principais          |
+|-----------------|--------------|-------------------------------------|
+| Topbar          | —            | `.topbar`                           |
+| Navbar          | —            | `.navbar`                           |
+| Hero            | —            | `.hero`, `.hero__inner`             |
+| Marquee         | —            | `.marquee-section`, `.marquee-track` |
+| Vídeo           | `#video`     | `.video-section`, `.video-wrapper`  |
+| Serviços        | `#servicos`  | `.services-grid`, `.service-card`   |
+| Sobre           | `#sobre`     | `.about-section`, `.about-grid`     |
+| Diferenciais    | —            | `.diferenciais-section`             |
+| Clientes        | —            | `.carousel-container`, `.cliente-card` |
+| Depoimentos     | `#depoimentos` | `.depoimentos-grid`, `.depoimento-card` |
+| Por que escolher | —           | `.porque-section`, `.porque-grid`   |
+| Planos          | `#planos`    | `.planos-grid`, `.plano-card`       |
+| Contato         | `#contato`   | `.contato-grid`, `.contato-form`    |
+| FAQ             | —            | `.faq-section`, `.faq__item`        |
+| CTA Final       | —            | `.cta-final`                        |
+| Footer          | —            | `.footer`                           |
+
+---
+
+## Hardening de Infraestrutura
+
+A infraestrutura agora tem um gate de qualidade em `.github/workflows/quality.yml`, executado em pull requests, `main` e branches de feature, fix e chore. O gate usa lockfile congelado, roda typecheck, validação estática do template e build, e confirma que as quatro páginas compiladas foram geradas.
+
+`package.json` fixa `pnpm@9.15.9` como package manager do projeto. A linha Vite 8.2.1 foi escolhida porque o audit local apontava PostCSS 8.5.17 e nanoid 3.3.15 transitivos na linha anterior; após a atualização, `pnpm audit --audit-level high` retorna `No known vulnerabilities found`. `scripts/verify-template.mjs` não adiciona dependências: verifica título, descrição, canonical, um único `h1`, cache-bust do design system, headers e condicional de FTP. No desenvolvimento, `vite.config.ts` aceita apenas `localhost` e `127.0.0.1` por padrão; hosts adicionais devem ser declarados conscientemente em `ALLOWED_HOSTS`, separados por vírgula.
+
+`.htaccess` e `vercel.json` mantêm paridade de headers: HSTS, CSP inicial compatível, `nosniff`, proteção de frame, política de referência e permissões reduzidas. A CSP deve ser revisada quando o cliente adicionar analytics, vídeo incorporado, mapas ou fontes externas; não liberar domínios sem necessidade.
+
+## Deploy cPanel Opcional
+
+O workflow `.github/workflows/deployCpanel.yml` sempre executa checkout, instalação, build e verificação de `dist/`. O deploy FTP é opcional: primeiro verifica se `FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD` existem; depois testa a conexão com `lftp`. Apenas quando ambos os estados são verdadeiros o mirror para o cPanel e o health check são executados.
+
+Essa separação mantém o template verde quando nenhum cPanel está conectado. Falha de conexão não publica arquivos e não transforma um build válido em erro de infraestrutura; o resumo final indica se o deploy foi executado ou pulado. Para ativar a publicação, cadastre as três secrets FTP no repositório e, opcionalmente, `SITE_URL` para o health check.
+
+## Personalização Rápida por Cliente
+
+### Substituições obrigatórias nos shells e templates:
+
+1. `Nome da Empresa` → Nome real da empresa, nos shells e em `page-templates.ts`
+2. `seusite.com.br` → Domínio real, incluindo canonicals e URLs absolutas
+3. `00.000.000/0001-00` → CNPJ real
+4. `+5521911111111` → WhatsApp real
+5. `contato@seusite.com.br` → E-mail real
+6. `@seuhandle` → Handle do Twitter/X
+7. `Rua Lorem Ipsum, 123 — Cidade, UF` → Endereço real
+8. `Lorem ipsum...` → Conteúdo real do cliente em `page-templates.ts`
+9. `--primary: #2563eb` → Cor primária do cliente (em `style.css` ou tokens globais)
+10. Imagens placeholder → Fotos reais do cliente (nos diretórios de assets correspondentes)
+
+### Schema.org
+
+Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` com dados reais.
+
+### Open Graph e Compartilhamento
+
+O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
+
+`public/img/og-image.jpg` é o asset padrão versionável do template, com 1200×630px. Substitua-o por uma composição real da marca do cliente mantendo a dimensão e atualize as URLs absolutas nos shells. O gate `pnpm run validate:template` falha se o arquivo estiver ausente, se a metadata estiver incompleta ou se uma página deixar de declarar a imagem social.
+
+As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel.json` e o `.htaccess` mapeiam essas rotas aos shells multi-page publicados, preservando uma URL única para indexação e compartilhamento.
+
+---
+
+## Histórico de Alterações
+
+### 2026-08-16
+- feat(design): adicionada camada `assets/css/design-system.css` com tokens em três níveis, direção editorial, foco visível, reduced motion e estados consistentes.
+- feat(architecture): adicionados `safe-widget.ts`, `cookie-banner.ts`, `smooth-scroll.ts` e `site-config.ts`; entradas principal e legal passaram a compartilhar componentes isolados.
+- docs(design): registrada a nova estratégia para reduzir IA slop sem remover o stylesheet legado ou conteúdo estrutural.
+- docs(architecture): registrada a regra de isolamento SafeWidget e a composição de componentes reutilizáveis.
+- fix(deploy): workflow cPanel passou a testar configuração e conexão FTP antes de instalar/deployar; template sem secrets executa somente build.
+- docs(deploy): documentado o fluxo opcional e o resumo de execução do cPanel.
+- chore(infra): adicionado gate de qualidade, package manager fixo, verificador estático, headers equivalentes Vercel/Apache e hosts Vite restritos.
+- docs(infra): catalogado o hardening e os comandos de validação.
+- fix(ci): cache do pnpm passou a ser resolvido depois da instalação da ferramenta, evitando falha do setup-node em runners limpos.
+- fix(deps): Vite atualizado para 8.2.1 com lockfile regenerado; `pnpm audit --audit-level high` passou sem vulnerabilidades conhecidas.
+- refactor(pages): quatro shells HTML passaram a compartilhar `main.ts`, `page-templates.ts` e o CSS global importado pela entrada JavaScript; `governance.ts` foi removido.
+- feat(seo): metadata Open Graph/Twitter completa em todas as páginas, OG image padrão 1200×630 validada e rewrite Apache para URLs canônicas sem `.html`.
+- feat(navbar): drawer mobile acessível com overlay, estados ativos por pathname, fechamento por Escape, retorno de foco, lock de scroll e variante opt-in `BRAND_CONFIG.logoShape = "round"`.
+- docs(navbar): registrados o contrato de acessibilidade, a configuração de marca e os testes manuais de logo circular.
+- feat(typography): padronizados títulos, botões, parágrafos, `line-height` e padding dos containers para desktop e mobile.
+- chore(quality): adicionados contratos estáticos para proteger a escala tipográfica responsiva.
+
+### 2026-07-12
+- refactor: conteúdo de `artifacts/site-template/` movido para a raiz do repositório. O monorepo pnpm (Replit) mantinha o site dentro de subpasta, o que quebrava o build no GitHub Actions (`pnpm run build` na raiz esperava workspace com múltiplos pacotes). Repo agora contém apenas o site.
+- chore: removidos do `main` — `lib/`, `scripts/`, `artifacts/api-server/`, `artifacts/mockup-sandbox/`, `pnpm-workspace.yaml`, arquivos de config Replit (`.replit`, `.replitignore`, `.agents/`, `.replit-artifact/`). Soft delete — snapshot completo preservado na branch `archived/monorepo-pre-flatten-20260712`.
+- fix(build): `package.json` — removidas dependências `@replit/vite-plugin-*` (só funcionavam dentro do workspace pnpm original) e versões `catalog:` substituídas por versões fixas.
+- fix(build): `vite.config.ts` — removido bloco condicional de plugins Replit-only.
+- fix(build): `tsconfig.json`/`tsconfig.base.json` — `extends` corrigido para `./tsconfig.base.json` (era `../../`); removida `customCondition: "workspace"`.
+- fix(deploy): `.github/workflows/deployCpanel.yml` — troca de `FTP-Deploy-Action` (ECONNRESET recorrente confirmado em runs anteriores) por `lftp` com mirror e retry configurável. Caminho de deploy agora `./dist/` (raiz), não mais `artifacts/site-template/dist/`.
