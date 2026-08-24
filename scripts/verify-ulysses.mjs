@@ -23,6 +23,9 @@ for (const term of ["Baía de Guanabara", "Nossa frota", "Nossa trajetória", "2
   check(content.includes(term), `conteúdo: ${term} ausente`);
 }
 check(bundleFiles.includes('id="app"'), "build: shell #app ausente");
+for (const legalPage of ["politica-de-privacidade.html", "termos-de-uso.html", "politica-de-cookies.html"]) {
+  try { await access(resolve(root, `dist/${legalPage}`)); } catch { failures.push(`build: ${legalPage} ausente`); }
+}
 for (const file of ["hero.webp", "bote-caveirao.webp", "ulysses-v.webp", "contato.webp", "logo-ulysses.webp"]) {
   try { await access(resolve(root, `public/img/ulysses/${file}`)); } catch { failures.push(`asset: ${file} ausente`); }
 }

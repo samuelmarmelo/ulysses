@@ -3,9 +3,7 @@ import "../css/style.css";
 import { renderLandingPage } from "./components/landing";
 import { safeInit } from "./utils/safe-widget";
 
-const app = document.getElementById("app");
-if (app) app.innerHTML = renderLandingPage();
-
+function initNavigation(): void {
 safeInit("navigation", () => {
   const header = document.querySelector<HTMLElement>(".navbar");
   const toggle = document.querySelector<HTMLButtonElement>(".navbar__toggle");
@@ -31,7 +29,9 @@ safeInit("navigation", () => {
     lastScroll = current;
   }, { passive: true });
 });
+}
 
+function initSmoothScroll(): void {
 safeInit("smooth-scroll", () => {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (event) => {
@@ -42,7 +42,9 @@ safeInit("smooth-scroll", () => {
     });
   });
 });
+}
 
+function initSectionObserver(): void {
 safeInit("section-observer", () => {
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver((entries) => {
@@ -50,3 +52,26 @@ safeInit("section-observer", () => {
   }, { threshold: 0.12 });
   document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
 });
+}
+
+async function boot(): Promise<void> {
+  const app = document.getElementById("app");
+  if (!app) return;
+  const page = document.documentElement.dataset.page;
+
+  if (page === "privacy" || page === "cookies" || page === "terms") {
+    const { renderPage } = await import("./pages/page-templates");
+    app.innerHTML = renderPage(page);
+    const year = document.getElementById("ano-atual");
+    if (year) year.textContent = String(new Date().getFullYear());
+    initSmoothScroll();
+    return;
+  }
+
+  app.innerHTML = renderLandingPage();
+  initNavigation();
+  initSmoothScroll();
+  initSectionObserver();
+}
+
+void boot();
