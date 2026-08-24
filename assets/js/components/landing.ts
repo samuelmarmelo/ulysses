@@ -6,6 +6,16 @@ const navItems = [
   ["estrutura", "Estrutura"], ["trajetoria", "Trajetória"], ["contato", "Contato"],
 ];
 
+const heroFleet = sections.filter((section) => section.kind === "vessel").slice(0, 8);
+
+function renderHeroMarqueeGroup(decorative = false): string {
+  return `<ul class="hero-marquee__group"${decorative ? ' aria-hidden="true"' : ' aria-label="Embarcações da frota Ulysses"'}>${heroFleet.map((vessel) => `<li class="hero-marquee__item"><figure><img src="${escapeHtml(vessel.image)}" alt="${decorative ? "" : `Embarcação ${escapeHtml(vessel.title)}`}" width="842" height="458" decoding="async"><figcaption>${escapeHtml(vessel.title)}</figcaption></figure></li>`).join("")}</ul>`;
+}
+
+function renderHeroMarquee(): string {
+  return `<div class="hero-marquee"><div class="hero-marquee__track">${renderHeroMarqueeGroup()}${renderHeroMarqueeGroup(true)}</div></div>`;
+}
+
 function picture(section: LandingSection, eager = false): string {
   const isVessel = section.kind === "vessel";
   const dimensions = isVessel ? 'width="842" height="458"' : 'width="1600" height="900"';
@@ -17,7 +27,7 @@ function renderSpecs(section: LandingSection): string {
 }
 
 function renderSection(section: LandingSection, index: number): string {
-  if (section.kind === "hero") return `<section class="hero" id="${section.id}" aria-labelledby="hero-title"><div class="hero__copy"><p class="brand-line">Ulysses Apoio Marítimo</p><h1 id="hero-title">${section.title}<strong>${section.subtitle}</strong></h1><a class="button button--light" href="#atuacao">Conheça nossa operação</a></div>${picture(section, true)}<span class="scroll-cue" aria-hidden="true">Role para explorar</span></section>`;
+  if (section.kind === "hero") return `<section class="hero" id="${section.id}" aria-labelledby="hero-title"><div class="hero__background" aria-hidden="true"><img src="/img/ulysses/hero-baia-clean.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></div><div class="hero__copy"><h1 id="hero-title">${escapeHtml(section.title)}<strong>${escapeHtml(section.subtitle ?? "")}</strong></h1><a class="button button--light" href="#atuacao">Conheça nossa operação</a></div>${renderHeroMarquee()}</section>`;
   if (section.kind === "features") return `<section class="section section--features" id="${section.id}">${picture(section)}<div class="section__content"><h2>${section.title}</h2><ul class="feature-list">${section.items?.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div></section>`;
   if (section.kind === "solutions") return `<section class="section section--solutions" id="${section.id}"><div class="section__content"><h2>${section.title}<strong>${section.subtitle}</strong></h2><ul class="solution-list">${section.items?.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>${picture(section)}</section>`;
   if (section.kind === "fleet-intro") return `<section class="fleet-intro" id="${section.id}" aria-labelledby="fleet-title"><div class="fleet-intro__title"><h2 id="fleet-title">${section.title}</h2><a class="button" href="#bote-caveirao">Ver embarcações</a></div>${picture(section)}</section>`;

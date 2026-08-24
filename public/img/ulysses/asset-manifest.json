@@ -9,5 +9,11 @@
   "logo": {
     "source": "Logo Ullysses - BRANCO.webp",
     "output": [218, 71]
+  },
+  "hero_background": {
+    "kind": "clean-hero-background",
+    "source": "APT - ULYSSES 2026 rev5 (1).pdf, página 1",
+    "edit": "remoção dos textos, traço oval e logotipo incorporados",
+    "output": [1672, 941]
   }
 }
