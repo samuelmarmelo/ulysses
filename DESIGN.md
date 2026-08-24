@@ -74,7 +74,7 @@ Montserrat é a única família tipográfica. Títulos combinam peso regular e e
 
 ## Layout
 
-Seções de tela cheia alternam conteúdo e fotografia. Em telas grandes, o grid divide imagem e informação; abaixo de 900px, a ordem se torna fotografia seguida de conteúdo, sem rolagem horizontal.
+Seções de tela cheia alternam conteúdo e fotografia. Em telas grandes, o grid divide imagem e informação; abaixo de 900px, a ordem se torna fotografia seguida de conteúdo, sem rolagem horizontal. No mobile, uma barra fixa oferece ligação e WhatsApp sem ocultar o conteúdo.
 
 **The Nineteen Sections Rule.** Cada página do PDF corresponde a uma seção identificável e navegável.
 
@@ -90,7 +90,7 @@ Diagonais conectam campos de cor e fotografia. Ondas aparecem nas transições d
 
 **Navigation.** Barra fixa transparente no hero e azul-marinho após rolagem; menu mobile abre em painel vertical e fecha por Escape.
 
-**Vessel Section.** Título, tipo, descrição opcional e lista semântica de especificações dividem espaço com a fotografia extraída do PDF.
+**Vessel Section.** Título, tipo, descrição opcional e lista semântica de especificações dividem espaço com a fotografia limpa da embarcação, recortada dentro da moldura original do PDF.
 
 **Contact Close.** O encerramento combina contatos clicáveis, CTA do WhatsApp, imagem operacional e links jurídicos.
 
@@ -107,4 +107,3 @@ Diagonais conectam campos de cor e fotografia. Ondas aparecem nas transições d
 - **Don't** inventar certificações, clientes, números ou promessas comerciais.
 - **Don't** substituir Montserrat por fontes genéricas.
 - **Don't** transformar as especificações em cartões decorativos repetitivos.
-
