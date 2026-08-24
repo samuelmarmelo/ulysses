@@ -54,6 +54,14 @@ safeInit("section-observer", () => {
 });
 }
 
+function initPageVisibility(): void {
+  const syncVisibility = (): void => {
+    document.documentElement.classList.toggle("is-page-visible", document.visibilityState === "visible");
+  };
+  syncVisibility();
+  document.addEventListener("visibilitychange", syncVisibility);
+}
+
 async function boot(): Promise<void> {
   const app = document.getElementById("app");
   if (!app) return;
@@ -69,6 +77,7 @@ async function boot(): Promise<void> {
   }
 
   app.innerHTML = renderLandingPage();
+  initPageVisibility();
   initNavigation();
   initSmoothScroll();
   initSectionObserver();
