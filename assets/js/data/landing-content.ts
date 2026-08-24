@@ -7,44 +7,15 @@ export interface LandingSection {
   subtitle?: string;
   image: string;
   items?: string[];
-  details?: Array<[string, string]>;
   specs?: Array<[string, string]>;
   description?: string;
 }
 
 export const sections: LandingSection[] = [
   { id: "inicio", kind: "hero", title: "Operações marítimas", subtitle: "conduzidas com inteligência operacional.", image: "/img/ulysses/hero.webp" },
-  {
-    id: "diferenciais",
-    kind: "features",
-    title: "Nossos diferenciais",
-    subtitle: "Diferenciais que fortalecem nossa atuação.",
-    description: "Mais do que disponibilizar embarcações, a Ulysses reúne estrutura, recursos e conhecimento operacional para atender diferentes demandas marítimas na Baía de Guanabara.",
-    image: "/img/ulysses/diferenciais.webp",
-    details: [
-      ["Logística integrada", "Coordenação de diferentes serviços em uma única operação."],
-      ["Frota própria", "Embarcações para diferentes aplicações operacionais."],
-      ["Estrutura terrestre", "Base de apoio para mobilização, logística e suporte às operações."],
-      ["Conhecimento da Baía de Guanabara", "Experiência operacional construída ao longo de anos de atuação na região."],
-    ],
-  },
-  {
-    id: "atuacao",
-    kind: "solutions",
-    title: "Como atuamos",
-    subtitle: "Logística integrada",
-    description: "A Ulysses centraliza diferentes soluções marítimas em uma única operação, reunindo recursos, embarcações e apoio técnico conforme a necessidade de cada projeto.\n\nEssa atuação proporciona maior integração entre as atividades e um único ponto de contato durante toda a execução.",
-    image: "/img/ulysses/atuacao.webp",
-    items: ["Transporte de passageiros", "Transporte de cargas", "Apoio marítimo", "Apoio ao mergulho", "Inspeções subaquáticas", "Batimetria", "Monitoramento ambiental", "Salvatagem", "Sinalização náutica"],
-  },
-  {
-    id: "frota",
-    kind: "fleet-intro",
-    title: "Nossa frota",
-    subtitle: "Embarcações para diferentes aplicações",
-    description: "A frota da Ulysses permite atender operações de apoio marítimo, transporte de passageiros, apoio logístico e serviços técnicos, oferecendo flexibilidade para diferentes necessidades operacionais.",
-    image: "/img/ulysses/frota.webp",
-  },
+  { id: "diferenciais", kind: "features", title: "Nossos diferenciais", image: "/img/ulysses/diferenciais.webp", items: ["Logística integrada", "Frota própria", "Estrutura terrestre", "Conhecimento da Baía de Guanabara"] },
+  { id: "atuacao", kind: "solutions", title: "Como atuamos", subtitle: "Logística integrada", image: "/img/ulysses/atuacao.webp", items: ["Transporte de passageiros", "Transporte de cargas", "Apoio marítimo", "Apoio ao mergulho", "Inspeções subaquáticas", "Batimetria", "Monitoramento ambiental", "Salvatagem", "Sinalização náutica"] },
+  { id: "frota", kind: "fleet-intro", title: "Nossa frota", image: "/img/ulysses/frota.webp" },
   { id: "bote-caveirao", kind: "vessel", title: "Bote Caveirão", image: "/img/ulysses/bote-caveirao.webp", specs: [["Comprimento total", "7,20 m"], ["Boca", "2,70 m"], ["Motor", "Hidea 40 HP"], ["Casco", "PEAD"]] },
   { id: "dona-laura-viii", kind: "vessel", title: "Dona Laura VIII", image: "/img/ulysses/dona-laura-viii.webp", specs: [["Capacidade", "9 passageiros"], ["Comprimento", "8,40 m"], ["Boca", "2,50 m"]] },
   { id: "oceanic-32", kind: "vessel", title: "Lancha Oceanic 32", image: "/img/ulysses/oceanic-32.webp", specs: [["Comprimento", "9,75 m / 32 pés"], ["Capacidade", "15 passageiros"], ["Boca", "3,40 m"], ["Motor", "Mercedes 352"]] },

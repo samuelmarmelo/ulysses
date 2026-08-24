@@ -1,15 +1,4 @@
 {
-  "approvedPages": {
-    "kind": "full-page-composition",
-    "source": "APT - ULYSSES 2026 rev5 (1).pdf",
-    "output": [1920, 1080],
-    "pages": [1, 2, 3, 4]
-  },
-  "heroMobile": {
-    "kind": "art-directed-crop",
-    "source": "APT - ULYSSES 2026 rev5 (1).pdf",
-    "crop": [0, 600, 760, 1080]
-  },
   "vessels": {
     "kind": "inner-photo",
     "source": "APT - ULYSSES 2026 rev5 (1).pdf",
