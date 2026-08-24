@@ -12,6 +12,8 @@ colors:
   white: "#ffffff"
   ink: "#08243d"
   muted: "#446176"
+  pdf-gray: "#3d3d3d"
+  panel-blue: "#063b7b"
 typography:
   display:
     fontFamily: "Montserrat, sans-serif"
@@ -27,6 +29,7 @@ typography:
     letterSpacing: "normal"
 rounded:
   control: "999px"
+  panel: "1.5rem"
   vessel: "14rem"
 spacing:
   xs: "0.5rem"
@@ -75,6 +78,8 @@ Montserrat é a única família tipográfica. Títulos combinam peso regular e e
 ## Layout
 
 Seções de tela cheia alternam conteúdo e fotografia. Em telas grandes, o grid divide imagem e informação; abaixo de 900px, a ordem se torna fotografia seguida de conteúdo, sem rolagem horizontal. No mobile, uma barra fixa oferece ligação e WhatsApp sem ocultar o conteúdo.
+
+**The Approved Opening Rule.** No desktop, as quatro primeiras seções preservam integralmente a composição 16:9 das páginas 1–4 do PDF aprovado. No mobile, o mesmo conteúdo é recomposto com texto HTML legível, recortes fotográficos direcionados e alvos de toque adequados; nunca é apenas uma miniatura do slide.
 
 **The Nineteen Sections Rule.** Cada página do PDF corresponde a uma seção identificável e navegável.
 
