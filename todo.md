@@ -1,5 +1,15 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Publicar a foto de frota fornecida como ativo WebP da Hero.
+- [x] Aplicar o novo fundo à composição dual Operação/Turismo.
+- [x] Validar o contraste dos textos e o enquadramento responsivo.
+- [x] Inventariar as dez fotos de embarcações e a imagem de referência da Hero.
+- [x] Organizar o pacote externo com arquivos nomeados e instruções de geração.
+- [x] Compactar e verificar o ZIP antes de entregá-lo.
+- [ ] Recriar somente a Hero com a composição dual da referência Operação/Turismo.
+- [ ] Gerar uma nova imagem de fundo com as embarcações navegando em conjunto.
+- [ ] Ajustar fontes, títulos e botões da Hero sem modificar as demais seções.
+- [ ] Validar a Hero em desktop e mobile antes da integração.
 - [ ] Confirmar o commit anterior à reestruturação Operação/Turismo como ponto de restauração.
 - [ ] Criar branch de reversão que preserve tipografia, contato e Open Graph já aprovados.
 - [ ] Reverter exclusivamente a reestruturação ampla, sem excluir arquivos estruturais.
