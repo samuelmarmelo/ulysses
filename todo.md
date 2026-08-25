@@ -53,3 +53,6 @@
 - [x] Executar code review, validações de qualidade e testes de build antes do merge.
 - [x] Abrir revisão, integrar a alteração aprovada à `main` e enviar o resultado ao GitHub.
 - [x] Atualizar a documentação de implementação e registrar a sequência de branches.
+- [x] Confirmar e preparar o ativo institucional da embarcação para o fundo da Hero de Operação Marítima.
+- [x] Aplicar o novo fundo sem alterar a estrutura da página, o texto ou as rotas de Operação.
+- [x] Validar o enquadramento, o contraste e a responsividade da Hero em desktop e mobile antes da revisão.

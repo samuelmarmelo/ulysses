@@ -43,6 +43,7 @@ check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('clas
 check(siteFooter.includes('www.google.com/maps') && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
+check(segmentPage.includes("operacao-institucional.webp"), "operação: foto institucional da Hero ausente");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
 check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
 check(vercelConfig.includes('"src": "/operacao/?"') && vercelConfig.includes('"dest": "/operacao/index.html"'), "Vercel: rota limpa de Operação ausente");
@@ -50,7 +51,7 @@ check(vercelConfig.includes('"src": "/turismo/?"') && vercelConfig.includes('"de
 check(vercelConfig.includes('"src": "/frota/?"') && vercelConfig.includes('"dest": "/frota/index.html"'), "Vercel: rota limpa de Frota ausente");
 check(!viteConfig.includes('frota/ulysses-open/index.html'), "build: página Ulysses Open ainda exposta");
 
-for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
+for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/operacao-institucional.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
   check(await exists(file), `asset/build: ${file} ausente`);
 }
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
