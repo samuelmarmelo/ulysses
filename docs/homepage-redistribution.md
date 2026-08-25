@@ -15,3 +15,7 @@ Os dados de embarcações continuam centralizados em `assets/js/data/fleet.ts`. 
 A homepage foi confirmada como uma única Hero dual. A página de Operação recebeu os blocos institucionais transferidos; Turismo recebeu os destinos confirmados e a frota aplicável. A fotografia institucional da Oceanic 32 contém a embarcação enquadrada à direita e água livre à esquerda, portanto a Hero turística deve reservar o texto à esquerda e manter o objeto visual visível à direita.
 
 Os títulos da homepage foram reduzidos e deixaram de usar sublinhado. As Hero internas também foram condensadas para chamadas de duas linhas, preservando melhor o contraste e o enquadramento fotográfico.
+
+## Compatibilidade de deploy
+
+O build multipágina deve preservar `operacao/index.html` e `turismo/index.html` como entradas explícitas do Vite. Como o projeto utiliza rotas personalizadas no Vercel, `vercel.json` encaminha `/operacao`, `/operacao/`, `/turismo` e `/turismo/` aos respectivos arquivos de índice, antes da regra genérica de arquivos estáticos.

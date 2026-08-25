@@ -14,6 +14,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
+        operacao: path.resolve(import.meta.dirname, "operacao/index.html"),
+        turismo: path.resolve(import.meta.dirname, "turismo/index.html"),
         privacidade: path.resolve(import.meta.dirname, "politica-de-privacidade.html"),
         termos: path.resolve(import.meta.dirname, "termos-de-uso.html"),
         cookies: path.resolve(import.meta.dirname, "politica-de-cookies.html"),
@@ -26,7 +28,6 @@ export default defineConfig({
         "frota-caveirao-ii": path.resolve(import.meta.dirname, "frota/caveirao-ii/index.html"),
         "frota-ulysses-iii": path.resolve(import.meta.dirname, "frota/ulysses-iii/index.html"),
         "frota-ulysses-iv": path.resolve(import.meta.dirname, "frota/ulysses-iv/index.html"),
-        "frota-ulysses-open": path.resolve(import.meta.dirname, "frota/ulysses-open/index.html"),
         "frota-ulysses-v": path.resolve(import.meta.dirname, "frota/ulysses-v/index.html"),
       },
     },

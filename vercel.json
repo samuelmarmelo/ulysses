@@ -40,6 +40,14 @@
       "dest": "/politica-de-cookies.html"
     },
     {
+      "src": "/operacao/?",
+      "dest": "/operacao/index.html"
+    },
+    {
+      "src": "/turismo/?",
+      "dest": "/turismo/index.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }
