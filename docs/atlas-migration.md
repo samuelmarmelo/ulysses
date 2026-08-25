@@ -28,3 +28,7 @@ O parecer de code review foi registrado na pull request antes do merge. A integr
 ## Composição de títulos
 
 A revisão posterior do título confirmou, em desktop, a Hero em duas linhas naturais: **“Operações marítimas com”** e **“inteligência operacional.”**. Os limites das seções foram ampliados e balanceados para evitar que títulos institucionais ocupem três ou quatro linhas.
+
+## Imagem Open Graph
+
+O cartão social usa a imagem institucional em JPEG progressivo, com **1200×630 px**, em `/img/ulysses/atlas/og-ulysses.jpg`. A `og:image` foi declarada no `index.html` com URL absoluta, URL segura, formato, dimensões e texto alternativo; as tags Twitter correspondentes usam o mesmo ativo. A escolha de JPEG garante ampla compatibilidade com pré-visualizadores sociais, enquanto o site mantém os ativos de interface em WebP.

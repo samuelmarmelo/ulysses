@@ -1,5 +1,9 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Auditar a og:image e os metadados sociais atualmente publicados.
+- [x] Criar uma imagem social 1200×630 compatível com a Meta e hospedá-la no projeto.
+- [x] Declarar de forma explícita todas as tags Open Graph e Twitter necessárias no HTML.
+- [x] Validar o build, a resposta pública do ativo e a URL de reindexação da Meta.
 - [x] Mapear títulos que ultrapassam duas linhas na Hero e nas seções.
 - [x] Ajustar largura, escala e quebras de leitura para no máximo duas linhas.
 - [x] Validar a composição tipográfica em desktop e mobile antes da publicação.
