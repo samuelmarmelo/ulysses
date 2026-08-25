@@ -7,8 +7,8 @@ const check = (condition, message) => { if (!condition) failures.push(message); 
 const read = async (file) => readFile(resolve(root, file), "utf8").catch(() => "");
 const exists = async (file) => access(resolve(root, file)).then(() => true).catch(() => false);
 
-const [index, landing, segmentPage, vesselPage, fleetSource, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson] = await Promise.all([
-  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"),
+const [index, landing, segmentPage, vesselPage, fleetSource, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson, fleetGrid, fleetPage] = await Promise.all([
+  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"), read("assets/js/components/fleet-grid.ts"), read("assets/js/components/fleet-page.ts"),
 ]);
 
 check(index.includes("Ulysses Apoio Marítimo"), "index: marca Ulysses ausente");
@@ -35,14 +35,19 @@ check(!segmentPage.includes('atlas-eyebrow') && !vesselPage.includes('atlas-eyeb
 check(fleetSource.includes('type FleetSegment = "operation" | "tourism"'), "frota: segmentação Operação/Turismo ausente");
 check(fleetSource.includes('tourismImage'), "frota: imagem específica de Turismo ausente");
 check(fleetSource.includes('oceanic32-turismo.webp'), "frota: foto oficial da Oceanic 32 ausente");
+check(fleetSource.includes('ulysses-iii-2026.webp'), "frota: foto atualizada da Ulysses III ausente");
 check(!fleetSource.includes('ulysses-open'), "frota: Ulysses Open ainda presente");
 check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmentos ausente");
+check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
+check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
+check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
 check(vercelConfig.includes('"src": "/operacao/?"') && vercelConfig.includes('"dest": "/operacao/index.html"'), "Vercel: rota limpa de Operação ausente");
 check(vercelConfig.includes('"src": "/turismo/?"') && vercelConfig.includes('"dest": "/turismo/index.html"'), "Vercel: rota limpa de Turismo ausente");
+check(vercelConfig.includes('"src": "/frota/?"') && vercelConfig.includes('"dest": "/frota/index.html"'), "Vercel: rota limpa de Frota ausente");
 check(!viteConfig.includes('frota/ulysses-open/index.html'), "build: página Ulysses Open ainda exposta");
 
-for (const file of ["dist/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
+for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
   check(await exists(file), `asset/build: ${file} ausente`);
 }
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {

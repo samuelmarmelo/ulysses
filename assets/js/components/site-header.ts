@@ -5,6 +5,7 @@ const navigation = [
   ["/operacao/#atuacao", "Atuação"],
   ["/operacao/", "Operação"],
   ["/turismo/", "Turismo"],
+  ["/frota/", "Frota"],
   ["/operacao/#estrutura", "Estrutura"],
   ["/operacao/#contato", "Contato"],
 ] as const;

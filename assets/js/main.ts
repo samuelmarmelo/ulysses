@@ -2,6 +2,7 @@ import "../css/design-system.css";
 import "../css/style.css";
 import "../css/atlas.css";
 import { renderLandingPage } from "./components/landing";
+import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
 import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
@@ -69,6 +70,13 @@ async function boot(): Promise<void> {
   }
   if (page === "vessel") {
     app.innerHTML = renderVesselPage(document.documentElement.dataset.vesselSlug ?? "");
+    return;
+  }
+  if (page === "fleet") {
+    app.innerHTML = renderFleetPage();
+    initNavigation();
+    initSmoothScroll();
+    initSectionObserver();
     return;
   }
   if (page === "operation" || page === "tourism") {
