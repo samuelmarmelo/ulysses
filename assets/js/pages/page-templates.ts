@@ -6,6 +6,8 @@
  * pipeline JavaScript/TypeScript.
  */
 
+import { renderSiteFooter } from "../components/site-footer";
+
 export type PageKey = "home" | "privacy" | "cookies" | "terms";
 
 const HOME_BODY = String.raw`
@@ -895,5 +897,5 @@ const PAGE_BODIES: Record<PageKey, string> = {
 };
 
 export function renderPage(key: PageKey): string {
-  return PAGE_BODIES[key];
+  return `${PAGE_BODIES[key]}${renderSiteFooter()}`;
 }

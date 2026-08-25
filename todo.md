@@ -1,6 +1,9 @@
 # Migração do redesign Atlas Náutico
 
 - [x] Reduzir a homepage à Hero dual aprovada.
+- [x] Auditar o rodapé compartilhado e confirmar Jurujuba Iate Clube, Niterói — RJ como a localização institucional.
+- [x] Adicionar o componente reutilizável de rodapé com widget Google Maps às páginas ativas.
+- [x] Validar o mapa global em desktop e mobile antes da revisão e publicação.
 - [x] Auditar a grade histórica e confirmar as dez embarcações ativas da frota.
 - [x] Criar componente reutilizável de cards e a página de catálogo `/frota/`.
 - [x] Atualizar a imagem institucional da Ulysses III e validar os ativos, rotas e responsividade.
