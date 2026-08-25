@@ -32,3 +32,7 @@ A revisão posterior do título confirmou, em desktop, a Hero em duas linhas nat
 ## Imagem Open Graph
 
 O cartão social usa a imagem institucional em JPEG progressivo, com **1200×630 px**, em `/img/ulysses/atlas/og-ulysses.jpg`. A `og:image` foi declarada no `index.html` com URL absoluta, URL segura, formato, dimensões e texto alternativo; as tags Twitter correspondentes usam o mesmo ativo. A escolha de JPEG garante ampla compatibilidade com pré-visualizadores sociais, enquanto o site mantém os ativos de interface em WebP.
+
+## Grade de contato
+
+A grade de detalhes de contato deixou de usar uma primeira coluna fixa de 25 px, que permitia a sobreposição de texto. Ela agora dimensiona o rótulo pelo próprio conteúdo e reserva a segunda coluna para o valor. Em telas estreitas, os dois campos são empilhados para preservar a leitura de telefone, e-mail e endereço.
