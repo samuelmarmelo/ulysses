@@ -26,6 +26,9 @@ check(!landing.includes('class="atlas-differentials"') && !landing.includes('cla
 check(segmentPage.includes('class="atlas-segment-stat-grid"'), "Atlas: diferenciais não foram redistribuídos para Operação");
 check(segmentPage.includes('class="atlas-segment-fleet"'), "Atlas: frota não foi redistribuída para páginas internas");
 check(segmentPage.includes('class="atlas-segment-contact"'), "Atlas: contato não foi redistribuído para páginas internas");
+check(["Transporte", "Mergulho", "Salvatagem", "Monitoramento", "Batimetria", "Sinalização"].every((service) => segmentPage.includes(`<h3>${service}</h3>`)), "Operação: cards das seis soluções institucionais ausentes");
+check(["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"].every((asset) => segmentPage.includes(`/img/ulysses/atlas/services/${asset}.webp`)), "Operação: imagens WebP dos cards ausentes");
+check(atlasStyles.includes(".atlas-segment-services li>img") && atlasStyles.includes("@media (max-width:800px){.atlas-segment-services ul"), "Operação: estilo responsivo dos cards ilustrados ausente");
 check(!landing.includes('class="atlas-eyebrow"'), "Atlas: pré-título remanescente na homepage");
 check(!segmentPage.includes('atlas-eyebrow') && !vesselPage.includes('atlas-eyebrow'), "Atlas: pré-título remanescente em páginas internas");
 
@@ -41,6 +44,9 @@ check(!viteConfig.includes('frota/ulysses-open/index.html'), "build: página Uly
 
 for (const file of ["dist/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
   check(await exists(file), `asset/build: ${file} ausente`);
+}
+for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
+  check(await exists(`public/img/ulysses/atlas/services/${asset}.webp`), `asset: imagem de solução ${asset} ausente`);
 }
 for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "mascote", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
   check(await exists(`dist/frota/${slug}/index.html`), `build: página da embarcação ${slug} ausente`);

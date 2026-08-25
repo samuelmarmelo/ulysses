@@ -1,6 +1,9 @@
 # Migração do redesign Atlas Náutico
 
 - [x] Reduzir a homepage à Hero dual aprovada.
+- [x] Mapear as seis soluções e os ativos oficiais da página original de Operação Marítima.
+- [x] Integrar imagens WebP aos cards de Transporte, Mergulho, Salvatagem, Monitoramento, Batimetria e Sinalização.
+- [x] Validar os cards de soluções em desktop e mobile antes da revisão e publicação.
 - [x] Remover sublinhados e reduzir a escala dos títulos de Operação e Turismo.
 - [x] Redistribuir diferenciais, atuação, estrutura e contato para as páginas de Operação e Turismo.
 - [x] Validar rotas, responsividade e ausência de conteúdo residual na homepage.
