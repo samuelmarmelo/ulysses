@@ -13,3 +13,14 @@ O redesign corporativo foi transferido para a branch `feat/atlas-nautico-redesig
 ## Evidências de verificação
 
 A homepage foi revisada em prévia local. A Hero, a navegação, a escala tipográfica, o CTA comercial e a hierarquia operacional renderizaram sem erro visível. A rota `/frota/rinter-ii/` também foi revisada após o carregamento completo, confirmando fotografia, resumo, ficha técnica e retorno ao catálogo. A tipagem, o build multipágina e o validador institucional foram executados com sucesso antes da revisão final.
+
+## Sequência de integração
+
+| Etapa | Referência |
+| --- | --- |
+| Backup da main anterior | `backup/main-2026-08-25-pre-atlas` em `39f493c` |
+| Implementação revisada | `feat/atlas-nautico-redesign` em `b84c28c` |
+| Pull request | [#8](https://github.com/marketingwebsam/ulysses/pull/8) |
+| Merge na main | `550ef19` |
+
+O parecer de code review foi registrado na pull request antes do merge. A integração de check-runs não estava acessível para este token (HTTP 403), portanto a decisão foi suportada pelas validações locais documentadas, pela revisão visual e pela ausência de regras de proteção disponíveis para o repositório privado.
