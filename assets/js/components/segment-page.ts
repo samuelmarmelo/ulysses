@@ -5,7 +5,14 @@ import { renderSiteHeader } from "./site-header";
 type Segment = "operation" | "tourism";
 
 const escapeHtml = (value: string): string => value.replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character] ?? character);
-const services = ["Transporte de passageiros", "Transporte de cargas", "Apoio marítimo", "Apoio ao mergulho", "Inspeções subaquáticas", "Batimetria", "Monitoramento ambiental", "Salvatagem", "Sinalização náutica"];
+const services = [
+  `<img src="/img/ulysses/atlas/services/transporte.webp" alt="" loading="lazy"><h3>Transporte</h3>`,
+  `<img src="/img/ulysses/atlas/services/mergulho.webp" alt="" loading="lazy"><h3>Mergulho</h3>`,
+  `<img src="/img/ulysses/atlas/services/salvatagem.webp" alt="" loading="lazy"><h3>Salvatagem</h3>`,
+  `<img src="/img/ulysses/atlas/services/monitoramento.webp" alt="" loading="lazy"><h3>Monitoramento</h3>`,
+  `<img src="/img/ulysses/atlas/services/batimetria.webp" alt="" loading="lazy"><h3>Batimetria</h3>`,
+  `<img src="/img/ulysses/atlas/services/sinalizacao.webp" alt="" loading="lazy"><h3>Sinalização</h3>`,
+] as const;
 const differentials = [["Logística integrada", "Coordenação de diferentes recursos em uma única operação."], ["Frota própria", "Embarcações adequadas a diferentes escalas de mobilização."], ["Estrutura terrestre", "Base de apoio para organização, equipamentos e equipes."], ["Conhecimento local", "Experiência construída nas operações da Baía de Guanabara."]] as const;
 const routes = ["Praia Vermelha", "Arquipélago das Cagarras", "Urca", "Rio Branco", "Adão e Eva", "Itaipu"];
 
