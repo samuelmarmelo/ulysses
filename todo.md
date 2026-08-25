@@ -1,6 +1,9 @@
 # Migração do redesign Atlas Náutico
 
 - [x] Reduzir a homepage à Hero dual aprovada.
+- [x] Auditar a grade histórica e confirmar as dez embarcações ativas da frota.
+- [x] Criar componente reutilizável de cards e a página de catálogo `/frota/`.
+- [x] Atualizar a imagem institucional da Ulysses III e validar os ativos, rotas e responsividade.
 - [x] Mapear as seis soluções e os ativos oficiais da página original de Operação Marítima.
 - [x] Integrar imagens WebP aos cards de Transporte, Mergulho, Salvatagem, Monitoramento, Batimetria e Sinalização.
 - [x] Validar os cards de soluções em desktop e mobile antes da revisão e publicação.

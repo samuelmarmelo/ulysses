@@ -14,6 +14,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, "index.html"),
+        frota: path.resolve(import.meta.dirname, "frota/index.html"),
         operacao: path.resolve(import.meta.dirname, "operacao/index.html"),
         turismo: path.resolve(import.meta.dirname, "turismo/index.html"),
         privacidade: path.resolve(import.meta.dirname, "politica-de-privacidade.html"),

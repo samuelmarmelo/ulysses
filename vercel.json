@@ -40,6 +40,10 @@
       "dest": "/politica-de-cookies.html"
     },
     {
+      "src": "/frota/?",
+      "dest": "/frota/index.html"
+    },
+    {
       "src": "/operacao/?",
       "dest": "/operacao/index.html"
     },
