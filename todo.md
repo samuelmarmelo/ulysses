@@ -1,5 +1,9 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Reduzir a homepage à Hero dual aprovada.
+- [x] Remover sublinhados e reduzir a escala dos títulos de Operação e Turismo.
+- [x] Redistribuir diferenciais, atuação, estrutura e contato para as páginas de Operação e Turismo.
+- [x] Validar rotas, responsividade e ausência de conteúdo residual na homepage.
 - [x] Publicar a foto de frota fornecida como ativo WebP da Hero.
 - [x] Aplicar o novo fundo à composição dual Operação/Turismo.
 - [x] Validar o contraste dos textos e o enquadramento responsivo.

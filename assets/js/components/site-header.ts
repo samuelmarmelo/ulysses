@@ -1,12 +1,12 @@
 import { escapeHtml } from "../utils/safe-widget";
 
 const navigation = [
-  ["/#diferenciais", "Diferenciais"],
-  ["/#atuacao", "Atuação"],
+  ["/operacao/#diferenciais", "Diferenciais"],
+  ["/operacao/#atuacao", "Atuação"],
   ["/operacao/", "Operação"],
   ["/turismo/", "Turismo"],
-  ["/#estrutura", "Estrutura"],
-  ["/#contato", "Contato"],
+  ["/operacao/#estrutura", "Estrutura"],
+  ["/operacao/#contato", "Contato"],
 ] as const;
 
 export function renderSiteHeader(): string {
