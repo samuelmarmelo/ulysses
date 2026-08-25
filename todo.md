@@ -1,5 +1,9 @@
 # Migração do redesign Atlas Náutico
 
+- [ ] Confirmar o commit anterior à reestruturação Operação/Turismo como ponto de restauração.
+- [ ] Criar branch de reversão que preserve tipografia, contato e Open Graph já aprovados.
+- [ ] Reverter exclusivamente a reestruturação ampla, sem excluir arquivos estruturais.
+- [ ] Validar, revisar e integrar a restauração na main.
 - [x] Consolidar embarcações, roteiros e fotos oficiais do site anterior e do PDF.
 - [x] Definir as páginas e categorias de frota para Operação e Turismo, permitindo duplicidade de embarcações aplicáveis.
 - [x] Remover os pré-títulos `atlas-eyebrow` de todas as seções e reorganizar a hierarquia de conteúdo.
