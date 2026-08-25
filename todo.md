@@ -1,5 +1,8 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Mapear títulos que ultrapassam duas linhas na Hero e nas seções.
+- [x] Ajustar largura, escala e quebras de leitura para no máximo duas linhas.
+- [x] Validar a composição tipográfica em desktop e mobile antes da publicação.
 - [x] Auditar o estado da `main`, o histórico recente e as regras de proteção do repositório.
 - [x] Criar uma branch remota de backup a partir da `main` atual.
 - [x] Criar branch isolada para transferir o redesign aprovado do protótipo.

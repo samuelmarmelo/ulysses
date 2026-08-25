@@ -24,3 +24,7 @@ A homepage foi revisada em prévia local. A Hero, a navegação, a escala tipogr
 | Merge na main | `550ef19` |
 
 O parecer de code review foi registrado na pull request antes do merge. A integração de check-runs não estava acessível para este token (HTTP 403), portanto a decisão foi suportada pelas validações locais documentadas, pela revisão visual e pela ausência de regras de proteção disponíveis para o repositório privado.
+
+## Composição de títulos
+
+A revisão posterior do título confirmou, em desktop, a Hero em duas linhas naturais: **“Operações marítimas com”** e **“inteligência operacional.”**. Os limites das seções foram ampliados e balanceados para evitar que títulos institucionais ocupem três ou quatro linhas.
