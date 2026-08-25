@@ -1,5 +1,8 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Identificar a regra de grade que sobrepõe rótulos e valores em Contato.
+- [x] Separar semanticamente rótulos e valores com colunas flexíveis e quebra controlada.
+- [x] Validar a seção de contato sem sobreposição em desktop e mobile.
 - [x] Auditar a og:image e os metadados sociais atualmente publicados.
 - [x] Criar uma imagem social 1200×630 compatível com a Meta e hospedá-la no projeto.
 - [x] Declarar de forma explícita todas as tags Open Graph e Twitter necessárias no HTML.
