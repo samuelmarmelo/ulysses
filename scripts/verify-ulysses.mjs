@@ -44,6 +44,7 @@ check(siteFooter.includes('www.google.com/maps') && siteFooter.includes('loading
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(segmentPage.includes("operacao-institucional.webp"), "operação: foto institucional da Hero ausente");
+check(atlasStyles.includes("@media (min-width:1441px){html{background:#e9f1f4}body{width:1440px") && atlasStyles.includes(".atlas-header{left:50%;width:1440px"), "layout: largura máxima de 1440px em desktop ausente");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
 check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
 check(vercelConfig.includes('"src": "/operacao/?"') && vercelConfig.includes('"dest": "/operacao/index.html"'), "Vercel: rota limpa de Operação ausente");

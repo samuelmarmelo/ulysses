@@ -56,3 +56,6 @@
 - [x] Confirmar e preparar o ativo institucional da embarcação para o fundo da Hero de Operação Marítima.
 - [x] Aplicar o novo fundo sem alterar a estrutura da página, o texto ou as rotas de Operação.
 - [x] Validar o enquadramento, o contraste e a responsividade da Hero em desktop e mobile antes da revisão.
+- [x] Mapear os contêineres Atlas e definir a regra global de largura máxima de 1440 px no desktop.
+- [x] Aplicar a largura máxima sem limitar o canvas de fundo das seções ou afetar os breakpoints móveis.
+- [x] Validar páginas principais em desktop amplo e em mobile antes da revisão e integração.
