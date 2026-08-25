@@ -8,7 +8,7 @@
 - [x] Inserir roteiros turísticos, CTA anterior à Estrutura, imagens internas tratadas e mapa de localização.
 - [x] Refinar máscaras, arredondamentos, contraste, Setores, Trajetória e Contato.
 - [ ] Gerar uma nova imagem de capa com embarcações adicionais quando a cota visual estiver disponível.
-- [ ] Executar revisão visual, testes, documentação, code review e merge para a main.
+- [x] Executar revisão visual, testes, documentação, code review e merge para a main.
 - [x] Identificar a regra de grade que sobrepõe rótulos e valores em Contato.
 - [x] Separar semanticamente rótulos e valores com colunas flexíveis e quebra controlada.
 - [x] Validar a seção de contato sem sobreposição em desktop e mobile.
