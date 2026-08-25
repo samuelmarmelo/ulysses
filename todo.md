@@ -1,5 +1,14 @@
 # Migração do redesign Atlas Náutico
 
+- [x] Consolidar embarcações, roteiros e fotos oficiais do site anterior e do PDF.
+- [x] Definir as páginas e categorias de frota para Operação e Turismo, permitindo duplicidade de embarcações aplicáveis.
+- [x] Remover os pré-títulos `atlas-eyebrow` de todas as seções e reorganizar a hierarquia de conteúdo.
+- [x] Remasterizar Hero, Diferenciais, Como Atuamos e Estrutura terrestre conforme a revisão.
+- [x] Criar os grids de Operação e Turismo, corrigir a foto oficial da Oceanic 32 e remover Ulysses Open de todas as superfícies.
+- [x] Inserir roteiros turísticos, CTA anterior à Estrutura, imagens internas tratadas e mapa de localização.
+- [x] Refinar máscaras, arredondamentos, contraste, Setores, Trajetória e Contato.
+- [ ] Gerar uma nova imagem de capa com embarcações adicionais quando a cota visual estiver disponível.
+- [ ] Executar revisão visual, testes, documentação, code review e merge para a main.
 - [x] Identificar a regra de grade que sobrepõe rótulos e valores em Contato.
 - [x] Separar semanticamente rótulos e valores com colunas flexíveis e quebra controlada.
 - [x] Validar a seção de contato sem sobreposição em desktop e mobile.
