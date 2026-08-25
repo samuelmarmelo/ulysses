@@ -7,8 +7,8 @@ const check = (condition, message) => { if (!condition) failures.push(message); 
 const read = async (file) => readFile(resolve(root, file), "utf8").catch(() => "");
 const exists = async (file) => access(resolve(root, file)).then(() => true).catch(() => false);
 
-const [index, landing, segmentPage, vesselPage, fleetSource, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson, fleetGrid, fleetPage] = await Promise.all([
-  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"), read("assets/js/components/fleet-grid.ts"), read("assets/js/components/fleet-page.ts"),
+const [index, landing, segmentPage, vesselPage, fleetSource, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson, fleetGrid, fleetPage, siteFooter, pageTemplates] = await Promise.all([
+  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"), read("assets/js/components/fleet-grid.ts"), read("assets/js/components/fleet-page.ts"), read("assets/js/components/site-footer.ts"), read("assets/js/pages/page-templates.ts"),
 ]);
 
 check(index.includes("Ulysses Apoio Marítimo"), "index: marca Ulysses ausente");
@@ -40,6 +40,9 @@ check(!fleetSource.includes('ulysses-open'), "frota: Ulysses Open ainda presente
 check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmentos ausente");
 check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
 check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
+check(siteFooter.includes('www.google.com/maps') && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
+check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
+check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
 check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
 check(vercelConfig.includes('"src": "/operacao/?"') && vercelConfig.includes('"dest": "/operacao/index.html"'), "Vercel: rota limpa de Operação ausente");
