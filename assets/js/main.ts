@@ -1,13 +1,15 @@
 import "../css/design-system.css";
 import "../css/style.css";
+import "../css/atlas.css";
 import { renderLandingPage } from "./components/landing";
+import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
 
 function initNavigation(): void {
 safeInit("navigation", () => {
-  const header = document.querySelector<HTMLElement>(".navbar");
-  const toggle = document.querySelector<HTMLButtonElement>(".navbar__toggle");
-  const nav = document.querySelector<HTMLElement>(".navbar__nav");
+  const header = document.querySelector<HTMLElement>(".atlas-header");
+  const toggle = document.querySelector<HTMLButtonElement>(".atlas-menu");
+  const nav = document.querySelector<HTMLElement>(".atlas-nav");
   if (!header || !toggle || !nav) return;
 
   const closeMenu = (): void => {
@@ -21,12 +23,9 @@ safeInit("navigation", () => {
   nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
 
-  let lastScroll = 0;
   window.addEventListener("scroll", () => {
     const current = window.scrollY;
     header.classList.toggle("is-condensed", current > 60);
-    header.classList.toggle("is-hidden", current > lastScroll && current > 320 && !header.classList.contains("is-open"));
-    lastScroll = current;
   }, { passive: true });
 });
 }
@@ -54,18 +53,6 @@ safeInit("section-observer", () => {
 });
 }
 
-async function initHeroFleetSlider(): Promise<void> {
-  const container = document.getElementById("hero-fleet-slider");
-  if (!container) return;
-
-  try {
-    const { mountHeroFleetSlider } = await import("./components/HeroFleetSlider");
-    mountHeroFleetSlider(container);
-  } catch {
-    container.dataset.enhancement = "fallback";
-  }
-}
-
 async function boot(): Promise<void> {
   const app = document.getElementById("app");
   if (!app) return;
@@ -79,9 +66,12 @@ async function boot(): Promise<void> {
     initSmoothScroll();
     return;
   }
+  if (page === "vessel") {
+    app.innerHTML = renderVesselPage(document.documentElement.dataset.vesselSlug ?? "");
+    return;
+  }
 
   app.innerHTML = renderLandingPage();
-  void initHeroFleetSlider();
   initNavigation();
   initSmoothScroll();
   initSectionObserver();
