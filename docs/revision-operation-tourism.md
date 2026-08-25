@@ -28,3 +28,7 @@ Os pré-títulos `atlas-eyebrow` serão removidos. Hero, diferenciais, Como Atua
 As prévias de desktop confirmaram a entrada dual na homepage, com Hero centralizada e duas ações para Operação e Turismo. A página de Operação exibiu as dez embarcações aplicáveis sem Ulysses Open. A página de Turismo exibiu os seis roteiros confirmados e as quatro embarcações aplicáveis, com a Oceanic 32 usando a fotografia oficial de Turismo.
 
 > A geração de uma nova cena de capa não foi concluída porque a cota diária de geração visual estava esgotada. A Hero existente foi preservada, conforme solicitado; os novos ativos de plataforma, equipe e Oceanic 32 vieram diretamente do site institucional anterior.
+
+## Integração
+
+A reestruturação foi revisada na [PR #12](https://github.com/marketingwebsam/ulysses/pull/12) e integrada à `main` no commit `be51128`. A validação final aprovou tipagem, build multipágina, rotas de Operação e Turismo, retirada de Ulysses Open das superfícies renderizadas, ativos WebP e a ausência de pré-títulos `atlas-eyebrow` nos componentes ativos.
