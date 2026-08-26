@@ -59,3 +59,7 @@
 - [x] Mapear os contêineres Atlas e definir a regra global de largura máxima de 1440 px no desktop.
 - [x] Aplicar a largura máxima sem limitar o canvas de fundo das seções ou afetar os breakpoints móveis.
 - [x] Validar páginas principais em desktop amplo e em mobile antes da revisão e integração.
+- [x] Confirmar os ativos institucionais da Baía, dos destinos e da trajetória de Turismo.
+- [x] Criar um componente global, acessível e responsivo de cards para os destinos de Turismo.
+- [x] Aplicar a Hero da Baía, a seção de destinos e a narrativa histórica sem alterar as rotas existentes.
+- [x] Validar desktop, mobile, build e acessibilidade antes da revisão e integração.
