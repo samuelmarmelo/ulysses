@@ -57,7 +57,7 @@ check(contentCardGrid.includes("atlas-content-card") && contentCardGrid.includes
 check(["Logística integrada", "Frota própria", "Estrutura terrestre", "Conhecimento local"].every((differential) => operationDifferentials.includes(differential)), "operação: coleção completa de diferenciais ausente");
 check(atlasStyles.includes(".atlas-content-card-grid--operation") && atlasStyles.includes(".atlas-segment-intro--illustrated"), "operação: variante visual dos diferenciais ausente");
 check(["Praia Vermelha", "Arquipélago das Cagarras", "Urca", "Rio Branco", "Adão e Eva", "Itaipu"].every((destination) => tourismData.includes(destination)), "turismo: coleção completa de destinos ausente");
-check(atlasStyles.includes("@media (min-width:1441px){html{background:#e9f1f4}body{width:1440px") && atlasStyles.includes(".atlas-header{left:50%;width:1440px"), "layout: largura máxima de 1440px em desktop ausente");
+check(atlasStyles.includes("@media (min-width:1441px){html{background:#fff}body{width:100%;max-width:none;margin:0;box-shadow:none}") && atlasStyles.includes(".atlas-header{left:0;width:100%;max-width:none;transform:none;padding-inline:max(4.8vw,calc((100vw - 1440px)/2))}") && atlasStyles.includes("padding-inline:max(7vw,calc((100vw - 1440px)/2))"), "layout: canvas full-width ou containers internos de 1440px em desktop ausentes");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
 check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
 check(vercelConfig.includes('"src": "/operacao/?"') && vercelConfig.includes('"dest": "/operacao/index.html"'), "Vercel: rota limpa de Operação ausente");
