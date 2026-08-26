@@ -92,3 +92,6 @@ html[data-page="fleet"] .atlas-header{background:rgba(6,29,52,.96);box-shadow:0 
 @media (max-width:560px){.atlas-content-card-grid--operation{grid-template-columns:1fr}}
 /* Atlas Náutico — Serviços de Operação: sequência vertical de cards com CTA posterior para contato comercial. */
 .atlas-segment-services__content{display:grid;gap:1.75rem;align-content:start}.atlas-segment-services__content>ul{grid-template-columns:1fr}.atlas-segment-services__cta{justify-self:start}
+/* Atlas Náutico — Frota de Operação: introdução institucional em uma única coluna, sem quebras artificiais no desktop. */
+.atlas-segment-fleet__heading{grid-template-columns:1fr;justify-items:center;gap:1.25rem;max-width:960px;margin-inline:auto;text-align:center}.atlas-segment-fleet__heading h2{max-width:none;white-space:nowrap}.atlas-segment-fleet__heading p{max-width:56ch;margin:0}.atlas-segment-fleet__heading .atlas-segment-text-link{margin-top:.35rem}
+@media (max-width:800px){.atlas-segment-fleet__heading h2{white-space:normal;text-wrap:balance}}

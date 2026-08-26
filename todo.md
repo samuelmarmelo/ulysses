@@ -69,3 +69,7 @@
 - [x] Reorganizar os seis cards de serviços de Operação em uma coluna sem remover os ativos existentes.
 - [x] Inserir um CTA institucional reutilizável imediatamente após a grade de serviços.
 - [x] Validar a composição em desktop e mobile antes da revisão e integração.
+- [x] Reorganizar a introdução da frota de Operação em uma única coluna com conteúdo centralizado.
+- [x] Remover limites tipográficos que provoquem quebras artificiais no título e no texto de apoio.
+- [x] Validar em desktop e mobile a centralização, a coluna única e a ausência de overflow do refinamento de frota.
+- [x] Executar revisão técnica e integrar o refinamento de frota à main.
