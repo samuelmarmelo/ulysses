@@ -92,4 +92,4 @@
 - [x] Aplicar a sobreposição visual em toda a imagem da Hero de Operação.
 - [x] Centralizar a composição da Hero e remover limites que forcem quebras no título.
 - [x] Validar em desktop e mobile a sobreposição integral, a centralização e a ausência de overflow da Hero de Operação.
-- [ ] Executar revisão técnica e integrar a correção da Hero de Operação à main.
+- [x] Executar revisão técnica e integrar a correção da Hero de Operação à main.
