@@ -1,6 +1,6 @@
 # Mapa no rodapé global
 
-O componente `assets/js/components/site-footer.ts` concentra o rodapé institucional e o widget incorporado do Google Maps. Ele utiliza a localização já publicada no site: **Jurujuba Iate Clube, Niterói — RJ**.
+O componente `assets/js/components/site-footer.ts` concentra o rodapé institucional e o widget incorporado do Google Maps. O título exibido no rodapé é **Jurujuba, Niterói - RJ**, com hífen convencional e sem quebra artificial em larguras usuais. O mapa continua utilizando a localização institucional de Jurujuba Iate Clube, Niterói - RJ.
 
 O mapa é carregado de forma preguiçosa (`loading="lazy"`), possui título acessível e é acompanhado por um link alternativo para a pesquisa da localização no Google Maps. O componente foi integrado à homepage, às páginas de Operação, Turismo, Frota e detalhes de embarcação. As páginas institucionais também o recebem no retorno comum de seus modelos.
 
@@ -14,3 +14,7 @@ O mapa é carregado de forma preguiçosa (`loading="lazy"`), possui título aces
 ## Conferência visual
 
 A prévia da página de Operação confirmou o rodapé após o conteúdo institucional, o mapa carregado na área de Jurujuba Iate Clube, o link **Abrir no Google Maps** e a disposição em duas colunas no desktop.
+
+Na medição desktop, o título `Jurujuba, Niterói - RJ` usou `white-space: nowrap`, apresentou uma única linha e não causou overflow horizontal.
+
+Em 390 px, o título manteve a grafia com hífen, adaptou a regra de espaço em branco para `normal`, permaneceu em uma linha útil de 286 px e não causou overflow horizontal.
