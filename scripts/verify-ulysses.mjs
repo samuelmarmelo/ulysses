@@ -7,8 +7,8 @@ const check = (condition, message) => { if (!condition) failures.push(message); 
 const read = async (file) => readFile(resolve(root, file), "utf8").catch(() => "");
 const exists = async (file) => access(resolve(root, file)).then(() => true).catch(() => false);
 
-const [index, landing, segmentPage, vesselPage, fleetSource, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson, fleetGrid, fleetPage, siteFooter, pageTemplates] = await Promise.all([
-  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"), read("assets/js/components/fleet-grid.ts"), read("assets/js/components/fleet-page.ts"), read("assets/js/components/site-footer.ts"), read("assets/js/pages/page-templates.ts"),
+const [index, landing, segmentPage, vesselPage, fleetSource, tourismData, contentCardGrid, mainScript, atlasStyles, designSystem, viteConfig, vercelConfig, packageJson, fleetGrid, fleetPage, siteFooter, pageTemplates] = await Promise.all([
+  read("index.html"), read("assets/js/components/landing.ts"), read("assets/js/components/segment-page.ts"), read("assets/js/components/vessel-page.ts"), read("assets/js/data/fleet.ts"), read("assets/js/data/tourism.ts"), read("assets/js/components/content-card-grid.ts"), read("assets/js/main.ts"), read("assets/css/atlas.css"), read("assets/css/design-system.css"), read("vite.config.ts"), read("vercel.json"), read("package.json"), read("assets/js/components/fleet-grid.ts"), read("assets/js/components/fleet-page.ts"), read("assets/js/components/site-footer.ts"), read("assets/js/pages/page-templates.ts"),
 ]);
 
 check(index.includes("Ulysses Apoio Marítimo"), "index: marca Ulysses ausente");
@@ -44,6 +44,9 @@ check(siteFooter.includes('www.google.com/maps') && siteFooter.includes('loading
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(segmentPage.includes("operacao-institucional.webp"), "operação: foto institucional da Hero ausente");
+check(segmentPage.includes("hero-baia.webp") && segmentPage.includes("atlas-tourism-destinations") && segmentPage.includes("atlas-tourism-history"), "turismo: Hero, destinos ou história ausentes");
+check(contentCardGrid.includes("atlas-content-card") && contentCardGrid.includes("aria-label") && contentCardGrid.includes("aria-hidden") && contentCardGrid.includes("if (!cards.length) return \"\""), "cards: componente global acessível ausente");
+check(["Praia Vermelha", "Arquipélago das Cagarras", "Urca", "Rio Branco", "Adão e Eva", "Itaipu"].every((destination) => tourismData.includes(destination)), "turismo: coleção completa de destinos ausente");
 check(atlasStyles.includes("@media (min-width:1441px){html{background:#e9f1f4}body{width:1440px") && atlasStyles.includes(".atlas-header{left:50%;width:1440px"), "layout: largura máxima de 1440px em desktop ausente");
 check(viteConfig.includes('operacao/index.html') && viteConfig.includes('turismo/index.html'), "build: entradas de Operação e Turismo ausentes");
 check(viteConfig.includes('frota/index.html'), "build: entrada de catálogo de frota ausente");
@@ -52,7 +55,7 @@ check(vercelConfig.includes('"src": "/turismo/?"') && vercelConfig.includes('"de
 check(vercelConfig.includes('"src": "/frota/?"') && vercelConfig.includes('"dest": "/frota/index.html"'), "Vercel: rota limpa de Frota ausente");
 check(!viteConfig.includes('frota/ulysses-open/index.html'), "build: página Ulysses Open ainda exposta");
 
-for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/operacao-institucional.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
+for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/tourism/hero-baia.webp", "public/img/ulysses/atlas/tourism/historia-fundo.webp", "public/img/ulysses/atlas/tourism/historia-equipe.webp", "public/img/ulysses/atlas/tourism/historia-passeio.webp", "public/img/ulysses/atlas/tourism/praia-vermelha.webp", "public/img/ulysses/atlas/tourism/cagarras.webp", "public/img/ulysses/atlas/tourism/urca.webp", "public/img/ulysses/atlas/tourism/rio-branco.webp", "public/img/ulysses/atlas/tourism/adao-eva.webp", "public/img/ulysses/atlas/tourism/itaipu.webp", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/operacao-institucional.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
   check(await exists(file), `asset/build: ${file} ausente`);
 }
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
