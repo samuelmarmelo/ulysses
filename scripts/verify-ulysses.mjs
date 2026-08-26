@@ -25,12 +25,14 @@ check(landing.includes('href="/operacao/"') && landing.includes('href="/turismo/
 check(!landing.includes('class="atlas-differentials"') && !landing.includes('class="atlas-map"'), "Atlas: homepage deve conter apenas a Hero dual");
 check(segmentPage.includes('operationDifferentials') && segmentPage.includes('variant: "operation"'), "Operação: diferenciais ilustrados não foram integrados");
 check(segmentPage.includes('class="atlas-segment-fleet"'), "Atlas: frota não foi redistribuída para páginas internas");
+check(segmentPage.includes('atlas-segment-fleet__heading') && segmentPage.includes('<h2>Frota para operação marítima.</h2>'), "Operação: introdução de frota centralizada ausente");
 check(segmentPage.includes('class="atlas-segment-contact"'), "Atlas: contato não foi redistribuído para páginas internas");
 check(["Transporte", "Mergulho", "Salvatagem", "Monitoramento", "Batimetria", "Sinalização"].every((service) => segmentPage.includes(`<h3>${service}</h3>`)), "Operação: cards das seis soluções institucionais ausentes");
 check(["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"].every((asset) => segmentPage.includes(`/img/ulysses/atlas/services/${asset}.webp`)), "Operação: imagens WebP dos cards ausentes");
 check(atlasStyles.includes(".atlas-segment-services li>img") && atlasStyles.includes("@media (max-width:800px){.atlas-segment-services ul"), "Operação: estilo responsivo dos cards ilustrados ausente");
 check(segmentPage.includes('atlas-segment-services__content') && segmentPage.includes('atlas-segment-services__cta') && segmentPage.includes('>Falar com a equipe</a>'), "Operação: CTA posterior à grade de serviços ausente");
 check(atlasStyles.includes('.atlas-segment-services__content>ul{grid-template-columns:1fr}') && atlasStyles.includes('.atlas-segment-services__cta{justify-self:start}'), "Operação: layout em coluna única dos serviços ausente");
+check(atlasStyles.includes('.atlas-segment-fleet__heading{grid-template-columns:1fr;justify-items:center') && atlasStyles.includes('.atlas-segment-fleet__heading h2{max-width:none;white-space:nowrap}'), "Operação: frota em uma coluna com título sem quebra artificial ausente");
 check(!landing.includes('class="atlas-eyebrow"'), "Atlas: pré-título remanescente na homepage");
 check(!segmentPage.includes('atlas-eyebrow') && !vesselPage.includes('atlas-eyebrow'), "Atlas: pré-título remanescente em páginas internas");
 
