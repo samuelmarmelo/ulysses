@@ -72,4 +72,4 @@
 - [x] Reorganizar a introdução da frota de Operação em uma única coluna com conteúdo centralizado.
 - [x] Remover limites tipográficos que provoquem quebras artificiais no título e no texto de apoio.
 - [x] Validar em desktop e mobile a centralização, a coluna única e a ausência de overflow do refinamento de frota.
-- [ ] Executar revisão técnica e integrar o refinamento de frota à main.
+- [x] Executar revisão técnica e integrar o refinamento de frota à main.
