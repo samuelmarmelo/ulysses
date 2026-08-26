@@ -63,3 +63,6 @@
 - [x] Criar um componente global, acessível e responsivo de cards para os destinos de Turismo.
 - [x] Aplicar a Hero da Baía, a seção de destinos e a narrativa histórica sem alterar as rotas existentes.
 - [x] Validar desktop, mobile, build e acessibilidade antes da revisão e integração.
+- [x] Identificar e preparar quatro imagens institucionais do site original para os diferenciais de Operação.
+- [x] Evoluir os cards de diferenciais com uma composição visual reutilizável, acessível e responsiva.
+- [x] Validar os cards ilustrados em desktop e mobile antes da revisão e integração.
