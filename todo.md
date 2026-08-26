@@ -76,4 +76,4 @@
 - [x] Otimizar a imagem de frota fornecida para WebP preservando a composição e a qualidade visual.
 - [x] Aplicar o novo ativo como fundo da Hero dual da página inicial sem expandir o escopo da homepage.
 - [x] Validar desktop e mobile o novo fundo de Hero, o enquadramento e a ausência de overflow.
-- [ ] Executar revisão técnica e integrar a atualização da Hero à main.
+- [x] Executar revisão técnica e integrar a atualização da Hero à main.
