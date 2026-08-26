@@ -88,4 +88,4 @@
 - [x] Remover a limitação de 1440 px aplicada ao canvas da página em telas widescreen.
 - [x] Manter header, navegação e conteúdo interno alinhados por containers com largura máxima de 1440 px.
 - [x] Validar em viewport widescreen o canvas full-width, os containers internos e a ausência de faixas laterais vazias.
-- [ ] Executar revisão técnica e integrar a correção do canvas widescreen à main.
+- [x] Executar revisão técnica e integrar a correção do canvas widescreen à main.
