@@ -66,3 +66,6 @@
 - [x] Identificar e preparar quatro imagens institucionais do site original para os diferenciais de Operação.
 - [x] Evoluir os cards de diferenciais com uma composição visual reutilizável, acessível e responsiva.
 - [x] Validar os cards ilustrados em desktop e mobile antes da revisão e integração.
+- [x] Reorganizar os seis cards de serviços de Operação em uma coluna sem remover os ativos existentes.
+- [x] Inserir um CTA institucional reutilizável imediatamente após a grade de serviços.
+- [x] Validar a composição em desktop e mobile antes da revisão e integração.
