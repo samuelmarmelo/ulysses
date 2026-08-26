@@ -73,3 +73,7 @@
 - [x] Remover limites tipográficos que provoquem quebras artificiais no título e no texto de apoio.
 - [x] Validar em desktop e mobile a centralização, a coluna única e a ausência de overflow do refinamento de frota.
 - [x] Executar revisão técnica e integrar o refinamento de frota à main.
+- [x] Otimizar a imagem de frota fornecida para WebP preservando a composição e a qualidade visual.
+- [x] Aplicar o novo ativo como fundo da Hero dual da página inicial sem expandir o escopo da homepage.
+- [x] Validar desktop e mobile o novo fundo de Hero, o enquadramento e a ausência de overflow.
+- [x] Executar revisão técnica e integrar a atualização da Hero à main.
