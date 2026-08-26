@@ -80,3 +80,8 @@
 - [x] Substituir o travessão por hífen no título de localização do rodapé.
 - [x] Impedir a quebra artificial do texto "Jurujuba, Niterói - RJ" em desktop, mantendo adaptação segura em telas estreitas.
 - [x] Validar, revisar e integrar a correção tipográfica do rodapé à main.
+- [x] Padronizar os títulos de seções das páginas internas com line-height de 1.5em.
+- [x] Reorganizar a seção de Serviços de Operação em uma coluna vertical centralizada.
+- [x] Consolidar os seis Serviços como cards institucionais preservando imagens, títulos e CTA.
+- [x] Validar em desktop e mobile os títulos internos, os cards de Serviços e a ausência de overflow.
+- [ ] Executar revisão técnica e integrar o refinamento de tipografia e Serviços à main.
