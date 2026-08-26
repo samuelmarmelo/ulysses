@@ -84,4 +84,4 @@
 - [x] Reorganizar a seção de Serviços de Operação em uma coluna vertical centralizada.
 - [x] Consolidar os seis Serviços como cards institucionais preservando imagens, títulos e CTA.
 - [x] Validar em desktop e mobile os títulos internos, os cards de Serviços e a ausência de overflow.
-- [ ] Executar revisão técnica e integrar o refinamento de tipografia e Serviços à main.
+- [x] Executar revisão técnica e integrar o refinamento de tipografia e Serviços à main.
