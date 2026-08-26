@@ -89,3 +89,7 @@
 - [x] Manter header, navegação e conteúdo interno alinhados por containers com largura máxima de 1440 px.
 - [x] Validar em viewport widescreen o canvas full-width, os containers internos e a ausência de faixas laterais vazias.
 - [x] Executar revisão técnica e integrar a correção do canvas widescreen à main.
+- [x] Aplicar a sobreposição visual em toda a imagem da Hero de Operação.
+- [x] Centralizar a composição da Hero e remover limites que forcem quebras no título.
+- [x] Validar em desktop e mobile a sobreposição integral, a centralização e a ausência de overflow da Hero de Operação.
+- [ ] Executar revisão técnica e integrar a correção da Hero de Operação à main.
