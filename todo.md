@@ -77,3 +77,6 @@
 - [x] Aplicar o novo ativo como fundo da Hero dual da página inicial sem expandir o escopo da homepage.
 - [x] Validar desktop e mobile o novo fundo de Hero, o enquadramento e a ausência de overflow.
 - [x] Executar revisão técnica e integrar a atualização da Hero à main.
+- [x] Substituir o travessão por hífen no título de localização do rodapé.
+- [x] Impedir a quebra artificial do texto "Jurujuba, Niterói - RJ" em desktop, mantendo adaptação segura em telas estreitas.
+- [ ] Validar, revisar e integrar a correção tipográfica do rodapé à main.
