@@ -79,4 +79,4 @@
 - [x] Executar revisão técnica e integrar a atualização da Hero à main.
 - [x] Substituir o travessão por hífen no título de localização do rodapé.
 - [x] Impedir a quebra artificial do texto "Jurujuba, Niterói - RJ" em desktop, mantendo adaptação segura em telas estreitas.
-- [ ] Validar, revisar e integrar a correção tipográfica do rodapé à main.
+- [x] Validar, revisar e integrar a correção tipográfica do rodapé à main.
