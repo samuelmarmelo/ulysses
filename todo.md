@@ -85,3 +85,7 @@
 - [x] Consolidar os seis Serviços como cards institucionais preservando imagens, títulos e CTA.
 - [x] Validar em desktop e mobile os títulos internos, os cards de Serviços e a ausência de overflow.
 - [x] Executar revisão técnica e integrar o refinamento de tipografia e Serviços à main.
+- [x] Remover a limitação de 1440 px aplicada ao canvas da página em telas widescreen.
+- [x] Manter header, navegação e conteúdo interno alinhados por containers com largura máxima de 1440 px.
+- [x] Validar em viewport widescreen o canvas full-width, os containers internos e a ausência de faixas laterais vazias.
+- [ ] Executar revisão técnica e integrar a correção do canvas widescreen à main.
