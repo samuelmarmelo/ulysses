@@ -70,6 +70,7 @@ async function boot(): Promise<void> {
   }
   if (page === "vessel") {
     app.innerHTML = renderVesselPage(document.documentElement.dataset.vesselSlug ?? "");
+    initNavigation();
     return;
   }
   if (page === "fleet") {
