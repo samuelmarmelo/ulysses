@@ -32,7 +32,7 @@ const HOME_BODY = String.raw`
 <div class="wa-float">
   <span class="wa-float__label">Fale pelo WhatsApp</span>
   <a
-    href="https://wa.me/5521911111111?text=Olá,%20vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações."
+    href="https://wa.me/5521980306966?text=Olá,%20vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações."
     target="_blank"
     rel="noopener noreferrer"
     class="wa-float__btn"
@@ -427,9 +427,9 @@ const HOME_BODY = String.raw`
         <h2 id="contato-title">Entre em Contato</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Estamos aqui para responder suas dúvidas e ajudá-lo a dar o próximo passo.</p>
         <ul class="contato-items">
-          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.4 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="contato-item__label">WhatsApp</div><a href="https://wa.me/5521911111111" class="contato-item__value">+55 21 91111-1111</a></div></li>
-          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="contato-item__label">E-mail</div><a href="mailto:contato@seusite.com.br" class="contato-item__value">contato@seusite.com.br</a></div></li>
-          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Rua Lorem Ipsum, 123 — Cidade, UF</span></div></li>
+          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.4 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="contato-item__label">WhatsApp</div><a href="https://wa.me/5521980306966" class="contato-item__value">+55 21 98030-6966</a></div></li>
+          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="contato-item__label">E-mail</div><a href="mailto:ulysses@ulyssesapoio.com.br" class="contato-item__value">ulysses@ulyssesapoio.com.br</a></div></li>
+          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Jurujuba, Niterói — RJ</span></div></li>
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="contato-item__label">Horário</div><span class="contato-item__value">Seg–Sex: 9h–18h | Sáb: 9h–13h</span></div></li>
         </ul>
         <!-- Mapa placeholder — substitua pelo iframe do Google Maps -->
@@ -443,7 +443,7 @@ const HOME_BODY = String.raw`
         <form class="contato-form" action="#" method="post" novalidate>
           <div class="form-group"><label class="form-label" for="nome">Nome completo *</label><input class="form-input" type="text" id="nome" name="nome" required autocomplete="name" placeholder="João da Silva" /></div>
           <div class="form-group"><label class="form-label" for="email">E-mail *</label><input class="form-input" type="email" id="email" name="email" required autocomplete="email" placeholder="joao@email.com" /></div>
-          <div class="form-group"><label class="form-label" for="telefone">WhatsApp / Telefone</label><input class="form-input" type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="+55 21 91111-1111" /></div>
+          <div class="form-group"><label class="form-label" for="telefone">WhatsApp / Telefone</label><input class="form-input" type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="+55 21 98030-6966" /></div>
           <div class="form-group"><label class="form-label" for="mensagem">Mensagem *</label><textarea class="form-textarea" id="mensagem" name="mensagem" required placeholder="Como posso te ajudar?"></textarea></div>
           <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center">
             Enviar Mensagem
@@ -490,7 +490,7 @@ const HOME_BODY = String.raw`
         QUERO COMEÇAR AGORA
         <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
-      <a href="https://wa.me/5521911111111" target="_blank" rel="noopener noreferrer" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)">
+      <a href="https://wa.me/5521980306966" target="_blank" rel="noopener noreferrer" class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)">
         Falar pelo WhatsApp
       </a>
     </div>
@@ -504,7 +504,7 @@ const HOME_BODY = String.raw`
   <div class="footer__inner">
     <div class="footer__top">
       <div class="footer__brand">
-        <span class="footer__logo-text">Nome da Empresa</span>
+        <span class="footer__logo-text">Ulysses Apoio Marítimo</span>
         <p class="footer__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Descrição breve da empresa e do que ela faz.</p>
         <div class="footer__social">
           <a href="#" class="footer__social-link" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
@@ -519,7 +519,7 @@ const HOME_BODY = String.raw`
       </div>
       <div class="footer__col">
         <h4>Contato</h4>
-        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521911111111">+55 21 91111-1111</a><a href="mailto:contato@seusite.com.br">contato@seusite.com.br</a><span>Rua Lorem Ipsum, 123</span><span>Cidade — UF, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
+        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521980306966">+55 21 98030-6966</a><a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a><span>Jurujuba, Niterói</span><span>Niterói — RJ, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
       </div>
       <div class="footer__col">
         <h4>Governança</h4>
@@ -527,7 +527,7 @@ const HOME_BODY = String.raw`
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span id="ano-atual"></span> Nome da Empresa. Todos os direitos reservados.</span>
+      <span>© <span id="ano-atual"></span> Ulysses Apoio Marítimo. Todos os direitos reservados.</span>
       <nav class="footer__governance" aria-label="Links legais"><a href="/politica-de-privacidade">Privacidade</a><a href="/termos-de-uso">Termos</a><a href="/politica-de-cookies">Cookies</a></nav>
     </div>
     <div class="footer__backlink" aria-hidden="true"><a href="https://samuelneves.com.br" rel="noopener noreferrer" tabindex="-1">Desenvolvido por samuelneves.com.br</a></div>
@@ -569,7 +569,7 @@ const PRIVACY_BODY = String.raw`
   <h1>Política de Privacidade</h1>
   <p class="meta">Última atualização: <time datetime="2025-01-01">Janeiro de 2025</time> · Em conformidade com a LGPD (Lei n.º 13.709/2018)</p>
 
-  <p>A <strong>Nome da Empresa</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede na Rua Lorem Ipsum, 123, Cidade – UF, inscrita no CNPJ sob o nº 00.000.000/0001-00, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
+  <p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede na Jurujuba, Niterói – RJ, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
 
   <p>Ao utilizar nosso site ou serviços, você concorda com os termos desta política. Caso não concorde, pedimos que não utilize nossos serviços.</p>
 
@@ -635,7 +635,7 @@ const PRIVACY_BODY = String.raw`
     <li>Opor-se ao tratamento quando este não obedecer à legislação;</li>
     <li>Peticionar perante a Autoridade Nacional de Proteção de Dados (ANPD).</li>
   </ul>
-  <p>Para exercer seus direitos, entre em contato pelo e-mail: <a href="mailto:privacidade@seusite.com.br">privacidade@seusite.com.br</a>. Responderemos em até 15 (quinze) dias úteis.</p>
+  <p>Para exercer seus direitos, entre em contato pelo e-mail: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a>. Responderemos em até 15 (quinze) dias úteis.</p>
 
   <h2>7. Segurança dos dados</h2>
   <p>Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados pessoais contra acesso não autorizado, perda, destruição ou divulgação indevida, incluindo:</p>
@@ -657,9 +657,9 @@ const PRIVACY_BODY = String.raw`
   <h2>11. Contato e Encarregado de Dados (DPO)</h2>
   <p>Para dúvidas, solicitações ou reclamações relacionadas ao tratamento dos seus dados pessoais, entre em contato:</p>
   <ul>
-    <li><strong>E-mail:</strong> <a href="mailto:privacidade@seusite.com.br">privacidade@seusite.com.br</a></li>
-    <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521911111111">+55 21 91111-1111</a></li>
-    <li><strong>Endereço:</strong> Rua Lorem Ipsum, 123 — Cidade, UF — CEP 00000-000</li>
+    <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
+    <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
+    <li><strong>Endereço:</strong> Jurujuba, Niterói — RJ</li>
   </ul>
   <p>Você também pode apresentar reclamação perante a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">www.gov.br/anpd</a>.</p>
 
@@ -701,7 +701,7 @@ const COOKIES_BODY = String.raw`
   <h1>Política de Cookies</h1>
   <p class="meta">Última atualização: <time datetime="2025-01-01">Janeiro de 2025</time> · Em conformidade com a LGPD e ePrivacy</p>
 
-  <p>Esta Política de Cookies explica o que são cookies, quais utilizamos em nosso site <strong>seusite.com.br</strong>, para que servem e como você pode gerenciá-los. Esta política complementa nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
+  <p>Esta Política de Cookies explica o que são cookies, quais utilizamos em nosso site <strong>ulyssesapoiomaritimo.vercel.app</strong>, para que servem e como você pode gerenciá-los. Esta política complementa nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
 
   <hr />
 
@@ -777,7 +777,7 @@ const COOKIES_BODY = String.raw`
   <p>Podemos atualizar esta Política de Cookies periodicamente para refletir mudanças tecnológicas ou regulatórias. A versão mais recente estará sempre disponível nesta página.</p>
 
   <h2>7. Contato</h2>
-  <p>Dúvidas sobre cookies e privacidade: <a href="mailto:privacidade@seusite.com.br">privacidade@seusite.com.br</a></p>
+  <p>Dúvidas sobre cookies e privacidade: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></p>
 
   <hr />
   <p style="font-size:0.85em;color:var(--fg-muted);text-align:center">
@@ -817,16 +817,16 @@ const TERMS_BODY = String.raw`
   <h1>Termos de Uso e Condições</h1>
   <p class="meta">Última atualização: <time datetime="2025-01-01">Janeiro de 2025</time></p>
 
-  <p>Bem-vindo ao site da <strong>Nome da Empresa</strong>. Ao acessar ou utilizar nosso site e serviços, você declara ter lido, compreendido e concordado com os presentes Termos de Uso. Caso não concorde com algum destes termos, pedimos que não utilize nossos serviços.</p>
+  <p>Bem-vindo ao site da <strong>Ulysses Apoio Marítimo</strong>. Ao acessar ou utilizar nosso site e serviços, você declara ter lido, compreendido e concordado com os presentes Termos de Uso. Caso não concorde com algum destes termos, pedimos que não utilize nossos serviços.</p>
 
   <hr />
 
   <h2>1. Identificação da empresa</h2>
-  <p><strong>Nome da Empresa</strong>, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº 00.000.000/0001-00, com sede na Rua Lorem Ipsum, 123, Cidade – UF, CEP 00000-000.</p>
-  <p>Contato: <a href="mailto:contato@seusite.com.br">contato@seusite.com.br</a> | <a href="https://wa.me/5521911111111">+55 21 91111-1111</a></p>
+  <p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede na Jurujuba, Niterói – RJ.</p>
+  <p>Contato: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a> | <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></p>
 
   <h2>2. Objeto</h2>
-  <p>Os presentes Termos regulam o acesso e uso do site <strong>seusite.com.br</strong> e dos serviços disponibilizados pela empresa, incluindo, mas não se limitando a: [descreva seus serviços aqui — ex.: consultoria de crédito, assessoria financeira, etc.].</p>
+  <p>Os presentes Termos regulam o acesso e uso do site <strong>ulyssesapoiomaritimo.vercel.app</strong> e dos serviços disponibilizados pela empresa, incluindo, mas não se limitando a: apoio marítimo, logística operacional e experiências náuticas.</p>
 
   <h2>3. Acesso ao site</h2>
   <p>O acesso ao site é gratuito. A empresa reserva-se o direito de, a qualquer tempo, sem aviso prévio:</p>
@@ -870,7 +870,7 @@ const TERMS_BODY = String.raw`
   <p>O tratamento dos seus dados pessoais é regido pela nossa <a href="/politica-de-privacidade">Política de Privacidade</a>, em conformidade com a LGPD (Lei n.º 13.709/2018). Ao utilizar nosso site, você concorda com as práticas descritas nessa política.</p>
 
   <h2>10. Lei aplicável e foro</h2>
-  <p>Estes Termos são regidos pela legislação brasileira. As partes elegem o foro da comarca de <strong>Cidade – UF</strong> para dirimir quaisquer controvérsias decorrentes deste instrumento, com renúncia expressa a qualquer outro, por mais privilegiado que seja.</p>
+  <p>Estes Termos são regidos pela legislação brasileira. As partes elegem o foro da comarca de <strong>Niterói – RJ</strong> para dirimir quaisquer controvérsias decorrentes deste instrumento, com renúncia expressa a qualquer outro, por mais privilegiado que seja.</p>
 
   <h2>11. Disposições gerais</h2>
   <p>Se qualquer disposição destes Termos for considerada inválida ou inaplicável, as demais disposições permanecerão em pleno vigor. A tolerância de qualquer descumprimento não constitui novação ou renúncia de direitos.</p>
@@ -878,8 +878,8 @@ const TERMS_BODY = String.raw`
   <h2>12. Contato</h2>
   <p>Para dúvidas sobre estes Termos de Uso, entre em contato:</p>
   <ul>
-    <li><strong>E-mail:</strong> <a href="mailto:contato@seusite.com.br">contato@seusite.com.br</a></li>
-    <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521911111111">+55 21 91111-1111</a></li>
+    <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
+    <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
   </ul>
 
   <hr />

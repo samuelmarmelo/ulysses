@@ -17,7 +17,7 @@ export type LogoShape = "standard" | "round";
 
 export const BRAND_CONFIG = {
   logoShape: "standard" as LogoShape,
-  logoPath: "/logo/logo.webp",
+  logoPath: "/img/ulysses/logo-ulysses.webp",
   logoAlt: "Logo da empresa",
-  logoFallbackText: "Nome da Empresa",
+  logoFallbackText: "Ulysses Apoio Marítimo",
 } as const;
