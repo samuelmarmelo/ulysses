@@ -41,8 +41,8 @@ const metadata = (entry) => {
   return lines.join("\n");
 };
 const stripSeo = (html) => html
-  .replace(/^\s*<link rel="canonical"[^>]*>\s*\n?/gim, "")
-  .replace(/^\s*<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>\s*\n?/gim, "");
+  .replace(/^[ \t]*<link rel="canonical"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
+  .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>[ \t]*(?:\r?\n|$)/gim, "");
 for (const entry of routes) {
   const file = path.join(root, entry.file);
   const original = fs.readFileSync(file, "utf8");

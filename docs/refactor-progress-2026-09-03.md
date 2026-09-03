@@ -21,3 +21,7 @@ O `vercel.json` deixou de usar uma regra final genérica em `routes`, que podia 
 ## Próxima etapa
 
 A próxima etapa deve centralizar SEO de todas as entradas MPA em uma configuração tipada, consolidar o contato como componente seguro e reutilizável, e atualizar os validadores para verificar o contrato atual de rotas e assets. Nenhum conteúdo estrutural deve ser removido; qualquer retirada futura deve ser feita como soft delete, branch de backup ou rota explicitamente desindexada.
+
+## Verificação externa após os commits
+
+O build local continua passando com `pnpm run check`, incluindo typecheck, build MPA, validação Atlas e SEO. O repositório está limpo e alinhado ao `origin/main`. A verificação HTTP externa ainda retorna `404` com `x-vercel-error: DEPLOYMENT_NOT_FOUND` para a homepage, rotas, sitemap, robots e OG image. Isso caracteriza ausência ou desassociação do deployment/projeto no Vercel, e não erro do artefato local; a correção final requer reassociar o projeto/domínio no painel ou conector Vercel com acesso autorizado.

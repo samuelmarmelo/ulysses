@@ -5,6 +5,8 @@ import { renderLandingPage } from "./components/landing";
 import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
 import { renderVesselPage } from "./components/vessel-page";
+import { initCookieBanner } from "./components/cookie-banner";
+import { initNavbarComponent } from "./components/navbar";
 import { safeInit } from "./utils/safe-widget";
 
 function initNavigation(): void {
@@ -63,6 +65,8 @@ async function boot(): Promise<void> {
   if (page === "privacy" || page === "cookies" || page === "terms") {
     const { renderPage } = await import("./pages/page-templates");
     app.innerHTML = renderPage(page);
+    initNavbarComponent();
+    initCookieBanner();
     const year = document.getElementById("ano-atual");
     if (year) year.textContent = String(new Date().getFullYear());
     initSmoothScroll();

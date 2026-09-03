@@ -6,6 +6,7 @@ const files = [
   path.join(root, "assets/js/config/site-config.ts"),
   path.join(root, "assets/js/pages/page-templates.ts"),
   path.join(root, "politica-de-privacidade.html"),
+  path.join(root, "politica-de-cookies.html"),
   path.join(root, "termos-de-uso.html"),
 ];
 const replacements = [
