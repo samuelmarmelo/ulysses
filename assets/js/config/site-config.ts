@@ -1,23 +1,27 @@
 /**
- * Configuração transversal do template.
- * Conteúdo de cliente deve ser substituído aqui quando houver comportamento
- * compartilhado; estrutura e identidade visual permanecem nos componentes.
+ * Configuração transversal do site Ulysses.
+ * Dados compartilhados entram aqui; componentes permanecem funções puras.
  */
 export const STORAGE_KEYS = {
   cookieConsent: "cookie_consent",
 } as const;
 
 export type CookieConsent = "accepted" | "rejected";
-
-/**
- * A variante `round` cria espaço visual para logos circulares maiores, como
- * selos, escolas e marcas com emblema. Mantenha `standard` para wordmarks.
- */
 export type LogoShape = "standard" | "round";
 
 export const BRAND_CONFIG = {
   logoShape: "standard" as LogoShape,
   logoPath: "/img/ulysses/logo-ulysses.webp",
-  logoAlt: "Logo da empresa",
+  logoAlt: "Ulysses Apoio Marítimo",
   logoFallbackText: "Ulysses Apoio Marítimo",
+} as const;
+
+export const CONTACT_CONFIG = {
+  phoneDisplay: "+55 21 98030-6966",
+  phoneHref: "https://wa.me/5521980306966",
+  email: "ulysses@ulyssesapoio.com.br",
+  locationLabel: "Jurujuba, Niterói - RJ",
+  locationTitle: "Jurujuba Iate Clube, Niterói",
+  mapHref: "https://www.google.com/maps/search/?api=1&query=Jurujuba+Iate+Clube+Niter%C3%B3i",
+  mapEmbed: "https://www.google.com/maps?q=Jurujuba%20Iate%20Clube%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
 } as const;

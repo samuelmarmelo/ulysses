@@ -27,7 +27,7 @@ check(!landing.includes('class="atlas-differentials"') && !landing.includes('cla
 check(segmentPage.includes('operationDifferentials') && segmentPage.includes('variant: "operation"'), "Operação: diferenciais ilustrados não foram integrados");
 check(segmentPage.includes('class="atlas-segment-fleet"'), "Atlas: frota não foi redistribuída para páginas internas");
 check(segmentPage.includes('atlas-segment-fleet__heading') && segmentPage.includes('<h2>Frota para operação marítima.</h2>'), "Operação: introdução de frota centralizada ausente");
-check(segmentPage.includes('class="atlas-segment-contact"'), "Atlas: contato não foi redistribuído para páginas internas");
+check(segmentPage.includes("renderContactPanel"), "Atlas: ContactPanel não foi redistribuído para páginas internas");
 check(["Transporte", "Mergulho", "Salvatagem", "Monitoramento", "Batimetria", "Sinalização"].every((service) => segmentPage.includes(`name: "${service}"`)), "Operação: cards das seis soluções institucionais ausentes");
 check(["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"].every((asset) => segmentPage.includes(`/img/ulysses/atlas/services/${asset}.webp`)), "Operação: imagens WebP dos cards ausentes");
 check(contentCardGrid.includes('variant?: "default" | "operation" | "services"') && contentCardGrid.includes('atlas-content-card-grid--${options.variant}'), "cards: variante reutilizável de Serviços ausente");
@@ -46,8 +46,8 @@ check(!fleetSource.includes('ulysses-open'), "frota: Ulysses Open ainda presente
 check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmentos ausente");
 check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
 check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
-check(siteFooter.includes('www.google.com/maps') && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
-check(siteFooter.includes('<h2>Jurujuba, Niterói - RJ</h2>'), "rodapé: título de localização com hífen ausente");
+check(siteFooter.includes("CONTACT_CONFIG.mapEmbed") && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
+check(siteFooter.includes("CONTACT_CONFIG.locationLabel"), "rodapé: título de localização com hífen ausente");
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(atlasStyles.includes('.atlas-site-footer h2{max-width:none') && atlasStyles.includes('white-space:nowrap') && atlasStyles.includes('@media (max-width:480px){.atlas-site-footer h2{white-space:normal'), "rodapé: título em linha única com adaptação móvel ausente");
