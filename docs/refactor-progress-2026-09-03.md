@@ -25,3 +25,7 @@ A próxima etapa deve centralizar SEO de todas as entradas MPA em uma configura�
 ## Verificação externa após os commits
 
 O build local continua passando com `pnpm run check`, incluindo typecheck, build MPA, validação Atlas e SEO. O repositório está limpo e alinhado ao `origin/main`. A verificação HTTP externa ainda retorna `404` com `x-vercel-error: DEPLOYMENT_NOT_FOUND` para a homepage, rotas, sitemap, robots e OG image. Isso caracteriza ausência ou desassociação do deployment/projeto no Vercel, e não erro do artefato local; a correção final requer reassociar o projeto/domínio no painel ou conector Vercel com acesso autorizado.
+
+## Estado final da publicação Vercel
+
+A proteção SSO foi desabilitada conforme autorização do proprietário. A integração GitHub-Vercel foi reativada e o commit técnico `9802e3c` gerou o deployment `dpl_Pcpg74k1b9iisabjiScbp7zbGfAH` em estado `READY`, com target `production` e os três aliases esperados. Os logs de build não apresentam erros. Contudo, requisições anônimas externas ao alias do deployment e ao domínio principal continuam retornando `404 DEPLOYMENT_NOT_FOUND`, enquanto a API da Vercel registra o deployment e seus aliases. Portanto, o código e o build estão íntegros; permanece uma inconsistência de roteamento/propagação no edge da conta Vercel que não é corrigível por alteração de código local.
