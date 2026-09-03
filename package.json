@@ -7,11 +7,13 @@
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "prepare:assets": "node scripts/prepare-asset-compatibility.mjs",
-    "build": "pnpm run prepare:assets && vite build --config vite.config.ts",
+    "prepare:seo": "node scripts/generate-mpa-seo.mjs",
+    "build": "pnpm run prepare:seo && pnpm run prepare:assets && vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate:ulysses": "node scripts/verify-ulysses.mjs",
-    "check": "pnpm run typecheck && pnpm run build && pnpm run validate:ulysses"
+    "validate:seo": "node scripts/verify-seo.mjs",
+    "check": "pnpm run typecheck && pnpm run build && pnpm run validate:ulysses && pnpm run validate:seo"
   },
   "devDependencies": {
     "@types/node": "^25.3.3",
