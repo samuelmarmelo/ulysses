@@ -1,6 +1,9 @@
 import "../css/design-system.css";
 import "../css/style.css";
 import "../css/atlas.css";
+import faviconPng from "../img/favicon.png";
+import faviconIco from "../img/favicon.ico";
+import appleTouchIcon from "../img/apple-touch-icon.png";
 import { renderLandingPage } from "./components/landing";
 import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
@@ -9,6 +12,18 @@ import { renderVesselPage } from "./components/vessel-page";
 import { initCookieBanner } from "./components/cookie-banner";
 import { initNavbarComponent } from "./components/navbar";
 import { safeInit } from "./utils/safe-widget";
+
+function installFavicons(): void {
+  const head = document.head;
+  const ensure = (attrs: Record<string, string>) => {
+    const link = document.createElement("link");
+    for (const [k, v] of Object.entries(attrs)) link.setAttribute(k, v);
+    head.appendChild(link);
+  };
+  ensure({ rel: "icon", href: faviconPng, type: "image/png", sizes: "32x32" });
+  ensure({ rel: "shortcut icon", href: faviconIco });
+  ensure({ rel: "apple-touch-icon", href: appleTouchIcon, sizes: "180x180" });
+}
 
 function initNavigation(): void {
 safeInit("navigation", () => {
@@ -61,6 +76,7 @@ safeInit("section-observer", () => {
 async function boot(): Promise<void> {
   const app = document.getElementById("app");
   if (!app) return;
+  installFavicons();
   const page = document.documentElement.dataset.page;
 
   if (page === "privacy" || page === "cookies" || page === "terms") {

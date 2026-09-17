@@ -25,10 +25,6 @@ const metadata = (entry) => {
   const lines = [
     `    <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `    <link rel="canonical" href="${url}" />`,
-    `    <link rel="icon" href="/assets/img/favicon.webp" type="image/webp" sizes="any" />`,
-    `    <link rel="icon" href="/assets/img/favicon.png" sizes="32x32" type="image/png" />`,
-    `    <link rel="shortcut icon" href="/assets/img/favicon.ico" />`,
-    `    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" sizes="180x180" />`,
     `    <meta property="og:type" content="website" />`,
     `    <meta property="og:locale" content="pt_BR" />`,
     `    <meta property="og:site_name" content="Ulysses Apoio Marítimo" />`,
