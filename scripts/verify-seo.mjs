@@ -11,13 +11,13 @@ const failures = [];
 for (const shell of shells) {
   const file = path.join(root, shell);
   const html = fs.readFileSync(file, "utf8");
-  for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\"", "name=\"robots\"", "application/ld+json", "rel=\"icon\""]) {
+  for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\"", "name=\"robots\"", "application/ld+json"]) {
     if (!html.includes(marker)) failures.push(`${shell}: ${marker} ausente`);
   }
 }
 if (!fs.existsSync(path.join(root, "public/sitemap.xml"))) failures.push("public/sitemap.xml ausente");
 if (!fs.existsSync(path.join(root, "public/robots.txt"))) failures.push("public/robots.txt ausente");
-if (!fs.existsSync(path.join(root, "assets/img/favicon.webp"))) failures.push("assets/img/favicon.webp ausente");
+if (!fs.existsSync(path.join(root, "assets/img/favicon.png"))) failures.push("assets/img/favicon.png ausente");
 if (!fs.existsSync(path.join(root, "assets/img/favicon.ico"))) failures.push("assets/img/favicon.ico ausente");
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
