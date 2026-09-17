@@ -1,4 +1,4 @@
-/* Atlas Náutico — diferenciais de Operação com textos institucionais preservados e imagens do acervo oficial. */
+/* Atlas Náutico – diferenciais de Operação com textos institucionais preservados e imagens do acervo oficial. */
 import type { ContentCard } from "../components/content-card-grid";
 
 export const operationDifferentials: ContentCard[] = [

@@ -25,6 +25,9 @@ const metadata = (entry) => {
   const lines = [
     `    <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `    <link rel="canonical" href="${url}" />`,
+    `    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />`,
+    `    <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />`,
+    `    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />`,
     `    <meta property="og:type" content="website" />`,
     `    <meta property="og:locale" content="pt_BR" />`,
     `    <meta property="og:site_name" content="Ulysses Apoio Marítimo" />`,
@@ -57,7 +60,7 @@ const jsonLd = () => {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Rua Lauro Sodré, s/n — Jurujuba Iate Clube",
+      streetAddress: "Rua Lauro Sodré, s/n – Jurujuba Iate Clube",
       addressLocality: "Niterói",
       addressRegion: "RJ",
       postalCode: "24370-000",
@@ -91,6 +94,7 @@ const jsonLd = () => {
 };
 const stripSeo = (html) => html
   .replace(/^[ \t]*<link rel="canonical"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
+  .replace(/^[ \t]*<link rel="(?:icon|apple-touch-icon|shortcut icon|mask-icon)"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
   .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
   .replace(/^[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*(?:\r?\n|$)/gim, "");
 for (const entry of routes) {

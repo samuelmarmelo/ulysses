@@ -1,4 +1,4 @@
-/* Atlas Náutico — Página institucional: história, missão, visão, valores e operação da Ulysses Apoio Marítimo. */
+/* Atlas Náutico – Página institucional: história, missão, visão, valores e operação da Ulysses Apoio Marítimo. */
 import { renderContactPanel } from "./contact-panel";
 import { renderSiteFooter } from "./site-footer";
 import { renderSiteHeader } from "./site-header";
@@ -21,7 +21,7 @@ export function renderSobrePage(): string {
     <p class="atlas-contact-panel__label">Quem somos</p>
     <h2>Uma história que começa com a primeira embarcação.</h2>
     <p>Desde 2013, navegamos com paixão e dedicação pela Baía de Guanabara. Nossa trajetória começou com a Ulysses, a primeira embarcação, dando início a uma família de soluções marítimas que conecta pessoas, operações e experiências ao mar.</p>
-    <p>Hoje oferecemos operação marítima integrada, turismo náutico, apoio logístico e serviços especializados para clientes de diferentes setores — sempre com a mesma base de segurança, profissionalismo e respeito ao meio ambiente.</p>
+    <p>Hoje oferecemos operação marítima integrada, turismo náutico, apoio logístico e serviços especializados para clientes de diferentes setores – sempre com a mesma base de segurança, profissionalismo e respeito ao meio ambiente.</p>
   </div>
   <div class="atlas-segment-stat-grid">
     <article><h3>2013</h3><p>Fundação da operação marítima em Jurujuba, Niterói.</p></article>
@@ -38,12 +38,12 @@ export function renderSobrePage(): string {
   </div>
   <div class="atlas-segment-services__content">
     <ul>
-      <li><strong>Transporte</strong> — embarcações para transporte de equipes, materiais e passageiros.</li>
-      <li><strong>Mergulho</strong> — apoio a operações submersas com equipe especializada.</li>
-      <li><strong>Salvatagem</strong> — resposta ágil em ocorrências náuticas.</li>
-      <li><strong>Monitoramento</strong> — acompanhamento e presença em atividades marítimas.</li>
-      <li><strong>Batimetria</strong> — mapeamento de profundidade e leito marinho.</li>
-      <li><strong>Sinalização</strong> — implantação e manutenção de boias e sinais náuticos.</li>
+      <li><strong>Transporte</strong> – embarcações para transporte de equipes, materiais e passageiros.</li>
+      <li><strong>Mergulho</strong> – apoio a operações submersas com equipe especializada.</li>
+      <li><strong>Salvatagem</strong> – resposta ágil em ocorrências náuticas.</li>
+      <li><strong>Monitoramento</strong> – acompanhamento e presença em atividades marítimas.</li>
+      <li><strong>Batimetria</strong> – mapeamento de profundidade e leito marinho.</li>
+      <li><strong>Sinalização</strong> – implantação e manutenção de boias e sinais náuticos.</li>
     </ul>
     <a class="atlas-segment-button atlas-segment-services__cta" href="/operacao/">Conhecer Operação Marítima</a>
   </div>

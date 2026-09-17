@@ -48,12 +48,12 @@ const HOME_BODY = String.raw`
 <div class="topbar" role="banner">
   <div class="topbar__inner">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-    <span>TEXTO DA TOPBAR — Urgência, benefício ou garantia em destaque aqui</span>
+    <span>TEXTO DA TOPBAR – Urgência, benefício ou garantia em destaque aqui</span>
   </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     2. NAVBAR — componente reutilizável (assets/js/components/navbar.ts)
+     2. NAVBAR – componente reutilizável (assets/js/components/navbar.ts)
 ══════════════════════════════════════════════════════════ -->
 <div id="site-navbar"></div>
 
@@ -101,14 +101,14 @@ const HOME_BODY = String.raw`
         <span>Foto do especialista<br/>ou imagem hero<br/>(4:5 recomendado)</span>
       </div>
       <!-- Descomente e substitua quando tiver a imagem real:
-      <img src="/img/hero-foto.webp" alt="[Nome] — [Especialidade]" width="600" height="750" />
+      <img src="/img/hero-foto.webp" alt="[Nome] – [Especialidade]" width="600" height="750" />
       -->
     </div>
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
-     4. MARQUEE — Parceiros / Logos
+     4. MARQUEE – Parceiros / Logos
 ══════════════════════════════════════════════════════════ -->
 <section class="marquee-section" aria-label="Parceiros e certificações">
   <p class="marquee-label">Parceiros &amp; Certificações</p>
@@ -137,7 +137,7 @@ const HOME_BODY = String.raw`
     <div class="video-section__header fade-in">
       <span class="section-label">Conheça Nosso Trabalho</span>
       <h2 id="video-title">Veja como podemos te ajudar</h2>
-      <p class="text-muted" style="margin-top:0.75em">Lorem ipsum dolor sit amet — assista ao vídeo e entenda nossa metodologia.</p>
+      <p class="text-muted" style="margin-top:0.75em">Lorem ipsum dolor sit amet – assista ao vídeo e entenda nossa metodologia.</p>
     </div>
     <div class="video-wrapper fade-in">
       <!-- OPÇÃO A: Vídeo MP4 local -->
@@ -155,7 +155,7 @@ const HOME_BODY = String.raw`
       <!--
       <iframe src="https://www.youtube.com/embed/SEU_VIDEO_ID?rel=0" title="Vídeo de apresentação" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%"></iframe>
       -->
-      <!-- PLACEHOLDER — remova quando adicionar vídeo real -->
+      <!-- PLACEHOLDER – remova quando adicionar vídeo real -->
       <div class="video-placeholder" role="img" aria-label="Placeholder de vídeo">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         <span>Adicione seu vídeo aqui<br/>(MP4 local ou embed YouTube/Vimeo)</span>
@@ -252,7 +252,7 @@ const HOME_BODY = String.raw`
     <div class="diferenciais-section__header fade-in">
       <span class="section-label">Por Que Somos Diferentes</span>
       <h2 id="diferenciais-title">Nossos Diferenciais</h2>
-      <p>Lorem ipsum dolor sit amet — o que nos torna a melhor escolha.</p>
+      <p>Lorem ipsum dolor sit amet – o que nos torna a melhor escolha.</p>
     </div>
     <div class="diferenciais-grid">
       <div class="diferencial-card fade-in fade-in-delay-1">
@@ -280,7 +280,7 @@ const HOME_BODY = String.raw`
 </section>
 
 <!-- ══════════════════════════════════════════════════════════
-     9. CLIENTES ATENDIDOS — Carrossel
+     9. CLIENTES ATENDIDOS – Carrossel
 ══════════════════════════════════════════════════════════ -->
 <section class="clientes-section" aria-labelledby="clientes-title">
   <div class="container">
@@ -323,17 +323,17 @@ const HOME_BODY = String.raw`
       <article class="depoimento-card fade-in fade-in-delay-1">
         <div class="depoimento-card__stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
         <blockquote class="depoimento-card__text">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Resultado que o cliente obteve com o serviço."</blockquote>
-        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">JD</div><div><div class="depoimento-card__name">João da Silva</div><div class="depoimento-card__role">Profissão — Cidade, UF</div></div></div>
+        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">JD</div><div><div class="depoimento-card__name">João da Silva</div><div class="depoimento-card__role">Profissão – Cidade, UF</div></div></div>
       </article>
       <article class="depoimento-card fade-in fade-in-delay-2">
         <div class="depoimento-card__stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
         <blockquote class="depoimento-card__text">"Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Resultado específico e mensurável."</blockquote>
-        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">MS</div><div><div class="depoimento-card__name">Maria Souza</div><div class="depoimento-card__role">Profissão — Cidade, UF</div></div></div>
+        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">MS</div><div><div class="depoimento-card__name">Maria Souza</div><div class="depoimento-card__role">Profissão – Cidade, UF</div></div></div>
       </article>
       <article class="depoimento-card fade-in fade-in-delay-3">
         <div class="depoimento-card__stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
         <blockquote class="depoimento-card__text">"Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Transformação ou resultado obtido pelo cliente."</blockquote>
-        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">PO</div><div><div class="depoimento-card__name">Pedro Oliveira</div><div class="depoimento-card__role">Profissão — Cidade, UF</div></div></div>
+        <div class="depoimento-card__author"><div class="depoimento-card__avatar" aria-hidden="true">PO</div><div><div class="depoimento-card__name">Pedro Oliveira</div><div class="depoimento-card__role">Profissão – Cidade, UF</div></div></div>
       </article>
     </div>
   </div>
@@ -429,10 +429,10 @@ const HOME_BODY = String.raw`
         <ul class="contato-items">
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.4 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="contato-item__label">WhatsApp</div><a href="https://wa.me/5521980306966" class="contato-item__value">+55 21 98030-6966</a></div></li>
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="contato-item__label">E-mail</div><a href="mailto:ulysses@ulyssesapoio.com.br" class="contato-item__value">ulysses@ulyssesapoio.com.br</a></div></li>
-          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Jurujuba, Niterói — RJ</span></div></li>
+          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Jurujuba, Niterói – RJ</span></div></li>
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="contato-item__label">Horário</div><span class="contato-item__value">Seg–Sex: 9h–18h | Sáb: 9h–13h</span></div></li>
         </ul>
-        <!-- Mapa placeholder — substitua pelo iframe do Google Maps -->
+        <!-- Mapa placeholder – substitua pelo iframe do Google Maps -->
         <div class="map-placeholder" role="img" aria-label="Localização no mapa">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>Substitua por iframe do Google Maps</span>
@@ -472,7 +472,7 @@ const HOME_BODY = String.raw`
       <li class="faq__item fade-in"><button class="faq__trigger" aria-expanded="false">Qual é o prazo de entrega dos resultados?<span class="faq__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq__answer">Ut enim ad minim veniam, quis nostrud exercitation. Descreva os prazos realistas e o que influencia no tempo de entrega. Seja específico com números quando possível.</div></li>
       <li class="faq__item fade-in"><button class="faq__trigger" aria-expanded="false">Quais formas de pagamento são aceitas?<span class="faq__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq__answer">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore. Liste todos os métodos de pagamento aceitos: cartão, PIX, boleto, parcelamento.</div></li>
       <li class="faq__item fade-in"><button class="faq__trigger" aria-expanded="false">Existe garantia? O que acontece se não ficar satisfeito?<span class="faq__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq__answer">Excepteur sint occaecat cupidatat non proident. Detalhe sua política de garantia, prazo de reembolso e condições. Isso remove objeções de compra de forma decisiva.</div></li>
-      <li class="faq__item fade-in"><button class="faq__trigger" aria-expanded="false">Atende em todo o Brasil ou apenas presencialmente?<span class="faq__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq__answer">Lorem ipsum dolor sit amet. Explique sua área de atuação — online, presencial, híbrido. Se for nacional, destaque isso como diferencial competitivo.</div></li>
+      <li class="faq__item fade-in"><button class="faq__trigger" aria-expanded="false">Atende em todo o Brasil ou apenas presencialmente?<span class="faq__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq__answer">Lorem ipsum dolor sit amet. Explique sua área de atuação – online, presencial, híbrido. Se for nacional, destaque isso como diferencial competitivo.</div></li>
     </ul>
   </div>
 </section>
@@ -519,7 +519,7 @@ const HOME_BODY = String.raw`
       </div>
       <div class="footer__col">
         <h4>Contato</h4>
-        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521980306966">+55 21 98030-6966</a><a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a><span>Jurujuba, Niterói</span><span>Niterói — RJ, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
+        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521980306966">+55 21 98030-6966</a><a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a><span>Jurujuba, Niterói</span><span>Niterói – RJ, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
       </div>
       <div class="footer__col">
         <h4>Governança</h4>
@@ -555,7 +555,7 @@ const PRIVACY_BODY = String.raw`
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     NAVBAR — componente reutilizável (assets/js/components/navbar.ts)
+     NAVBAR – componente reutilizável (assets/js/components/navbar.ts)
 ══════════════════════════════════════════════════════════ -->
 <div id="site-navbar"></div>
 
@@ -580,7 +580,7 @@ const PRIVACY_BODY = String.raw`
   <ul>
     <li><strong>Dados de identificação:</strong> nome completo, CPF (quando necessário para contratos);</li>
     <li><strong>Dados de contato:</strong> endereço de e-mail, número de telefone / WhatsApp;</li>
-    <li><strong>Dados de navegação:</strong> endereço IP, tipo de navegador, páginas visitadas, tempo de acesso (coletados via cookies e analytics — veja nossa <a href="/politica-de-cookies">Política de Cookies</a>);</li>
+    <li><strong>Dados de navegação:</strong> endereço IP, tipo de navegador, páginas visitadas, tempo de acesso (coletados via cookies e analytics – veja nossa <a href="/politica-de-cookies">Política de Cookies</a>);</li>
     <li><strong>Dados fornecidos voluntariamente:</strong> mensagens enviadas pelo formulário de contato ou WhatsApp.</li>
   </ul>
   <p><strong>Não coletamos</strong> dados sensíveis como informações sobre saúde, origem racial, religião ou dados biométricos.</p>
@@ -659,7 +659,7 @@ const PRIVACY_BODY = String.raw`
   <ul>
     <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
     <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
-    <li><strong>Endereço:</strong> Jurujuba, Niterói — RJ</li>
+    <li><strong>Endereço:</strong> Jurujuba, Niterói – RJ</li>
   </ul>
   <p>Você também pode apresentar reclamação perante a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">www.gov.br/anpd</a>.</p>
 
@@ -687,7 +687,7 @@ const COOKIES_BODY = String.raw`
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     NAVBAR — componente reutilizável (assets/js/components/navbar.ts)
+     NAVBAR – componente reutilizável (assets/js/components/navbar.ts)
 ══════════════════════════════════════════════════════════ -->
 <div id="site-navbar"></div>
 
@@ -751,9 +751,9 @@ const COOKIES_BODY = String.raw`
   <h2>3. Cookies de terceiros</h2>
   <p>Algumas funcionalidades do site (mapas, vídeos embarcados, chat de suporte) podem carregar cookies de terceiros. Esses terceiros têm suas próprias políticas de privacidade e cookies, sobre as quais não temos controle:</p>
   <ul>
-    <li><strong>Google Maps:</strong> mapas interativos — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política do Google</a></li>
-    <li><strong>YouTube:</strong> vídeos embarcados — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política do Google</a></li>
-    <li><strong>WhatsApp:</strong> botão de contato — <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Política do WhatsApp</a></li>
+    <li><strong>Google Maps:</strong> mapas interativos – <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política do Google</a></li>
+    <li><strong>YouTube:</strong> vídeos embarcados – <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política do Google</a></li>
+    <li><strong>WhatsApp:</strong> botão de contato – <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Política do WhatsApp</a></li>
   </ul>
 
   <h2>4. Como gerenciar seus cookies</h2>
@@ -803,7 +803,7 @@ const TERMS_BODY = String.raw`
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
-     NAVBAR — componente reutilizável (assets/js/components/navbar.ts)
+     NAVBAR – componente reutilizável (assets/js/components/navbar.ts)
 ══════════════════════════════════════════════════════════ -->
 <div id="site-navbar"></div>
 
@@ -851,7 +851,7 @@ const TERMS_BODY = String.raw`
   <p>Reservamo-nos o direito de recusar a prestação de serviços a qualquer pessoa, por qualquer motivo, a nosso critério exclusivo, desde que não caracterize discriminação ilegal.</p>
 
   <h2>6. Propriedade intelectual</h2>
-  <p>Todo o conteúdo disponível neste site — incluindo textos, imagens, vídeos, logotipos, marcas, layouts e código-fonte — é de propriedade exclusiva da empresa ou de seus licenciantes, sendo protegido pela legislação de propriedade intelectual aplicável (Lei n.º 9.610/1998 e Lei n.º 9.279/1996).</p>
+  <p>Todo o conteúdo disponível neste site – incluindo textos, imagens, vídeos, logotipos, marcas, layouts e código-fonte – é de propriedade exclusiva da empresa ou de seus licenciantes, sendo protegido pela legislação de propriedade intelectual aplicável (Lei n.º 9.610/1998 e Lei n.º 9.279/1996).</p>
   <p>É vedada qualquer reprodução, total ou parcial, sem autorização prévia e escrita da empresa.</p>
 
   <h2>7. Isenção de responsabilidade</h2>

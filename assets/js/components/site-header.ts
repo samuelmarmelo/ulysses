@@ -1,4 +1,4 @@
-/* Atlas Náutico — Cabeçalho global: navegação contextual por página com estado ativo e contato direto. */
+/* Atlas Náutico – Cabeçalho global: navegação contextual por página com estado ativo e contato direto. */
 import { escapeHtml } from "../utils/safe-widget";
 import { BRAND_CONFIG, CONTACT_CONFIG } from "../config/site-config";
 
@@ -87,5 +87,5 @@ export function renderSiteHeader(rawPage?: string): string {
       return `<a href="${escapeHtml(link.href)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(link.label)}</a>`;
     })
     .join("");
-  return `<header class="atlas-header"><a class="atlas-brand" href="/" aria-label="${escapeHtml(BRAND_CONFIG.logoAlt)} — início"><img src="${escapeHtml(BRAND_CONFIG.logoPath)}" alt="${escapeHtml(BRAND_CONFIG.logoAlt)}" width="218" height="71"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navHtml}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
+  return `<header class="atlas-header"><a class="atlas-brand" href="/" aria-label="${escapeHtml(BRAND_CONFIG.logoAlt)} – início"><img src="${escapeHtml(BRAND_CONFIG.logoPath)}" alt="${escapeHtml(BRAND_CONFIG.logoAlt)}" width="218" height="71"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navHtml}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
 }
