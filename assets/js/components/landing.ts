@@ -1,4 +1,4 @@
-/* Atlas Náutico — homepage deliberadamente reduzida à decisão dual entre Operação e Turismo. */
+/* Atlas Náutico – homepage deliberadamente reduzida à decisão dual entre Operação e Turismo. */
 import { renderSiteHeader } from "./site-header";
 import { renderSiteFooter } from "./site-footer";
 

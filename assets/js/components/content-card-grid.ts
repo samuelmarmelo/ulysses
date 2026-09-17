@@ -1,4 +1,4 @@
-/* Atlas Náutico — componente global de cards editoriais, independente de dados e seguro quando uma coleção estiver vazia. */
+/* Atlas Náutico – componente global de cards editoriais, independente de dados e seguro quando uma coleção estiver vazia. */
 import { escapeHtml } from "../utils/safe-widget";
 
 export type ContentCard = {

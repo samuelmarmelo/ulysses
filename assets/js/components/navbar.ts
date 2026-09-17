@@ -1,7 +1,7 @@
 import { BRAND_CONFIG } from "../config/site-config";
 
 /* ══════════════════════════════════════════════════════════
-   COMPONENTE NAVBAR — Safe Widget, reutilizável
+   COMPONENTE NAVBAR – Safe Widget, reutilizável
    Uso: importar initNavbarComponent() em qualquer página.
    HTML injetado no elemento com id="site-navbar".
    A variante round é opt-in via BRAND_CONFIG.logoShape.

@@ -1,4 +1,4 @@
-/* Atlas Náutico — páginas internas reutilizáveis: conteúdo operacional e turístico baseado na mesma fonte de frota. */
+/* Atlas Náutico – páginas internas reutilizáveis: conteúdo operacional e turístico baseado na mesma fonte de frota. */
 // Atlas Náutico: a Hero de Operação usa a fotografia institucional de apoio marítimo com véu escuro já definido globalmente para legibilidade corporativa.
 import { fleetBySegment } from "../data/fleet";
 import { operationDifferentials } from "../data/operation-differentials";

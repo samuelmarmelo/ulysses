@@ -1,4 +1,4 @@
-/* Atlas Náutico — dados editoriais de Turismo confirmados na página institucional original. */
+/* Atlas Náutico – dados editoriais de Turismo confirmados na página institucional original. */
 
 export type TourismDestination = {
   slug: string;

@@ -30,5 +30,5 @@ export const sections: LandingSection[] = [
   { id: "estrutura", kind: "structure", title: "Nossa estrutura terrestre", image: "/img/ulysses/estrutura.webp", description: "Base de apoio para integrar pessoas, cargas, equipamentos e embarcações com agilidade operacional." },
   { id: "setores", kind: "sectors", title: "Setores", image: "/img/ulysses/setores.webp", items: ["Óleo e Gás", "Construção Naval", "Apoio Portuário", "Engenharia", "Turismo Náutico"] },
   { id: "trajetoria", kind: "history", title: "Nossa trajetória", image: "/img/ulysses/trajetoria.webp", description: "Fundada em 2013, a Ulysses Apoio Marítimo consolidou sua atuação na Baía de Guanabara, reunindo conhecimento local, frota própria e suporte terrestre." },
-  { id: "contato", kind: "contact", title: "Contato", image: "/img/ulysses/contato.webp", items: ["21 97015-3751", "21 98030-6966", "ulysses@ulyssesapoio.com.br", "Niterói — Rio de Janeiro", "ulyssesapoio.com.br"] },
+  { id: "contato", kind: "contact", title: "Contato", image: "/img/ulysses/contato.webp", items: ["21 97015-3751", "21 98030-6966", "ulysses@ulyssesapoio.com.br", "Niterói – Rio de Janeiro", "ulyssesapoio.com.br"] },
 ];
