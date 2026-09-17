@@ -17,6 +17,7 @@ export default defineConfig({
         frota: path.resolve(import.meta.dirname, "frota/index.html"),
         operacao: path.resolve(import.meta.dirname, "operacao/index.html"),
         turismo: path.resolve(import.meta.dirname, "turismo/index.html"),
+        sobre: path.resolve(import.meta.dirname, "sobre/index.html"),
         privacidade: path.resolve(import.meta.dirname, "politica-de-privacidade.html"),
         termos: path.resolve(import.meta.dirname, "termos-de-uso.html"),
         cookies: path.resolve(import.meta.dirname, "politica-de-cookies.html"),
