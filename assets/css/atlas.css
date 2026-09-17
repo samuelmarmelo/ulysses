@@ -10,6 +10,8 @@ main > section.atlas-hero,main > section.atlas-section,main > section.atlas-flee
 .atlas-brand img { width:170px; height:auto; filter:brightness(0) invert(1); }
 .atlas-nav { display:flex; align-items:center; gap:1.35em; font-size:.61em; font-weight:700; letter-spacing:.085em; text-transform:uppercase; }
 .atlas-nav a,.atlas-header__contact { color:inherit; text-decoration:none; }
+.atlas-nav a[aria-current="page"]{ color:#8ce7f9; }
+.atlas-nav a[aria-current="page"]::after{ content:""; display:block; height:2px; margin-top:.35em; background:#8ce7f9; border-radius:2px; }
 .atlas-header__contact { padding:.68em .9em; border:1px solid rgba(255,255,255,.6); font-size:.76em; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
 .atlas-menu { display:none; border:0; color:#fff; background:transparent; font-size:1.4em; }
 .atlas-hero { position:relative; display:flex; min-height:100svh!important; align-items:flex-end; color:#fff; isolation:isolate; overflow:hidden; }
@@ -74,7 +76,7 @@ html[data-page="fleet"] .atlas-header{background:rgba(6,29,52,.96);box-shadow:0 
 .atlas-site-footer__map-link{display:inline-flex;gap:.55rem;margin-top:.4rem;color:#fff;font-weight:700;text-decoration:none}
 .atlas-site-footer__map-link:hover,.atlas-site-footer__map-link:focus-visible{color:#8ce7f9}
 .atlas-site-footer__links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:2rem}
-.atlas-site-footer__links a,.atlas-site-footer__bottom a{color:#8ce7f9;text-decoration:none}.atlas-site-footer__backlink{color:#041523}.atlas-site-footer__backlink:hover,.atlas-site-footer__backlink:focus-visible{color:#8facb7}
+.atlas-site-footer__links a,.atlas-site-footer__bottom a{color:#8ce7f9;text-decoration:none}.atlas-site-footer__backlink{color:#8facb7;text-decoration:none;border-bottom:1px solid rgba(143,172,183,.4)}.atlas-site-footer__backlink:hover,.atlas-site-footer__backlink:focus-visible{color:#8ce7f9;border-bottom-color:#8ce7f9}
 .atlas-site-footer__map{min-height:320px;overflow:hidden;border-radius:0 3.5rem 0 3.5rem;background:#0a2945}
 .atlas-site-footer__map iframe{display:block;width:100%;height:100%;min-height:320px;border:0;filter:saturate(.72) contrast(1.04)}
 .atlas-site-footer__bottom{display:flex;justify-content:space-between;gap:1rem;max-width:1440px;margin:clamp(2rem,4vw,4rem) auto 0;padding-top:1.25rem;border-top:1px solid rgba(202,231,240,.18);color:#8facb7;font-size:.78rem}

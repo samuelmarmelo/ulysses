@@ -1,16 +1,89 @@
+/* Atlas Náutico — Cabeçalho global: navegação contextual por página com estado ativo e contato direto. */
 import { escapeHtml } from "../utils/safe-widget";
 import { BRAND_CONFIG, CONTACT_CONFIG } from "../config/site-config";
 
-const navigation = [
-  ["/operacao/#diferenciais", "Diferenciais"],
-  ["/operacao/#atuacao", "Atuação"],
-  ["/operacao/", "Operação"],
-  ["/turismo/", "Turismo"],
-  ["/frota/", "Frota"],
-  ["/operacao/#estrutura", "Estrutura"],
-  ["/operacao/#contato", "Contato"],
-] as const;
+type NavLink = {
+  href: string;
+  label: string;
+  match?: "exact" | "prefix" | "anchor";
+};
 
-export function renderSiteHeader(): string {
-  return `<header class="atlas-header"><a class="atlas-brand" href="/" aria-label="${escapeHtml(BRAND_CONFIG.logoAlt)} — início"><img src="${escapeHtml(BRAND_CONFIG.logoPath)}" alt="${escapeHtml(BRAND_CONFIG.logoAlt)}" width="218" height="71"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navigation.map(([href, label]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join("")}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
+type PageContext = "home" | "operation" | "tourism" | "fleet" | "vessel" | "legal";
+
+const HOME_LINKS: NavLink[] = [
+  { href: "/#diferenciais", label: "Diferenciais", match: "anchor" },
+  { href: "/operacao/", label: "Operação", match: "prefix" },
+  { href: "/turismo/", label: "Turismo", match: "prefix" },
+  { href: "/frota/", label: "Frota", match: "prefix" },
+  { href: "/#contato", label: "Contato", match: "anchor" },
+];
+
+const OPERATION_LINKS: NavLink[] = [
+  { href: "/operacao/#diferenciais", label: "Diferenciais", match: "anchor" },
+  { href: "/operacao/#atuacao", label: "Atuação", match: "anchor" },
+  { href: "/operacao/#frota", label: "Frota", match: "anchor" },
+  { href: "/operacao/#estrutura", label: "Estrutura", match: "anchor" },
+  { href: "/operacao/#contato", label: "Contato", match: "anchor" },
+];
+
+const TOURISM_LINKS: NavLink[] = [
+  { href: "/turismo/#roteiros", label: "Destinos", match: "anchor" },
+  { href: "/turismo/#frota", label: "Embarcações", match: "anchor" },
+  { href: "/turismo/#historia", label: "História", match: "anchor" },
+  { href: "/turismo/#contato", label: "Contato", match: "anchor" },
+];
+
+const FLEET_LINKS: NavLink[] = [
+  { href: "/frota/", label: "Embarcações", match: "exact" },
+  { href: "/frota/#contato", label: "Contato", match: "anchor" },
+];
+
+const VESSEL_LINKS: NavLink[] = [
+  { href: "/frota/", label: "Frota completa", match: "exact" },
+  { href: "#contato", label: "Contato", match: "anchor" },
+];
+
+const NAVIGATION_BY_PAGE: Record<PageContext, NavLink[]> = {
+  home: HOME_LINKS,
+  operation: OPERATION_LINKS,
+  tourism: TOURISM_LINKS,
+  fleet: FLEET_LINKS,
+  vessel: VESSEL_LINKS,
+  legal: HOME_LINKS,
+};
+
+function resolvePageContext(rawPage: string | undefined): PageContext {
+  if (rawPage === "operation" || rawPage === "tourism" || rawPage === "fleet" || rawPage === "vessel" || rawPage === "legal") {
+    return rawPage;
+  }
+  return "home";
+}
+
+function isCurrent(link: NavLink, pathname: string): boolean {
+  if (!link.match || link.match === "anchor") {
+    if (link.match === "anchor") {
+      return pathname === link.href.split("#")[0];
+    }
+    return false;
+  }
+  if (link.match === "exact") {
+    return pathname === link.href.split("#")[0];
+  }
+  if (link.match === "prefix") {
+    return pathname.startsWith(link.href);
+  }
+  return false;
+}
+
+export function renderSiteHeader(rawPage?: string): string {
+  const page = resolvePageContext(rawPage);
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
+  const links = NAVIGATION_BY_PAGE[page];
+  const navHtml = links
+    .map((link) => {
+      const active = isCurrent(link, pathname);
+      return `<a href="${escapeHtml(link.href)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(link.label)}</a>`;
+    })
+    .join("");
+  return `<header class="atlas-header"><a class="atlas-brand" href="/" aria-label="${escapeHtml(BRAND_CONFIG.logoAlt)} — início"><img src="${escapeHtml(BRAND_CONFIG.logoPath)}" alt="${escapeHtml(BRAND_CONFIG.logoAlt)}" width="218" height="71"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navHtml}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
 }
