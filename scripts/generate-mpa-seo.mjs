@@ -9,6 +9,7 @@ const routes = [
   { file: "operacao/index.html", path: "/operacao", title: "Operação Marítima | Ulysses Apoio Marítimo", description: "Operação marítima integrada, frota própria e apoio especializado na Baía de Guanabara." },
   { file: "turismo/index.html", path: "/turismo", title: "Turismo Náutico | Ulysses Apoio Marítimo", description: "Passeios e experiências no mar com embarcações Ulysses na Baía de Guanabara." },
   { file: "frota/index.html", path: "/frota", title: "Frota | Ulysses Apoio Marítimo", description: "Conheça a frota de embarcações da Ulysses para operação marítima, apoio e turismo náutico." },
+  { file: "sobre/index.html", path: "/sobre", title: "Sobre | Ulysses Apoio Marítimo", description: "Inovando soluções marítimas integradas há 15 anos na Baía de Guanabara. Conheça a história da Ulysses." },
   { file: "politica-de-privacidade.html", path: "/politica-de-privacidade", title: "Política de Privacidade | Ulysses Apoio Marítimo", description: "Saiba como a Ulysses Apoio Marítimo trata e protege dados pessoais em conformidade com a LGPD." },
   { file: "politica-de-cookies.html", path: "/politica-de-cookies", title: "Política de Cookies | Ulysses Apoio Marítimo", description: "Entenda como a Ulysses utiliza cookies e tecnologias similares em seu site." },
   { file: "termos-de-uso.html", path: "/termos-de-uso", title: "Termos de Uso | Ulysses Apoio Marítimo", description: "Termos e condições de uso do site e dos serviços da Ulysses Apoio Marítimo." },

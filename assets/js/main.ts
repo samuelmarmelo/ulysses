@@ -4,6 +4,7 @@ import "../css/atlas.css";
 import { renderLandingPage } from "./components/landing";
 import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
+import { renderSobrePage } from "./components/sobre-page";
 import { renderVesselPage } from "./components/vessel-page";
 import { initCookieBanner } from "./components/cookie-banner";
 import { initNavbarComponent } from "./components/navbar";
@@ -86,6 +87,13 @@ async function boot(): Promise<void> {
   }
   if (page === "operation" || page === "tourism") {
     app.innerHTML = renderSegmentPage(page);
+    initNavigation();
+    initSmoothScroll();
+    initSectionObserver();
+    return;
+  }
+  if (page === "sobre") {
+    app.innerHTML = renderSobrePage();
     initNavigation();
     initSmoothScroll();
     initSectionObserver();
