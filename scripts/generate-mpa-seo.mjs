@@ -94,6 +94,7 @@ const jsonLd = () => {
 };
 const stripSeo = (html) => html
   .replace(/^[ \t]*<link rel="canonical"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
+  .replace(/^[ \t]*<link rel="(?:icon|apple-touch-icon|shortcut icon|mask-icon)"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
   .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
   .replace(/^[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*(?:\r?\n|$)/gim, "");
 for (const entry of routes) {
