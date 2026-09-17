@@ -46,8 +46,5 @@ for (const [alias, source] of Object.entries(aliases)) {
   fs.copyFileSync(sourceFile, aliasFile);
 }
 
-const faviconDir = path.join(publicDir, "favicon");
-fs.mkdirSync(faviconDir, { recursive: true });
-fs.copyFileSync(path.join(publicDir, "favicon.svg"), path.join(faviconDir, "favicon.svg"));
-
 console.log(`Prepared ${Object.keys(aliases).length} compatibility image aliases under ${sourceRoot}/atlas.`);
+
