@@ -23,6 +23,7 @@ const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;
 const metadata = (entry) => {
   const url = `${origin}${entry.path === "/" ? "/" : entry.path}`;
   const lines = [
+    `    <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `    <link rel="canonical" href="${url}" />`,
     `    <meta property="og:type" content="website" />`,
     `    <meta property="og:locale" content="pt_BR" />`,
@@ -41,13 +42,61 @@ const metadata = (entry) => {
   ];
   return lines.join("\n");
 };
+
+const jsonLd = () => {
+  const payload = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${origin}/#organization`,
+    name: "Ulysses Apoio Marítimo",
+    url: `${origin}/`,
+    image: image,
+    description: "Operação marítima integrada e turismo náutico na Baía de Guanabara com frota própria e base em Jurujuba, Niterói.",
+    telephone: ["+55-21-98030-6966", "+55-21-97015-3751"],
+    email: "ulysses@ulyssesapoio.com.br",
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Rua Lauro Sodré, s/n — Jurujuba Iate Clube",
+      addressLocality: "Niterói",
+      addressRegion: "RJ",
+      postalCode: "24370-000",
+      addressCountry: "BR",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -22.9377,
+      longitude: -43.1269,
+    },
+    areaServed: { "@type": "Place", name: "Baía de Guanabara, Rio de Janeiro e Niterói" },
+    sameAs: ["https://www.instagram.com/ulyssesapoio/"],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday"],
+        opens: "08:00",
+        closes: "20:00",
+      },
+    ],
+    knowsAbout: ["Transporte marítimo", "Mergulho", "Salvatagem", "Monitoramento marítimo", "Batimetria", "Turismo náutico"],
+    foundingDate: "2013",
+  };
+  return `    <script type="application/ld+json">${JSON.stringify(payload)}</script>`;
+};
 const stripSeo = (html) => html
   .replace(/^[ \t]*<link rel="canonical"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
-  .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>[ \t]*(?:\r?\n|$)/gim, "");
+  .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
+  .replace(/^[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*(?:\r?\n|$)/gim, "");
 for (const entry of routes) {
   const file = path.join(root, entry.file);
   const original = fs.readFileSync(file, "utf8");
-  const updated = stripSeo(original).replace(/<\/head>/i, `${metadata(entry)}\n</head>`);
+  const updated = stripSeo(original).replace(/<\/head>/i, `${metadata(entry)}\n${jsonLd()}\n</head>`);
   fs.writeFileSync(file, updated);
 }
 const sitemap = [`<?xml version="1.0" encoding="UTF-8"?>`, `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`, ...routes.filter((entry) => !entry.path.includes("politica-de") && entry.path !== "/termos-de-uso").map((entry) => `  <url><loc>${origin}${entry.path === "/" ? "/" : entry.path}</loc><changefreq>monthly</changefreq><priority>${entry.path === "/" ? "1.0" : "0.7"}</priority></url>`), `</urlset>`, ""].join("\n");

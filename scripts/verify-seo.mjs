@@ -11,7 +11,7 @@ const failures = [];
 for (const shell of shells) {
   const file = path.join(root, shell);
   const html = fs.readFileSync(file, "utf8");
-  for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\""]) {
+  for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\"", "name=\"robots\"", "application/ld+json"]) {
     if (!html.includes(marker)) failures.push(`${shell}: ${marker} ausente`);
   }
 }
