@@ -17,9 +17,8 @@ for (const shell of shells) {
 }
 if (!fs.existsSync(path.join(root, "public/sitemap.xml"))) failures.push("public/sitemap.xml ausente");
 if (!fs.existsSync(path.join(root, "public/robots.txt"))) failures.push("public/robots.txt ausente");
-if (!fs.existsSync(path.join(root, "public/favicon.svg"))) failures.push("public/favicon.svg ausente");
-if (!fs.existsSync(path.join(root, "public/favicon.webp"))) failures.push("public/favicon.webp ausente");
-if (!fs.existsSync(path.join(root, "public/favicon.ico"))) failures.push("public/favicon.ico ausente");
+if (!fs.existsSync(path.join(root, "assets/img/favicon.webp"))) failures.push("assets/img/favicon.webp ausente");
+if (!fs.existsSync(path.join(root, "assets/img/favicon.ico"))) failures.push("assets/img/favicon.ico ausente");
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
   process.exit(1);
