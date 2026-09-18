@@ -37,7 +37,7 @@ export function renderSobrePage(): string {
     <p>Atuamos com a mesma frota em duas frentes que se complementam: a operação marítima, com serviços especializados para clientes corporativos, e o turismo náutico, com experiências e roteiros pela Baía.</p>
   </div>
   <div class="atlas-segment-services__content">
-    <ul>
+    <ul class="atlas-segment-services__cards">
       <li><strong>Transporte</strong> – embarcações para transporte de equipes, materiais e passageiros.</li>
       <li><strong>Mergulho</strong> – apoio a operações submersas com equipe especializada.</li>
       <li><strong>Salvatagem</strong> – resposta ágil em ocorrências náuticas.</li>
