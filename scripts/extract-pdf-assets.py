@@ -31,7 +31,6 @@ vessels = {
     "bote-caveirao": 4,
     "dona-laura-viii": 5,
     "oceanic-32": 6,
-    "mascote": 7,
     "rinter-ii": 8,
     "sd-ceara": 9,
     "caveirao-ii": 10,

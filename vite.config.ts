@@ -24,7 +24,6 @@ export default defineConfig({
         "frota-bote-caveirao": path.resolve(import.meta.dirname, "frota/bote-caveirao/index.html"),
         "frota-dona-laura-viii": path.resolve(import.meta.dirname, "frota/dona-laura-viii/index.html"),
         "frota-oceanic-32": path.resolve(import.meta.dirname, "frota/oceanic-32/index.html"),
-        "frota-mascote": path.resolve(import.meta.dirname, "frota/mascote/index.html"),
         "frota-rinter-ii": path.resolve(import.meta.dirname, "frota/rinter-ii/index.html"),
         "frota-sd-ceara": path.resolve(import.meta.dirname, "frota/sd-ceara/index.html"),
         "frota-caveirao-ii": path.resolve(import.meta.dirname, "frota/caveirao-ii/index.html"),
