@@ -8,7 +8,7 @@ A página inicial passa a ter apenas a Hero dual, como porta de entrada para as 
 | `/operacao/` | Diferenciais, serviços, frota operacional, estrutura terrestre, setores e contato. |
 | `/turismo/` | Apresentação de experiências no mar, roteiros, frota aplicável ao turismo e contato. |
 
-Os dados de embarcações continuam centralizados em `assets/js/data/fleet.ts`. Uma embarcação pode aparecer em ambas as rotas quando seu campo `segments` permitir; esta regra preserva Ulysses III, Oceanic 32, Mascote e SD Ceará em Turismo sem duplicar dados.
+Os dados de embarcações continuam centralizados em `assets/js/data/fleet.ts`. Uma embarcação pode aparecer em ambas as rotas quando seu campo `segments` permitir; esta regra preserva Ulysses III, Oceanic 32 e SD Ceará em Turismo sem duplicar dados. Mascote foi arquivada e não participa mais do site publicado.
 
 ## Verificação visual
 

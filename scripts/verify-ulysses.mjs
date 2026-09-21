@@ -43,6 +43,10 @@ check(fleetSource.includes('tourismImage'), "frota: imagem específica de Turism
 check(fleetSource.includes('oceanic32-turismo.webp'), "frota: foto oficial da Oceanic 32 ausente");
 check(fleetSource.includes('ulysses-iii-2026.webp'), "frota: foto atualizada da Ulysses III ausente");
 check(!fleetSource.includes('ulysses-open'), "frota: Ulysses Open ainda presente");
+check(!fleetSource.toLowerCase().includes("mascote"), "frota: Mascote ainda está no catálogo compilado");
+check(!viteConfig.includes('frota/mascote/index.html'), "build: página Mascote ainda exposta como entrada Vite");
+check(await exists("archive/mascote/frota-page/index.html"), "arquivo: página Mascote arquivada ausente");
+check(await exists("archive/mascote/mascote.webp") && await exists("archive/mascote/atlas-mascote.webp"), "arquivo: ativos Mascote arquivados ausentes");
 check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmentos ausente");
 check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
 check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
@@ -72,7 +76,7 @@ for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/i
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
   check(await exists(`public/img/ulysses/atlas/services/${asset}.webp`), `asset: imagem de solução ${asset} ausente`);
 }
-for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "mascote", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
+for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
   check(await exists(`dist/frota/${slug}/index.html`), `build: página da embarcação ${slug} ausente`);
   check(viteConfig.includes(`frota/${slug}/index.html`), `build: entrada Vite da embarcação ${slug} ausente`);
 }

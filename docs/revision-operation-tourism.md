@@ -10,10 +10,11 @@ Cada embarcação passa a ter uma ou mais aplicações de segmento. A mesma emba
 
 | Segmento | Embarcações confirmadas |
 | --- | --- |
-| Operação | Bote Caveirão, Dona Laura VIII, Oceanic 32, Mascote, Rinter II, SD Ceará, Caveirão II, Ulysses III, Ulysses IV e Ulysses V. |
-| Turismo | Ulysses III, Lancha Oceanic 32, SD Ceará e Mascote. |
+| Operação | Bote Caveirão, Dona Laura VIII, Oceanic 32, Rinter II, SD Ceará, Caveirão II, Ulysses III, Ulysses IV e Ulysses V. |
+| Turismo | Ulysses III, Lancha Oceanic 32 e SD Ceará. |
 
 **Ulysses Open** foi retirada do catálogo, das rotas e de qualquer superfície de navegação por solicitação explícita.
+
 
 ## Conteúdo de Turismo
 

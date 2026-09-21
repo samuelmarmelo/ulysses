@@ -15,7 +15,7 @@ const routes = [
   { file: "termos-de-uso.html", path: "/termos-de-uso", title: "Termos de Uso | Ulysses Apoio Marítimo", description: "Termos e condições de uso do site e dos serviços da Ulysses Apoio Marítimo." },
 ];
 const vessels = [
-  ["bote-caveirao", "Bote Caveirão"], ["dona-laura-viii", "Dona Laura VIII"], ["oceanic-32", "Oceanic 32"], ["mascote", "Mascote"], ["rinter-ii", "Rinter II"], ["sd-ceara", "SD Ceará"], ["caveirao-ii", "Caveirão II"], ["ulysses-iii", "Ulysses III"], ["ulysses-iv", "Ulysses IV"], ["ulysses-v", "Ulysses V"],
+  ["bote-caveirao", "Bote Caveirão"], ["dona-laura-viii", "Dona Laura VIII"], ["oceanic-32", "Oceanic 32"], ["rinter-ii", "Rinter II"], ["sd-ceara", "SD Ceará"], ["caveirao-ii", "Caveirão II"], ["ulysses-iii", "Ulysses III"], ["ulysses-iv", "Ulysses IV"], ["ulysses-v", "Ulysses V"],
 ];
 for (const [slug, name] of vessels) routes.push({ file: `frota/${slug}/index.html`, path: `/frota/${slug}`, title: `${name} | Frota Ulysses`, description: `Conheça a embarcação ${name} e suas aplicações na frota da Ulysses Apoio Marítimo.` });
 

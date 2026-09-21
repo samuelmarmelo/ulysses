@@ -24,7 +24,7 @@ Transformar as 19 páginas do PDF “APT - ULYSSES 2026 rev5” em uma landing p
 5. Bote Caveirão.
 6. Dona Laura VIII.
 7. Lancha Oceanic 32.
-8. Mascote / Traineira.
+8. Mascote / Traineira — especificação histórica; conteúdo atualmente arquivado fora do site publicado.
 9. Rinter II / Traineira.
 10. SD Ceará.
 11. Caveirão II / Traineira.
