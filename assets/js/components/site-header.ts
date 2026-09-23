@@ -13,6 +13,7 @@ type PageContext = "home" | "operation" | "tourism" | "fleet" | "vessel" | "sobr
 const HOME_LINKS: NavLink[] = [
   { href: "/#diferenciais", label: "Diferenciais", match: "anchor" },
   { href: "/operacao/", label: "Operação", match: "prefix" },
+  { href: "/ulog-apoio-terrestre/", label: "ULOG", match: "prefix" },
   { href: "/turismo/", label: "Turismo", match: "prefix" },
   { href: "/frota/", label: "Frota", match: "prefix" },
   { href: "/sobre/", label: "Sobre", match: "prefix" },
