@@ -6,7 +6,7 @@ import { renderSiteHeader } from "./site-header";
 export function renderSobrePage(): string {
   return `${renderSiteHeader("home")}<main id="conteudo">
 <section class="atlas-segment-hero atlas-segment-hero--tourism">
-  <img src="/img/ulysses/atlas/revision/equipe-rinter.webp" alt="Equipe da Ulysses Apoio Marítimo em embarcação na Baía de Guanabara" fetchpriority="high">
+  <img src="/img/ulysses/atlas/revision/ulysses-iii-2026.webp" alt="Embarcação Ulysses III na Baía de Guanabara" fetchpriority="high">
   <div class="atlas-segment-hero__veil"></div>
   <div class="atlas-segment-hero__content">
     <a href="/" class="atlas-back">← Voltar ao início</a>
@@ -50,7 +50,7 @@ export function renderSobrePage(): string {
 </section>
 
 <section class="atlas-segment-experience" id="diferenciais">
-  <img src="/img/ulysses/atlas/hero-fleet.webp" alt="Frota Ulysses navegando na Baía de Guanabara" loading="lazy">
+  <img src="/img/ulysses/atlas/revision/operacao-plataforma.webp" alt="Embarcação Ulysses em operação junto a uma plataforma" loading="lazy">
   <div>
     <h2>Os valores que sustentam a operação.</h2>
     <p>Profundo conhecimento da Baía, atendimento rápido e valorização do tempo do cliente, segurança operacional consolidada em mais de uma década de atividades.</p>
