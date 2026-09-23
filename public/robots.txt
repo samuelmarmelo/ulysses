@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ulyssesapoiomaritimo.vercel.app/sitemap.xml
+Sitemap: https://ulyssesapoiomaritmo.vercel.app/sitemap.xml

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const origin = "https://ulyssesapoiomaritimo.vercel.app";
+const origin = "https://ulyssesapoiomaritmo.vercel.app";
 const image = `${origin}/img/og-image.jpg`;
 const routes = [
   { file: "index.html", path: "/", title: "Ulysses Apoio Marítimo | Operações na Baía de Guanabara", description: "Logística integrada, frota própria e apoio marítimo na Baía de Guanabara. Conheça as soluções e embarcações da Ulysses." },
@@ -86,10 +86,10 @@ const jsonLd = () => {
   return `    <script type="application/ld+json">${JSON.stringify(payload)}</script>`;
 };
 const stripSeo = (html) => html
-  .replace(/^[ \t]*<link rel="canonical"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
-  .replace(/^[ \t]*<link rel="(?:icon|apple-touch-icon|shortcut icon|mask-icon)"[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
-  .replace(/^[ \t]*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>[ \t]*(?:\r?\n|$)/gim, "")
-  .replace(/^[ \t]*<script type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*(?:\r?\n|$)/gim, "");
+  .replace(/\s*<link rel="canonical"[^>]*>/gim, "")
+  .replace(/\s*<link rel="(?:icon|apple-touch-icon|shortcut icon|mask-icon)"[^>]*>/gim, "")
+  .replace(/\s*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>/gim, "")
+  .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/gim, "");
 for (const entry of routes) {
   const file = path.join(root, entry.file);
   const original = fs.readFileSync(file, "utf8");
