@@ -89,11 +89,17 @@ export function renderSiteHeader(rawPage?: string): string {
   const page = resolvePageContext(rawPage);
   const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
   const links = NAVIGATION_BY_PAGE[page];
+  const isUlog = page === "ulog";
+  const logoPath = isUlog ? "/img/ulysses/logo-ulog-white.webp" : BRAND_CONFIG.logoPath;
+  const logoAlt = isUlog ? "ULOG – Apoio terrestre Ulysses" : BRAND_CONFIG.logoAlt;
+  const headerClass = isUlog ? "atlas-header atlas-header--ulog" : "atlas-header";
+  const logoWidth = isUlog ? 892 : 218;
+  const logoHeight = isUlog ? 460 : 71;
   const navHtml = links
     .map((link) => {
       const active = isCurrent(link, pathname);
       return `<a href="${escapeHtml(link.href)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(link.label)}</a>`;
     })
     .join("");
-  return `<header class="atlas-header"><a class="atlas-brand" href="/" aria-label="${escapeHtml(BRAND_CONFIG.logoAlt)} – início"><img src="${escapeHtml(BRAND_CONFIG.logoPath)}" alt="${escapeHtml(BRAND_CONFIG.logoAlt)}" width="218" height="71"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navHtml}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
+  return `<header class="${headerClass}"><a class="atlas-brand" href="/" aria-label="${escapeHtml(logoAlt)} – início"><img src="${escapeHtml(logoPath)}" alt="${escapeHtml(logoAlt)}" width="${logoWidth}" height="${logoHeight}"></a><button class="atlas-menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav id="primary-nav" class="atlas-nav" aria-label="Navegação principal">${navHtml}<a class="atlas-header__contact" href="${escapeHtml(CONTACT_CONFIG.phoneHref)}" target="_blank" rel="noopener noreferrer">Falar com a Ulysses</a></nav></header>`;
 }
