@@ -180,7 +180,7 @@ main > section.is-visible .section__content, .structure.is-visible .structure__c
 /* Páginas jurídicas preservadas pelo build multipágina. */
 .gov-page { width: min(52rem, calc(100% - 8vw)); min-height: 100svh; margin: 0 auto; padding: 8rem 0 5rem; }
 .gov-page h1 { color: var(--navy-900); font-size: clamp(2rem, 4vw, 3.5rem); }
-.gov-page h2 { margin-top: 2.5rem; color: var(--navy-900); font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.gov-page h2 { margin-top: 2.5rem; color: var(--navy-900); }
 .gov-page p, .gov-page li { color: var(--muted); }
 .gov-page .meta { padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0,30,59,.18); }
 .gov-breadcrumb { display: flex; gap: .6rem; margin-bottom: 2rem; color: var(--blue-600); font-size: .85rem; }
