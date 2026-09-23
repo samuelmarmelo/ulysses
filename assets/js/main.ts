@@ -1,6 +1,7 @@
 import "../css/design-system.css";
 import "../css/style.css";
 import "../css/atlas.css";
+import "../css/ulog.css";
 import faviconPng from "../img/favicon.png";
 import faviconIco from "../img/favicon.ico";
 import appleTouchIcon from "../img/apple-touch-icon.png";
@@ -8,6 +9,7 @@ import { renderLandingPage } from "./components/landing";
 import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
 import { renderSobrePage } from "./components/sobre-page";
+import { renderUlogPage } from "./components/ulog-page";
 import { renderVesselPage } from "./components/vessel-page";
 import { initCookieBanner } from "./components/cookie-banner";
 import { initNavbarComponent } from "./components/navbar";
@@ -110,6 +112,13 @@ async function boot(): Promise<void> {
   }
   if (page === "sobre") {
     app.innerHTML = renderSobrePage();
+    initNavigation();
+    initSmoothScroll();
+    initSectionObserver();
+    return;
+  }
+  if (page === "ulog") {
+    app.innerHTML = renderUlogPage();
     initNavigation();
     initSmoothScroll();
     initSectionObserver();

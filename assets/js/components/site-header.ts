@@ -8,7 +8,7 @@ type NavLink = {
   match?: "exact" | "prefix" | "anchor";
 };
 
-type PageContext = "home" | "operation" | "tourism" | "fleet" | "vessel" | "sobre" | "legal";
+type PageContext = "home" | "operation" | "tourism" | "fleet" | "vessel" | "sobre" | "ulog" | "legal";
 
 const HOME_LINKS: NavLink[] = [
   { href: "/#diferenciais", label: "Diferenciais", match: "anchor" },
@@ -44,6 +44,12 @@ const VESSEL_LINKS: NavLink[] = [
   { href: "#contato", label: "Contato", match: "anchor" },
 ];
 
+const ULOG_LINKS: NavLink[] = [
+  { href: "/ulog-apoio-terrestre/", label: "ULOG", match: "prefix" },
+  { href: "/ulog-apoio-terrestre/#servicos", label: "Apoio", match: "anchor" },
+  { href: "/ulog-apoio-terrestre/#contato", label: "Contato", match: "anchor" },
+];
+
 const NAVIGATION_BY_PAGE: Record<PageContext, NavLink[]> = {
   home: HOME_LINKS,
   operation: OPERATION_LINKS,
@@ -51,11 +57,12 @@ const NAVIGATION_BY_PAGE: Record<PageContext, NavLink[]> = {
   fleet: FLEET_LINKS,
   vessel: VESSEL_LINKS,
   sobre: HOME_LINKS,
+  ulog: ULOG_LINKS,
   legal: HOME_LINKS,
 };
 
 function resolvePageContext(rawPage: string | undefined): PageContext {
-  if (rawPage === "operation" || rawPage === "tourism" || rawPage === "fleet" || rawPage === "vessel" || rawPage === "sobre" || rawPage === "legal") {
+  if (rawPage === "operation" || rawPage === "tourism" || rawPage === "fleet" || rawPage === "vessel" || rawPage === "sobre" || rawPage === "ulog" || rawPage === "legal") {
     return rawPage;
   }
   return "home";

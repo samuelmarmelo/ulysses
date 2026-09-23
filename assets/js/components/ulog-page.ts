@@ -1,0 +1,43 @@
+import { CONTACT_CONFIG } from "../config/site-config";
+import { escapeHtml } from "../utils/safe-widget";
+import { renderSiteFooter } from "./site-footer";
+import { renderSiteHeader } from "./site-header";
+
+const ULOG_ADDRESS = CONTACT_CONFIG.locationLabel;
+
+const services = [
+  {
+    title: "Armazenamento de equipamentos",
+    description: "Espaço de apoio para organizar equipamentos antes da mobilização das operações marítimas.",
+  },
+  {
+    title: "Transporte terrestre",
+    description: "Apoio ao deslocamento terrestre de equipamentos e recursos entre a base e os pontos de operação.",
+  },
+  {
+    title: "Apoio terrestre",
+    description: "Suporte em terra para preparar recursos e conectar a rotina da base às necessidades da operação.",
+  },
+  {
+    title: "Suporte logístico",
+    description: "Organização logística para mobilização e preparação das operações marítimas da Ulysses.",
+  },
+] as const;
+
+function renderServiceCards(): string {
+  return services
+    .map(
+      (service, index) => `<article class="atlas-ulog-service-card"><span class="atlas-ulog-service-card__index" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p></article>`,
+    )
+    .join("");
+}
+
+export function renderUlogPage(): string {
+  const address = escapeHtml(ULOG_ADDRESS);
+  const mapHref = escapeHtml(CONTACT_CONFIG.mapHref);
+  const phoneHref = escapeHtml(CONTACT_CONFIG.phoneHref);
+  const phoneDisplay = escapeHtml(CONTACT_CONFIG.phoneDisplay);
+  const email = escapeHtml(CONTACT_CONFIG.email);
+
+  return `${renderSiteHeader("ulog")}<main id="conteudo" class="atlas-ulog-page"><section class="atlas-ulog-hero" aria-labelledby="ulog-title"><div class="atlas-ulog-hero__content"><a href="/" class="atlas-back">← Voltar ao início</a><p class="atlas-ulog-kicker">Base operacional Ulysses</p><h1 id="ulog-title">Apoio terrestre para operações marítimas.</h1><p class="atlas-ulog-hero__lede">A ULOG organiza o que acontece em terra para que a mobilização e a preparação das operações marítimas tenham uma base operacional dedicada.</p><div class="atlas-ulog-actions"><a class="atlas-button" href="#servicos">Conhecer o apoio</a><a class="atlas-ulog-text-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">Ver localização <span aria-hidden="true">↗</span></a></div></div><div class="atlas-ulog-hero__address"><span>Onde estamos</span><strong>${address}</strong></div></section><section class="atlas-ulog-intro" aria-labelledby="ulog-base-title"><div><p class="atlas-ulog-kicker">Estrutura em Itaipu</p><h2 id="ulog-base-title">Uma base para mobilizar, preparar e apoiar.</h2></div><div class="atlas-ulog-intro__copy"><p>A ULOG é a base operacional da Ulysses na ${address}. É onde a estrutura terrestre se conecta ao planejamento e à preparação das operações marítimas.</p><p>Seu apoio reúne armazenamento de equipamentos, transporte terrestre, apoio terrestre e suporte logístico, sem separar a operação em terra do trabalho realizado no mar.</p></div></section><section class="atlas-ulog-services" id="servicos" aria-labelledby="ulog-services-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">Apoio à mobilização</p><h2 id="ulog-services-title">O suporte que começa em terra.</h2><p>Uma frente de apoio logístico para preparar os recursos necessários às operações marítimas.</p></div><div class="atlas-ulog-service-grid">${renderServiceCards()}</div></section><section class="atlas-ulog-editorial" aria-labelledby="ulog-editorial-title"><div class="atlas-ulog-editorial__media"><img src="/img/ulysses/atlas/revision/equipe-rinter.webp" alt="Equipe Ulysses em operação de apoio" loading="lazy" width="1200" height="800"><span>Imagem editorial Ulysses</span></div><div class="atlas-ulog-editorial__copy"><p class="atlas-ulog-kicker">Da base ao mar</p><h2 id="ulog-editorial-title">Logística integrada à preparação da operação.</h2><p>A ULOG apoia a mobilização e a preparação das operações marítimas a partir de Itaipu, Niterói. A imagem é uma referência editorial da atuação da Ulysses; uma imagem aérea da base poderá substituir este placeholder.</p><a class="atlas-ulog-text-link atlas-ulog-text-link--dark" href="#contato">Falar com a equipe <span aria-hidden="true">→</span></a></div></section><section class="atlas-ulog-contact" id="contato" aria-labelledby="ulog-contact-title"><div><p class="atlas-ulog-kicker">Converse com a Ulysses</p><h2 id="ulog-contact-title">Planeje o próximo movimento da sua operação.</h2><p>Para entender como o apoio terrestre e logístico pode participar da sua mobilização, fale com a equipe.</p></div><div class="atlas-ulog-contact__links"><a href="${phoneHref}" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>${phoneDisplay} ↗</strong></a><a href="mailto:${email}"><span>E-mail</span><strong>${email}</strong></a><a href="${mapHref}" target="_blank" rel="noopener noreferrer"><span>Base operacional</span><strong>${address} ↗</strong></a></div></section></main>${renderSiteFooter()}`;
+}
