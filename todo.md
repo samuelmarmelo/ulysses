@@ -1,7 +1,7 @@
 # Migração do redesign Atlas Náutico
 
 - [x] Reduzir a homepage à Hero dual aprovada.
-- [x] Auditar o rodapé compartilhado e confirmar Jurujuba Iate Clube, Niterói — RJ como a localização institucional.
+- [x] Auditar o rodapé compartilhado e confirmar Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098 como a localização institucional.
 - [x] Adicionar o componente reutilizável de rodapé com widget Google Maps às páginas ativas.
 - [x] Validar o mapa global em desktop e mobile antes da revisão e publicação.
 - [x] Auditar a grade histórica e confirmar as dez embarcações ativas da frota.
@@ -78,7 +78,7 @@
 - [x] Validar desktop e mobile o novo fundo de Hero, o enquadramento e a ausência de overflow.
 - [x] Executar revisão técnica e integrar a atualização da Hero à main.
 - [x] Substituir o travessão por hífen no título de localização do rodapé.
-- [x] Impedir a quebra artificial do texto "Jurujuba, Niterói - RJ" em desktop, mantendo adaptação segura em telas estreitas.
+- [x] Impedir a quebra artificial do texto "Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098" em desktop, mantendo adaptação segura em telas estreitas.
 - [x] Validar, revisar e integrar a correção tipográfica do rodapé à main.
 - [x] Padronizar os títulos de seções das páginas internas com line-height de 1.5em.
 - [x] Reorganizar a seção de Serviços de Operação em uma coluna vertical centralizada.

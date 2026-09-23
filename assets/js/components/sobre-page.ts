@@ -11,7 +11,7 @@ export function renderSobrePage(): string {
   <div class="atlas-segment-hero__content">
     <a href="/" class="atlas-back">← Voltar ao início</a>
     <h1>Mais de 15 anos no mar.</h1>
-    <p>Inovando soluções marítimas integradas na Baía de Guanabara desde 2013, com frota própria, estrutura terrestre e equipe especializada em Jurujuba.</p>
+    <p>Inovando soluções marítimas integradas na Baía de Guanabara desde 2013, com frota própria, estrutura terrestre e equipe especializada em Itaipu.</p>
     <a class="atlas-segment-button" href="#historia">Conhecer nossa história</a>
   </div>
 </section>
@@ -24,10 +24,10 @@ export function renderSobrePage(): string {
     <p>Hoje oferecemos operação marítima integrada, turismo náutico, apoio logístico e serviços especializados para clientes de diferentes setores – sempre com a mesma base de segurança, profissionalismo e respeito ao meio ambiente.</p>
   </div>
   <div class="atlas-segment-stat-grid">
-    <article><h3>2013</h3><p>Fundação da operação marítima em Jurujuba, Niterói.</p></article>
+    <article><h3>2013</h3><p>Fundação da operação marítima em Itaipu, Niterói.</p></article>
     <article><h3>+15 anos</h3><p>De atuação contínua na Baía de Guanabara e entorno.</p></article>
     <article><h3>10 embarcações</h3><p>Frota própria para operação, turismo e apoio especializado.</p></article>
-    <article><h3>Jurujuba</h3><p>Base terrestre integrada com mobilização, equipamentos e equipe.</p></article>
+    <article><h3>Itaipu</h3><p>Base terrestre integrada com mobilização, equipamentos e equipe.</p></article>
   </div>
 </section>
 
