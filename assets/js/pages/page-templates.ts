@@ -429,7 +429,7 @@ const HOME_BODY = String.raw`
         <ul class="contato-items">
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.4 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.69a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="contato-item__label">WhatsApp</div><a href="https://wa.me/5521980306966" class="contato-item__value">+55 21 98030-6966</a></div></li>
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><div class="contato-item__label">E-mail</div><a href="mailto:ulysses@ulyssesapoio.com.br" class="contato-item__value">ulysses@ulyssesapoio.com.br</a></div></li>
-          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Jurujuba, Niterói – RJ</span></div></li>
+          <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="contato-item__label">Localização</div><span class="contato-item__value">Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098</span></div></li>
           <li class="contato-item"><div class="contato-item__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="contato-item__label">Horário</div><span class="contato-item__value">Seg–Sex: 9h–18h | Sáb: 9h–13h</span></div></li>
         </ul>
         <!-- Mapa placeholder – substitua pelo iframe do Google Maps -->
@@ -519,7 +519,7 @@ const HOME_BODY = String.raw`
       </div>
       <div class="footer__col">
         <h4>Contato</h4>
-        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521980306966">+55 21 98030-6966</a><a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a><span>Jurujuba, Niterói</span><span>Niterói – RJ, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
+        <nav class="footer__links" aria-label="Informações de contato"><a href="https://wa.me/5521980306966">+55 21 98030-6966</a><a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a><span>Rua Dep. Jorge Cury, 21 – Itaipu, Niterói</span><span>Niterói – RJ, Brasil</span><span>Seg–Sex: 9h–18h</span></nav>
       </div>
       <div class="footer__col">
         <h4>Governança</h4>
@@ -569,7 +569,7 @@ const PRIVACY_BODY = String.raw`
   <h1>Política de Privacidade</h1>
   <p class="meta">Última atualização: <time datetime="2025-01-01">Janeiro de 2025</time> · Em conformidade com a LGPD (Lei n.º 13.709/2018)</p>
 
-  <p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede na Jurujuba, Niterói – RJ, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
+  <p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede em Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
 
   <p>Ao utilizar nosso site ou serviços, você concorda com os termos desta política. Caso não concorde, pedimos que não utilize nossos serviços.</p>
 
@@ -659,7 +659,7 @@ const PRIVACY_BODY = String.raw`
   <ul>
     <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
     <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
-    <li><strong>Endereço:</strong> Jurujuba, Niterói – RJ</li>
+    <li><strong>Endereço:</strong> Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098</li>
   </ul>
   <p>Você também pode apresentar reclamação perante a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">www.gov.br/anpd</a>.</p>
 
@@ -822,7 +822,7 @@ const TERMS_BODY = String.raw`
   <hr />
 
   <h2>1. Identificação da empresa</h2>
-  <p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede na Jurujuba, Niterói – RJ.</p>
+  <p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede em Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098.</p>
   <p>Contato: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a> | <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></p>
 
   <h2>2. Objeto</h2>

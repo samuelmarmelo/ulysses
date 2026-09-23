@@ -14,6 +14,9 @@ for (const shell of shells) {
   for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\"", "name=\"robots\"", "application/ld+json"]) {
     if (!html.includes(marker)) failures.push(`${shell}: ${marker} ausente`);
   }
+  if (!html.includes('Rua Dep. Jorge Cury, 21 – Itaipu')) failures.push(`${shell}: endereço Itaipu ausente no SEO`);
+  if (!html.includes('24346-098')) failures.push(`${shell}: CEP 24346-098 ausente no SEO`);
+  if (html.includes('Jurujuba') || html.includes('Rua Lauro Sodré') || html.includes('24370-000') || html.includes('-22.9377') || html.includes('-43.1269')) failures.push(`${shell}: endereço/coordenadas antigas ainda presentes`);
 }
 if (!fs.existsSync(path.join(root, "public/sitemap.xml"))) failures.push("public/sitemap.xml ausente");
 if (!fs.existsSync(path.join(root, "public/robots.txt"))) failures.push("public/robots.txt ausente");

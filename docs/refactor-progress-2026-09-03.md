@@ -12,7 +12,7 @@ A compatibilidade inclui hero, logo, operação, turismo, serviços, diferenciai
 
 ## Dados institucionais e páginas legais
 
-Os placeholders de marca, domínio, e-mail, telefone e endereço foram substituídos somente por dados já presentes no projeto: **Ulysses Apoio Marítimo**, `ulysses@ulyssesapoio.com.br`, WhatsApp `+55 21 98030-6966` e base em Jurujuba, Niterói — RJ. O CNPJ não foi inventado; a identificação jurídica completa deve ser validada pelo responsável da empresa antes de qualquer publicação definitiva. As páginas legais continuam preservando seu esqueleto editorial e devem passar por revisão jurídica de negócio.
+Os placeholders de marca, domínio, e-mail, telefone e endereço foram substituídos somente por dados já presentes no projeto: **Ulysses Apoio Marítimo**, `ulysses@ulyssesapoio.com.br`, WhatsApp `+55 21 98030-6966` e base em Itaipu, Niterói — RJ (`Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098`). O CNPJ não foi inventado; a identificação jurídica completa deve ser validada pelo responsável da empresa antes de qualquer publicação definitiva. As páginas legais continuam preservando seu esqueleto editorial e devem passar por revisão jurídica de negócio.
 
 ## Deploy e roteamento
 
