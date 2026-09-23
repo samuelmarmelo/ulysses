@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const origin = "https://ulyssesapoiomaritimo.vercel.app";
+const origin = "https://ulyssesapoiomaritmo.vercel.app";
 const image = `${origin}/img/og-image.jpg`;
 const routes = [
   { file: "index.html", path: "/", title: "Ulysses Apoio Marítimo | Operações na Baía de Guanabara", description: "Logística integrada, frota própria e apoio marítimo na Baía de Guanabara. Conheça as soluções e embarcações da Ulysses." },
