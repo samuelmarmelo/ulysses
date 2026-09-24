@@ -22,10 +22,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { margin: 0; color: var(--ink); background: var(--white); font-family: "Montserrat", sans-serif; font-size: 1rem; line-height: 1.5em; overflow-x: hidden; }
 body, button, a { -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, p { margin-top: 0; }
-h1 { font-size: 2em; line-height: 1.5em; letter-spacing: -0.035em; }
-h2 { font-size: 3em; line-height: 1.5em; min-width: 0; letter-spacing: -0.03em; }
-h3 { font-size: 1.2em; line-height: 1.5em; }
-h4 { font-size: 1em; font-weight: 700; line-height: 1.5em; }
+h1 { font-size: var(--type-h1-size, 2em); line-height: 1.5em; letter-spacing: -0.035em; }
+h2 { font-size: var(--type-h2-size, 1.5em); line-height: 1.5em; min-width: 0; letter-spacing: -0.03em; }
+h3 { font-size: var(--type-h3-size, 1.2em); line-height: 1.5em; }
+h4 { font-size: var(--type-h4-size, 1em); font-weight: 600; line-height: 1.5em; }
 p, li, a, button { line-height: 1.5em; }
 a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.25em; }
 button { font: inherit; }
@@ -40,14 +40,40 @@ img { display: block; max-width: 100%; }
 .button--light { border-color: var(--white); color: var(--navy-950); background: var(--white); }
 .button--whatsapp { margin: .5rem 0; border-color: var(--cyan-400); background: var(--blue-600); }
 
-@media (max-width: 720px) {
-  h1 { font-size: 6vw; }
-  h3 { font-size: 4.5vw; }
-  h4 { font-size: 4vw; font-weight: 700; }
-  p, li, a, button { font-size: 4vw; }
+@media (max-width: 600px) {
+  h1 { font-size: var(--type-h1-size, 6vw); }
+  h3 { font-size: var(--type-h3-size, 4.5vw); }
+  h4 { font-size: var(--type-h4-size, 4vw); font-weight: 600; }
   :root { --content: calc(100vw - 10vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Global typography contract: component rules may preserve layout, color, margin and readable line-height, but not these sizes. */
+:root {
+  --type-h1-size: 2em;
+  --type-h2-size: 1.5em;
+  --type-h3-size: 1.2em;
+  --type-h4-size: 1em;
+  --type-action-size: 1em;
+  --type-body-size: 1em;
+}
+body h1 { font-size: var(--type-h1-size); }
+body h2 { font-size: var(--type-h2-size); }
+body h3 { font-size: var(--type-h3-size); }
+body h4 { font-size: var(--type-h4-size); font-weight: 600; }
+body p { font-size: var(--type-body-size); }
+body :is(button, input[type='submit'], input[type='button'], .button, .atlas-button, .atlas-segment-button, .atlas-header__contact, .atlas-ulog-text-link) { font-size: var(--type-action-size); }
+@media (max-width: 600px) {
+  :root {
+    --type-h1-size: 6vw;
+    --type-h2-size: 5vw;
+    --type-h3-size: 4.5vw;
+    --type-h4-size: 4vw;
+    --type-action-size: 4vw;
+    --type-body-size: 4vw;
+  }
 }
