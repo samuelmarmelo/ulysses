@@ -1,0 +1,10 @@
+{
+  "name": "ulysses-elementor-migration-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ferramentas locais de migração; projeto em validação.",
+  "dependencies": {
+    "linkedom": "0.18.13",
+    "postcss": "8.5.28"
+  }
+}

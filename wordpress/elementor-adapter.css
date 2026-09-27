@@ -1,0 +1,124 @@
+/*
+ * Load BEFORE the original source CSS. Low specificity resets clear Elementor
+ * layout defaults; original component selectors then control layout. Do not
+ * introduce a late .ulysses-native.e-con {display:block!important}: that would
+ * destroy the original grids/flex layouts.
+ *
+ * display:contents removes layout boxes, NOT DOM ancestry. Original selectors
+ * with > h2, > img etc. still require aliases to the adapted content element.
+ * This adapter never claims to make arbitrary child selectors equivalent.
+ */
+body.ulysses-elementor.ulysses-elementor .e-con:where(.ulysses-native) {
+  --container-widget-width: auto;
+  --container-widget-flex-grow: 0;
+  --container-widget-align-self: auto;
+  --flex-direction: initial;
+  --flex-wrap: initial;
+  --justify-content: initial;
+  --align-items: initial;
+  --align-content: initial;
+  --gap: 0;
+  --row-gap: 0;
+  --column-gap: 0;
+  --padding-top: 0;
+  --padding-right: 0;
+  --padding-bottom: 0;
+  --padding-left: 0;
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  flex: initial;
+  flex-direction: row;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+:where(.ulysses-native.e-con > .e-con-inner) {
+  display: contents;
+}
+/* Keep WordPress menu markup and links editable while matching source layout. */
+body.ulysses-elementor .ulysses-wp-menu .elementor-nav-menu,
+body.ulysses-elementor .ulysses-wp-menu .elementor-nav-menu > li {
+  display: contents;
+}
+body.ulysses-elementor .ulysses-wp-menu .elementor-nav-menu::before,
+body.ulysses-elementor .ulysses-wp-menu .elementor-nav-menu::after {
+  content: none;
+}
+body.ulysses-elementor .ulysses-wp-menu > .elementor-menu-toggle,
+body.ulysses-elementor .ulysses-wp-menu .elementor-nav-menu--dropdown {
+  display: none !important;
+}
+body.ulysses-elementor.ulysses-elementor .ulysses-wp-menu :where(.elementor-item) {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  background: transparent;
+}
+/* These are structural wrappers, so limited !important is intentional. */
+.ulysses-native.elementor-widget[data-ulysses-transparent],
+.ulysses-native.elementor-widget[data-ulysses-transparent] > .elementor-widget-container,
+.ulysses-native.elementor-widget[data-ulysses-transparent] .elementor-button-wrapper {
+  display: contents !important;
+}
+body.ulysses-elementor.ulysses-elementor :where([data-ulysses-adapted-content].elementor-heading-title) {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+body.ulysses-elementor.ulysses-elementor :where([data-ulysses-adapted-content].elementor-button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+}
+body.ulysses-elementor.ulysses-elementor :where(h1.elementor-heading-title,h2.elementor-heading-title,h3.elementor-heading-title,h4.elementor-heading-title,h5.elementor-heading-title,h6.elementor-heading-title) {
+  font-weight: 700;
+}
+body.ulysses-elementor .ulysses-native.elementor-widget:not(.elementor-widget-loop-grid) {
+  font: inherit !important;
+  color: inherit;
+}
+:where([data-ulysses-adapted-content].elementor-button > .elementor-button-content-wrapper),
+:where([data-ulysses-adapted-content].elementor-button .elementor-button-text) {
+  display: contents;
+}
+/* Move the source grid class visually onto the loop's actual repeated list.
+ * The wrapper itself must not become a 3-column grid with just one child. */
+.ulysses-native.elementor-widget-loop-grid.atlas-fleet-grid {
+  display: block !important;
+}
+.ulysses-native.elementor-widget-loop-grid .elementor-loop-container {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1em;
+}
+.ulysses-native.elementor-widget-loop-grid .e-loop-item {
+  min-width: 0;
+  height: 100%;
+}
+.ulysses-native.elementor-widget-loop-grid .e-loop-item > .e-con {
+  min-height: 100%;
+}
+@media (max-width:900px) {
+  .ulysses-native.elementor-widget-loop-grid .elementor-loop-container {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:600px) {
+  .ulysses-native.elementor-widget-loop-grid .elementor-loop-container {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(.ulysses-native) {scroll-behavior:auto;}
+}

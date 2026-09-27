@@ -1,0 +1,200 @@
+[
+  {
+    "key": "post_type_ulysses_embarcacao",
+    "title": "Embarcações",
+    "active": true,
+    "post_type": "embarcacao",
+    "advanced_configuration": true,
+    "labels": {
+      "name": "Embarcações",
+      "singular_name": "Embarcação",
+      "menu_name": "Embarcações",
+      "all_items": "Todas as embarcações",
+      "add_new_item": "Adicionar embarcação",
+      "edit_item": "Editar embarcação"
+    },
+    "public": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_rest": true,
+    "rest_base": "embarcacoes",
+    "rest_namespace": "wp/v2",
+    "rest_controller_class": "WP_REST_Posts_Controller",
+    "supports": [
+      "title",
+      "editor",
+      "excerpt",
+      "thumbnail",
+      "custom-fields",
+      "page-attributes"
+    ],
+    "has_archive": false,
+    "rewrite": {
+      "permalink_rewrite": "custom_permalink",
+      "slug": "embarcacoes",
+      "with_front": "0",
+      "feeds": "0",
+      "pages": "1"
+    },
+    "query_var": "post_type_key",
+    "can_export": true,
+    "menu_icon": {
+      "type": "dashicons",
+      "value": "dashicons-sos"
+    }
+  },
+  {
+    "key": "group_ulysses_embarcacoes",
+    "title": "Ulysses — Ficha da embarcação",
+    "fields": [
+      {
+        "key": "field_ulysses_category",
+        "name": "ulysses_category",
+        "label": "Categoria",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_segments",
+        "name": "ulysses_segments",
+        "label": "Segmentos",
+        "type": "taxonomy",
+        "taxonomy": "segmento_embarcacao",
+        "field_type": "checkbox",
+        "allow_null": 0,
+        "add_term": 1,
+        "save_terms": 1,
+        "load_terms": 1,
+        "return_format": "id",
+        "multiple": 1,
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_tourism_image",
+        "name": "ulysses_tourism_image",
+        "label": "Imagem de turismo",
+        "type": "image",
+        "return_format": "id",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_tourism_application",
+        "name": "ulysses_tourism_application",
+        "label": "Descrição de turismo",
+        "type": "textarea",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_1_label",
+        "name": "ulysses_spec_1_label",
+        "label": "Especificação 1 — Rótulo",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_spec_1_value",
+        "name": "ulysses_spec_1_value",
+        "label": "Especificação 1 — Valor",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_spec_2_label",
+        "name": "ulysses_spec_2_label",
+        "label": "Especificação 2 — Rótulo",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_spec_2_value",
+        "name": "ulysses_spec_2_value",
+        "label": "Especificação 2 — Valor",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_ulysses_spec_3_label",
+        "name": "ulysses_spec_3_label",
+        "label": "Especificação 3 — Rótulo",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_3_value",
+        "name": "ulysses_spec_3_value",
+        "label": "Especificação 3 — Valor",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_4_label",
+        "name": "ulysses_spec_4_label",
+        "label": "Especificação 4 — Rótulo",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_4_value",
+        "name": "ulysses_spec_4_value",
+        "label": "Especificação 4 — Valor",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_5_label",
+        "name": "ulysses_spec_5_label",
+        "label": "Especificação 5 — Rótulo",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_ulysses_spec_5_value",
+        "name": "ulysses_spec_5_value",
+        "label": "Especificação 5 — Valor",
+        "type": "text",
+        "required": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "embarcacao"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "position": "normal",
+    "style": "default"
+  },
+  {
+    "key": "taxonomy_ulysses_segmentos",
+    "title": "Segmentos da frota",
+    "active": true,
+    "taxonomy": "segmento_embarcacao",
+    "object_type": [
+      "embarcacao"
+    ],
+    "advanced_configuration": true,
+    "labels": {
+      "name": "Segmentos da frota",
+      "singular_name": "Segmento",
+      "menu_name": "Segmentos"
+    },
+    "public": true,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_admin_column": true,
+    "show_in_rest": true,
+    "rest_base": "segmentos-frota",
+    "rest_namespace": "wp/v2",
+    "rewrite": {
+      "permalink_rewrite": "taxonomy_key",
+      "with_front": "0"
+    },
+    "query_var": "taxonomy_key"
+  }
+]
