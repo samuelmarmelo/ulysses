@@ -530,7 +530,7 @@ const HOME_BODY = String.raw`
       <span>© <span id="ano-atual"></span> Ulysses Apoio Marítimo. Todos os direitos reservados.</span>
       <nav class="footer__governance" aria-label="Links legais"><a href="/politica-de-privacidade">Privacidade</a><a href="/termos-de-uso">Termos</a><a href="/politica-de-cookies">Cookies</a></nav>
     </div>
-    <div class="footer__backlink" aria-hidden="true"><a href="https://samuelneves.com.br" rel="noopener noreferrer" tabindex="-1">Desenvolvido por samuelneves.com.br</a></div>
+    <div class="footer__backlink" aria-hidden="true"><a href="https://samuelneves.com.br/?utm_source=ulysses" rel="noopener noreferrer" tabindex="-1">Desenvolvido por samuelneves.com.br</a></div>
   </div>
 </footer>
 
