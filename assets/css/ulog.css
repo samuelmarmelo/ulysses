@@ -6,8 +6,8 @@
 .atlas-ulog-hero::after{position:absolute;z-index:-1;right:-8vw;bottom:-18vw;width:48vw;height:48vw;border:1px solid rgba(140,231,249,.35);border-radius:50%;box-shadow:0 0 0 5vw rgba(140,231,249,.06),0 0 0 10vw rgba(140,231,249,.04);content:""}
 .atlas-ulog-hero__content{grid-column:1;grid-row:1;align-self:center;width:min(760px,100%)}
 .atlas-ulog-hero__visual{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;width:min(100%,720px)}.atlas-ulog-hero__visual img{display:block;width:100%;height:auto;filter:drop-shadow(0 1.5rem 2.5rem rgba(0,0,0,.3))}
-/* ULOG – hero com dois veículos: Triton ao fundo à esquerda e Strada à frente à direita, com as frentes convergindo. */
-.atlas-ulog-hero__visual--duo{display:grid;aspect-ratio:1.35}.atlas-ulog-hero__visual--duo .atlas-ulog-hero__vehicle{grid-area:1 / 1}.atlas-ulog-hero__visual--duo .atlas-ulog-hero__vehicle--triton{z-index:1;width:78%;align-self:start;justify-self:start}.atlas-ulog-hero__visual--duo .atlas-ulog-hero__vehicle--strada{z-index:2;width:80%;align-self:end;justify-self:end}
+/* ULOG – hero com dois veículos lado a lado, ambos virados para a direita: Strada espelhada à esquerda e Triton à frente, à direita. */
+.atlas-ulog-hero__visual--duo{display:flex;align-items:flex-end;justify-content:center}.atlas-ulog-hero__visual--duo .atlas-ulog-hero__vehicle--strada{order:1;z-index:1;width:52%;transform:scaleX(-1)}.atlas-ulog-hero__visual--duo .atlas-ulog-hero__vehicle--triton{order:2;z-index:2;width:60%;margin-left:-10%}@media (min-width:901px){.atlas-ulog-hero__visual.atlas-ulog-hero__visual--duo{align-self:end;width:min(118%,780px);margin-right:-3vw}}
 
 .atlas-ulog-kicker{margin:0 0 1rem;color:#8ce7f9;font-size:.72rem;font-weight:700;letter-spacing:.14em;line-height:1.5;text-transform:uppercase}
 .atlas-ulog-hero h1{max-width:12ch;margin:0;font-size:var(--type-h1-size);line-height:1.2em;letter-spacing:-.055em;text-wrap:balance}
