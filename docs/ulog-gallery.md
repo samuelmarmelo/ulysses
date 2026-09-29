@@ -25,4 +25,6 @@ Todas em WebP (qualidade 80, maior lado com até 1600px, metadados removidos), c
 | `ulog-carregamento-bote-caminhao-munck-ulysses-open.webp` | 1200×1600 | Carregamento ao lado da Ulysses Open |
 | `ulog-lancha-gurys-carreta-cais-mobilizacao.webp` | 1600×900 | Lancha Gurys na carreta, no cais |
 
+**Privacidade:** placas de veículos legíveis devem ser pixelizadas antes da publicação. A placa do caminhão em `ulog-icamento-bote-caminhao-munck-equipe.webp` foi pixelizada a partir do JPG original. Para repetir o processo com o sharp: recorte a região da placa, reduza para 5×3 px, amplie com o kernel `nearest` e faça o composite na imagem. Use pipelines separados, porque o sharp só aplica o último `resize` de cada pipeline.
+
 Para adicionar uma foto: converta para WebP, salve em `public/img/ulysses/atlas/` e acrescente um item em `ULOG_GALLERY`, mantendo a alternância de orientação.
