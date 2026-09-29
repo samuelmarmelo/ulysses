@@ -2,7 +2,7 @@
 .atlas-ulog-page{background:#f4f8fa;color:#102841}
 .atlas-ulog-page h1,.atlas-ulog-page h2,.atlas-ulog-page h3{font-family:var(--font-heading,"Montserrat",sans-serif)}
 .atlas-ulog-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);min-height:78svh;align-items:end;overflow:hidden;padding:9rem 7vw 5rem;color:#fff;background:linear-gradient(108deg,#061d34 0%,#0a405d 55%,#0a2945 100%);isolation:isolate}
-.atlas-ulog-hero::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,18,31,.95),rgba(3,18,31,.72) 52%,rgba(3,18,31,.38)),url('/img/ulysses/atlas/revision/operacao-plataforma.webp') center/cover;content:"";opacity:.78}
+.atlas-ulog-hero::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,18,31,.95),rgba(3,18,31,.72) 52%,rgba(3,18,31,.38)),url('/img/ulysses/atlas/ulog-caminhao-munck-transporte-bote-niteroi.webp') center/cover;content:"";opacity:.78}
 .atlas-ulog-hero::after{position:absolute;z-index:-1;right:-8vw;bottom:-18vw;width:48vw;height:48vw;border:1px solid rgba(140,231,249,.35);border-radius:50%;box-shadow:0 0 0 5vw rgba(140,231,249,.06),0 0 0 10vw rgba(140,231,249,.04);content:""}
 .atlas-ulog-hero__content{grid-column:1;grid-row:1;align-self:center;width:min(760px,100%)}
 .atlas-ulog-hero__visual{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;width:min(100%,720px)}.atlas-ulog-hero__visual img{display:block;width:100%;height:auto;filter:drop-shadow(0 1.5rem 2.5rem rgba(0,0,0,.3))}
