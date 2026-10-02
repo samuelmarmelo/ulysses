@@ -86,7 +86,7 @@ safeInit("section-observer", () => {
       entry.target.classList.add("is-revealed");
       reveal.unobserve(entry.target);
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" }); // threshold 0: seções mais altas que a tela também revelam.
   document.querySelectorAll("main > section").forEach((section) => reveal.observe(section));
   document.documentElement.classList.add("js-reveal");
 });

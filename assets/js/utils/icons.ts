@@ -1,3 +1,5 @@
+import { escapeHtml } from "./safe-widget";
+
 /* ══════════════════════════════════════════════════════════
    ÍCONES SVG — mapa único, reutilizável
    Uso: getIcon("arrow-up-right", 18) em qualquer componente.
@@ -33,6 +35,6 @@ const ICONS: Record<string, string> = {
 export function getIcon(name: string, size = 20, className = ""): string {
   const body = ICONS[name];
   if (!body) return "";
-  const cls = className ? ` class="${className}"` : "";
+  const cls = className ? ` class="${escapeHtml(className)}"` : "";
   return `<svg${cls} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 }
