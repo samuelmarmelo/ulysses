@@ -45,7 +45,8 @@ Testado no navegador: envio vazio mostra os dois erros e foca "Nome"; envio vál
 O cliente achou a primeira versão infantilizada: dois menus sobrepostos, círculos brancos vazios (a máscara com `mask-composite` falhou no Chrome), véu azul no herói e títulos grandes em itálico 800. Regras atuais:
 
 - **Header:** camada única, sem pílula de vidro.
-- **Botões:** raio de 6 px e seta simples em máscara de camada única (`currentColor`). Não usar círculo com seta recortada.
+- **Botões:** raio de 6 px e seta em SVG inline com `getIcon("arrow-right", 16, "u-btn-icone")`. Não usar `mask` CSS para ícones (não renderizou no Chrome do Windows) nem círculo com seta.
+- **Menu:** gaveta até 1180 px.
 - **Títulos:** Archivo 600, sem itálico, 108%. Em fundo escuro, branco sólido, sem gradiente no texto.
 - **Fotos:** véu navy neutro (`rgba(3,18,31,…)`), nunca azul royal.
 - **Home:** somente as 3 colunas no herói.

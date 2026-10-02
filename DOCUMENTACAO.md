@@ -294,6 +294,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-02 — Ícones dos botões e menu em gaveta
+- fix(botoes): a seta dos CTAs passou a ser SVG inline (`getIcon("arrow-right", 16, "u-btn-icone")`). A versão com `mask` CSS aparecia no Chrome headless, mas não no Chrome do Windows.
+- fix(header): menu em gaveta até 1180 px (antes 900 px). Com 7 links, o menu encostava no logo entre 901 e 1180 px. O CTA do header não quebra mais em linhas.
+
 ### 2026-10-02 — Revisão "visual mais maduro"
 - fix(hero): véus das fotos voltaram ao navy neutro original. O remapeamento de paleta os tinha deixado azuis.
 - fix(hero): a home voltou às 3 colunas, sem a faixa de fatos sobreposta. O componente segue disponível, mas fora de uso.
