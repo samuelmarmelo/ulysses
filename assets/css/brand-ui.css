@@ -1,217 +1,140 @@
 /* ════════════════════════════════════════════════════════════
    UI REV11 — componentes globais (header, botões, cards, reveal)
-   Referências: Shipex (nav pill + CTA com seta), Transocean,
-   TKE (marcador de título), Camorim (cards de frota).
-   Camada independente, importada depois de brand-rev11.css.
+   Revisão 2026-10-02 ("visual mais maduro"): uma camada só no
+   header, botões de canto reto com seta discreta, sem círculos,
+   sem pílulas de vidro. Camada independente, depois de brand-rev11.
    ════════════════════════════════════════════════════════════ */
 :root {
-  --ui-radius-lg: 24px;
-  --ui-radius-md: 18px;
+  --ui-radius: 6px;
+  --ui-radius-card: 10px;
   --ui-ease: cubic-bezier(.2, .8, .2, 1);
-  --ui-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+  --ui-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
 }
 
 /* ════════════════════════════════════════════════════════════
-   CHIP DE SETA — círculo com seta diagonal (botões e CTAs)
+   BOTÕES — canto reto, seta pequena que desliza no hover
+   A seta usa máscara de camada única (currentColor), sem recorte.
    ════════════════════════════════════════════════════════════ */
 .atlas-segment-button,
 .atlas-button,
 .atlas-header__contact,
 .atlas-hero__choices a > small {
-  position: relative;
-  gap: .75rem !important;
-  border-radius: 999px !important;
-  transition: background-color .22s var(--ui-ease), color .22s var(--ui-ease), border-color .22s var(--ui-ease), transform .22s var(--ui-ease) !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: .65rem !important;
+  border-radius: var(--ui-radius) !important;
+  letter-spacing: .01em !important;
+  transition: background-color .2s var(--ui-ease), color .2s var(--ui-ease), border-color .2s var(--ui-ease) !important;
 }
 .atlas-segment-button::after,
 .atlas-button::after,
-.atlas-header__contact::after,
 .atlas-hero__choices a > small::after {
   content: "";
   flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-  margin-right: -.55rem;
-  border-radius: 50%;
-  background: var(--chip-bg, #fff);
-  /* Seta vazada: o círculo recorta a seta e mostra a cor do botão. */
-  -webkit-mask: var(--ui-arrow) center / 1rem no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: var(--ui-arrow) center / 1rem no-repeat, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  transition: transform .22s var(--ui-ease);
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  -webkit-mask: var(--ui-arrow) center / contain no-repeat;
+  mask: var(--ui-arrow) center / contain no-repeat;
+  transition: transform .2s var(--ui-ease);
 }
-:is(.atlas-segment-button, .atlas-button, .atlas-header__contact, .atlas-hero__choices a > small):is(:hover, :focus-visible)::after,
-.atlas-hero__choices a:is(:hover, :focus-visible) > small::after {
-  transform: rotate(45deg);
-}
+:is(.atlas-segment-button, .atlas-button):is(:hover, :focus-visible)::after,
+.atlas-hero__choices a:is(:hover, :focus-visible) > small::after { transform: translateX(3px); }
 
-/* Botão sobre foto/fundo escuro: contorno branco, chip branco. */
-.atlas-segment-button {
-  display: inline-flex !important;
-  align-items: center;
-  min-height: 3.25rem;
-  padding: .55rem 1.1rem .55rem 1.5rem !important;
-  border-color: rgba(255, 255, 255, .7) !important;
-  backdrop-filter: blur(6px);
-  background: rgba(255, 255, 255, .06);
-}
-.atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0d2a78 !important; --chip-bg: #0d338c; }
-.atlas-segment-button--dark { background: #fff !important; color: #0d2a78 !important; --chip-bg: #0d338c; }
-.atlas-segment-button--dark:is(:hover, :focus-visible) { background: #00add7 !important; color: #0a1952 !important; border-color: #00add7 !important; --chip-bg: #0a1952; }
+.atlas-segment-button { padding: .85rem 1.35rem !important; border-color: rgba(255, 255, 255, .75) !important; }
+.atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0d2a78 !important; }
+.atlas-segment-button--dark { background: #fff !important; color: #0d2a78 !important; }
+.atlas-segment-button--dark:is(:hover, :focus-visible) { background: #00add7 !important; color: #0a1952 !important; border-color: #00add7 !important; }
 
 /* Botão em fundo claro (seção ULOG em Operação): antes ficava branco sobre claro. */
-.atlas-operation-ulog .atlas-segment-button {
-  border-color: #0d338c !important;
-  color: #fff !important;
-  background: #0d338c !important;
-}
-.atlas-operation-ulog .atlas-segment-button:is(:hover, :focus-visible) { background: #0a1952 !important; }
+.atlas-operation-ulog .atlas-segment-button { border-color: #0d338c !important; color: #fff !important; background: #0d338c !important; }
+.atlas-operation-ulog .atlas-segment-button:is(:hover, :focus-visible) { background: #0a1952 !important; border-color: #0a1952 !important; }
 
-/* Botão sólido ciano (CTA de embarcação e ULOG). */
-.atlas-button { padding: .55rem 1.1rem .55rem 1.5rem !important; --chip-bg: #0a1952; }
+.atlas-button { padding: .8rem 1.35rem !important; }
 .atlas-button:is(:hover, :focus-visible) { background: #fff !important; color: #0a1952 !important; }
 
 /* ════════════════════════════════════════════════════════════
-   HEADER — navegação em pílula de vidro (desktop)
+   HEADER — camada única: transparente no topo, faixa sólida ao rolar
    ════════════════════════════════════════════════════════════ */
+.atlas-header { transition: background-color .3s var(--ui-ease), box-shadow .3s var(--ui-ease), min-height .3s var(--ui-ease) !important; }
+.atlas-header.is-condensed,
+.atlas-header--solid {
+  background: rgba(10, 25, 82, .96) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(3, 18, 31, .22) !important;
+}
 @media (min-width: 901px) {
-  .atlas-header {
-    top: 12px !important;
-    left: 50% !important;
-    width: min(calc(100% - 24px), 1500px) !important;
-    min-height: 76px !important;
-    padding: 0 .75rem 0 1.75rem !important;
-    border: 1px solid transparent;
-    border-radius: var(--ui-radius-lg);
-    transform: translateX(-50%);
-    transition: background-color .3s var(--ui-ease), border-color .3s var(--ui-ease), box-shadow .3s var(--ui-ease) !important;
+  .atlas-nav > a:not(.atlas-header__contact) { position: relative; padding: .5rem 0 !important; }
+  .atlas-nav > a:not(.atlas-header__contact)::after {
+    content: "" !important;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block !important;
+    height: 2px;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: #8accde !important;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .25s var(--ui-ease);
   }
-  .atlas-header.is-condensed,
-  .atlas-header--solid {
-    border-color: rgba(255, 255, 255, .14);
-    background: rgba(10, 25, 82, .82) !important;
-    box-shadow: 0 18px 40px rgba(10, 25, 82, .28) !important;
-    backdrop-filter: blur(16px) saturate(1.3);
-  }
-  .atlas-nav {
-    gap: .25rem !important;
-    padding: .35rem .35rem .35rem .6rem;
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .08);
-    backdrop-filter: blur(12px);
-  }
-  .atlas-nav > a:not(.atlas-header__contact) {
-    padding: .55rem .9rem !important;
-    border-radius: 999px;
-    transition: background-color .2s var(--ui-ease), color .2s var(--ui-ease);
-  }
-  .atlas-nav > a:not(.atlas-header__contact):is(:hover, :focus-visible) { background: rgba(255, 255, 255, .12); }
-  .atlas-nav a[aria-current="page"] { color: #0a1952 !important; background: #8accde; }
-  .atlas-nav a[aria-current="page"]::after { display: none !important; }
-  .atlas-header__contact {
-    display: inline-flex !important;
-    align-items: center;
-    margin-left: .5rem;
-    padding: .45rem .55rem .45rem 1.1rem !important;
-    border: 0 !important;
-    color: #0a1952 !important;
-    background: #fff;
-    letter-spacing: .02em !important;
-    --chip-bg: #0d338c;
-  }
-  .atlas-header__contact::after { margin-right: 0; }
-  .atlas-header__contact:is(:hover, :focus-visible) { background: #00add7; }
+  .atlas-nav > a:not(.atlas-header__contact):is(:hover, :focus-visible)::after,
+  .atlas-nav > a[aria-current="page"]::after { transform: scaleX(1); }
+  .atlas-nav a[aria-current="page"] { color: #fff !important; }
+  .atlas-header__contact { margin-left: .75rem; padding: .7rem 1.1rem !important; border: 1px solid rgba(255, 255, 255, .7) !important; }
+  .atlas-header__contact:is(:hover, :focus-visible) { color: #0a1952 !important; background: #fff; border-color: #fff !important; }
 }
 
-/* Menu mobile: painel arredondado e alvos de 48 px. */
+/* Menu mobile: alvos de 48 px. */
 @media (max-width: 900px) {
-  .atlas-menu { min-width: 48px; min-height: 48px; padding: 0 .9rem !important; border: 1px solid rgba(255, 255, 255, .35) !important; border-radius: 999px; font-size: .95rem !important; font-weight: 700; }
-  .atlas-header.is-open .atlas-nav { margin: 0 12px; border-radius: 0 0 var(--ui-radius-md) var(--ui-radius-md); box-shadow: 0 24px 48px rgba(10, 25, 82, .35); }
+  .atlas-menu { min-width: 48px; min-height: 44px; padding: 0 .9rem !important; border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: var(--ui-radius); font-size: .95rem !important; font-weight: 600; }
   .atlas-nav a { min-height: 48px; display: flex !important; align-items: center; }
-  .atlas-header__contact { justify-content: space-between; margin-top: .75rem; padding: .5rem .55rem .5rem 1.2rem !important; border: 0 !important; border-bottom: 0 !important; color: #0a1952 !important; background: #fff; --chip-bg: #0d338c; }
+  .atlas-header__contact { justify-content: center; margin-top: .75rem; padding: .8rem 1rem !important; border: 1px solid rgba(255, 255, 255, .7) !important; }
 }
 
 /* ════════════════════════════════════════════════════════════
-   HERÓI DA HOME — escolhas como pílulas com seta
+   HERÓI DA HOME — três colunas, títulos contidos
    ════════════════════════════════════════════════════════════ */
-.atlas-hero__choices a > small {
-  display: inline-flex !important;
-  align-items: center;
-  padding: .5rem .55rem .5rem 1.2rem !important;
-  border-color: rgba(255, 255, 255, .7) !important;
-  backdrop-filter: blur(6px);
-}
-.atlas-hero__choices a:is(:hover, :focus-visible) > small { --chip-bg: #0d338c; }
+.atlas-hero__choices a > small { padding: .75rem 1.1rem !important; border-color: rgba(255, 255, 255, .75) !important; }
+.atlas-hero__choices a > span { letter-spacing: .32em !important; }
 
 /* ════════════════════════════════════════════════════════════
-   CARDS — cantos arredondados, chip de seta na foto, zoom suave
+   CARDS — raio discreto, zoom suave, sem selos sobre a foto
    ════════════════════════════════════════════════════════════ */
 .atlas-content-card > a,
-.atlas-card {
-  border-radius: var(--ui-radius-md) !important;
-  overflow: hidden;
-}
-.atlas-content-card figure { border-radius: 0; }
-.atlas-content-card figure::before,
-.atlas-card figure::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  top: .9rem;
-  right: .9rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: #fff;
-  -webkit-mask: var(--ui-arrow) center / 1.1rem no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: var(--ui-arrow) center / 1.1rem no-repeat, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: .92;
-  transition: transform .25s var(--ui-ease), background-color .25s var(--ui-ease);
-}
-.atlas-card figure { position: relative; }
-.atlas-card figure img { transition: transform .4s var(--ui-ease); }
-:is(.atlas-content-card > a, .atlas-card):is(:hover, :focus-visible) figure::before { transform: rotate(45deg); background: #00add7; }
-.atlas-card:is(:hover, :focus-visible) figure img { transform: scale(1.05); }
+.atlas-card { border-radius: var(--ui-radius-card) !important; overflow: hidden; }
+.atlas-card figure { position: relative; overflow: hidden; }
+.atlas-card figure img { transition: transform .5s var(--ui-ease); }
+.atlas-card:is(:hover, :focus-visible) figure img { transform: scale(1.03); }
 .atlas-card:focus-visible { outline: 3px solid #00add7; outline-offset: 4px; }
-.atlas-content-card__action > span[aria-hidden="true"] { display: none; }
 
 /* ════════════════════════════════════════════════════════════
-   MARCADOR DE TÍTULO — traço aqua antes do h2 (inspirado na TKE)
+   MARCADOR DE TÍTULO — traço fino aqua antes do h2
    ════════════════════════════════════════════════════════════ */
-main section:not(.atlas-segment-hero):not(.atlas-ulog-hero) > div > h2::before,
+main section:not(.atlas-segment-hero):not(.atlas-ulog-hero):not(.u-cotacao-secao) > div > h2::before,
 main .atlas-segment-heading > h2::before {
   content: "";
   display: block;
-  width: 2.75rem;
-  height: 4px;
-  margin-bottom: .9rem;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #00add7, #8accde);
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: #00add7;
 }
 main :is(.atlas-segment-heading, .atlas-segment-services__intro, .atlas-tourism-destinations__intro) > h2::before { margin-inline: auto; }
 
 /* ════════════════════════════════════════════════════════════
-   REVELAÇÃO AO ROLAR — seções ganham .is-visible (main.ts)
+   REVELAÇÃO AO ROLAR — discreta (12 px, 0,6 s)
    ════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: no-preference) {
   .js-reveal main > section:not(:first-child) > * {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .7s var(--ui-ease), transform .7s var(--ui-ease);
+    transform: translateY(12px);
+    transition: opacity .6s var(--ui-ease), transform .6s var(--ui-ease);
   }
   .js-reveal main > section.is-revealed > * { opacity: 1; transform: none; }
-  .js-reveal main > section.is-revealed > *:nth-child(2) { transition-delay: .08s; }
-  .js-reveal main > section.is-revealed > *:nth-child(3) { transition-delay: .16s; }
+  .js-reveal main > section.is-revealed > *:nth-child(2) { transition-delay: .06s; }
 }
 
-/* ════════════════════════════════════════════════════════════
-   FATOS NO HERÓI DA HOME — prova logo abaixo das escolhas
-   ════════════════════════════════════════════════════════════ */
-.atlas-hero .u-fatos { position: relative; z-index: 2; margin: clamp(2rem, 5vh, 3.5rem) 0 clamp(1.5rem, 4vh, 3rem); }
-.atlas-hero__copy { align-content: end !important; padding-top: clamp(7rem, 16vh, 10rem) !important; }
 /* Setores dentro da coluna de texto da seção de Operação. */
 .atlas-segment-sectors .u-setores { margin-top: 2rem; }
