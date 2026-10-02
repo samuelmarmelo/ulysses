@@ -8,6 +8,7 @@
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "prepare:assets": "node scripts/prepare-asset-compatibility.mjs",
     "prepare:seo": "node scripts/generate-mpa-seo.mjs",
+    "og": "python scripts/generate-og-image.py",
     "build": "pnpm run prepare:seo && pnpm run prepare:assets && vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
