@@ -5,6 +5,7 @@ import "../css/ulog.css";
 // Identidade rev11: fonte display + camada de marca (independente; remover o import restaura o visual anterior).
 import "@fontsource-variable/archivo/wdth-italic.css";
 import "../css/brand-rev11.css";
+import "../css/brand-ui.css";
 import faviconPng from "../img/favicon.png";
 import faviconIco from "../img/favicon.ico";
 import appleTouchIcon from "../img/apple-touch-icon.png";
@@ -17,6 +18,9 @@ import { renderVesselPage } from "./components/vessel-page";
 import { initCookieBanner } from "./components/cookie-banner";
 import { initNavbarComponent } from "./components/navbar";
 import { safeInit } from "./utils/safe-widget";
+import { initQuoteForms } from "./components/quote-form";
+import { initMarqueeBands } from "./components/marquee-band";
+import { mountMobileActionBar } from "./components/mobile-action-bar";
 
 function installFavicons(): void {
   const head = document.head;
@@ -75,6 +79,16 @@ safeInit("section-observer", () => {
     entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
   }, { threshold: 0.12 });
   document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+  // Revelação única ao rolar (brand-ui.css). A classe só entra quando o observer existe: sem JS, tudo fica visível.
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      reveal.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("main > section").forEach((section) => reveal.observe(section));
+  document.documentElement.classList.add("js-reveal");
 });
 }
 
@@ -134,4 +148,12 @@ async function boot(): Promise<void> {
   initSectionObserver();
 }
 
-void boot();
+/* Componentes globais pós-render: cada um é no-op quando ausente da página. */
+function initGlobalWidgets(): void {
+  initQuoteForms();
+  initMarqueeBands();
+  // Página sem formulário próprio (home, frota, ULOG) leva à cotação de Operação.
+  mountMobileActionBar({ quoteHref: document.getElementById("cotacao") ? "#cotacao" : "/operacao/#cotacao" });
+}
+
+void boot().then(initGlobalWidgets);
