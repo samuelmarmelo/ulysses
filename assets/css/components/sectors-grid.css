@@ -1,0 +1,128 @@
+/* ══════════════════════════════════════════════════════════════
+   GRADE DE SETORES — u-setores (Safe Widget, reutilizável)
+   Variantes: --light (padrão) | --dark
+══════════════════════════════════════════════════════════════ */
+.u-setores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.u-setores__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border-radius: 20px;
+  border: 1px solid #dde4f2;
+  background: #fff;
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.u-setores__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #eaf0fb;
+  color: #0d338c;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.u-setores__icone svg {
+  display: block;
+}
+
+.u-setores__nome {
+  margin: 0.25rem 0 0;
+  color: #0d338c;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.u-setores__descricao {
+  margin: 0;
+  color: #4a5163;
+  line-height: 1.55;
+}
+
+/* Hover / foco interno */
+.u-setores__item:hover,
+.u-setores__item:focus-within {
+  border-color: #00add7;
+  transform: translateY(-3px);
+}
+
+.u-setores__item:hover .u-setores__icone,
+.u-setores__item:focus-within .u-setores__icone {
+  background: #0d338c;
+  color: #fff;
+}
+
+/* Variante escura */
+.u-setores--dark .u-setores__item {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.u-setores--dark .u-setores__icone {
+  background: rgba(138, 204, 222, 0.14);
+  color: #8accde;
+}
+
+.u-setores--dark .u-setores__nome {
+  color: #fff;
+}
+
+.u-setores--dark .u-setores__descricao {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.u-setores--dark .u-setores__item:hover,
+.u-setores--dark .u-setores__item:focus-within {
+  border-color: #00add7;
+}
+
+.u-setores--dark .u-setores__item:hover .u-setores__icone,
+.u-setores--dark .u-setores__item:focus-within .u-setores__icone {
+  background: #00add7;
+  color: #0a1952;
+}
+
+/* Responsivo: 2 colunas 481–900, 1 coluna ≤ 480 */
+@media (max-width: 900px) {
+  .u-setores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .u-setores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .u-setores__item {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-setores__item,
+  .u-setores__icone {
+    transition: none;
+  }
+
+  .u-setores__item:hover,
+  .u-setores__item:focus-within {
+    transform: none;
+  }
+}
