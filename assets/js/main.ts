@@ -3,7 +3,7 @@ import "../css/style.css";
 import "../css/atlas.css";
 import "../css/ulog.css";
 // Identidade rev11: fonte display + camada de marca (independente; remover o import restaura o visual anterior).
-import "@fontsource-variable/archivo/wdth-italic.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "../css/brand-rev11.css";
 import "../css/brand-ui.css";
 import faviconPng from "../img/favicon.png";

@@ -71,9 +71,7 @@ function resolvePageContext(rawPage: string | undefined): PageContext {
 
 function isCurrent(link: NavLink, pathname: string): boolean {
   if (!link.match || link.match === "anchor") {
-    if (link.match === "anchor") {
-      return pathname === link.href.split("#")[0];
-    }
+    // Âncora leva a uma seção, não a outra página: nunca recebe aria-current="page".
     return false;
   }
   if (link.match === "exact") {
