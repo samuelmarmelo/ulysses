@@ -294,6 +294,14 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-02 — Componentes de UI/UX rev11
+- feat(icones): `assets/js/utils/icons.ts` com mapa SVG único (`getIcon`).
+- feat: novos SafeWidgets, cada um com CSS próprio em `assets/css/components/`: faixa de fatos, grade de setores, faixa em movimento, formulário de cotação via WhatsApp e barra de ações mobile.
+- style(ui): `assets/css/brand-ui.css` com header em pílula, botões com chip de seta, cards arredondados com seta, marcador de título e revelação ao rolar.
+- fix(nav): âncoras "Diferenciais" e "Contato" da home apontavam para seções inexistentes; o rodapé ganhou `id="rodape"`.
+- fix(ui): botão "Conhecer a ULOG" ficava branco sobre fundo claro em Operação.
+- docs: `docs/uiux-componentes.md`.
+
 ### 2026-10-02 — Identidade visual APT rev11
 - chore(fonts): adicionada `@fontsource-variable/archivo` (autohospedada via Vite) para títulos h1/h2.
 - style(cores): paleta navy remapeada para azul royal, índigo e oceano do APT rev11 em `design-system.css`, `style.css`, `atlas.css` e `ulog.css`, sem mudar seletores.

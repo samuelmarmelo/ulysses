@@ -1,0 +1,217 @@
+/* ════════════════════════════════════════════════════════════
+   UI REV11 — componentes globais (header, botões, cards, reveal)
+   Referências: Shipex (nav pill + CTA com seta), Transocean,
+   TKE (marcador de título), Camorim (cards de frota).
+   Camada independente, importada depois de brand-rev11.css.
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --ui-radius-lg: 24px;
+  --ui-radius-md: 18px;
+  --ui-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+}
+
+/* ════════════════════════════════════════════════════════════
+   CHIP DE SETA — círculo com seta diagonal (botões e CTAs)
+   ════════════════════════════════════════════════════════════ */
+.atlas-segment-button,
+.atlas-button,
+.atlas-header__contact,
+.atlas-hero__choices a > small {
+  position: relative;
+  gap: .75rem !important;
+  border-radius: 999px !important;
+  transition: background-color .22s var(--ui-ease), color .22s var(--ui-ease), border-color .22s var(--ui-ease), transform .22s var(--ui-ease) !important;
+}
+.atlas-segment-button::after,
+.atlas-button::after,
+.atlas-header__contact::after,
+.atlas-hero__choices a > small::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  margin-right: -.55rem;
+  border-radius: 50%;
+  background: var(--chip-bg, #fff);
+  /* Seta vazada: o círculo recorta a seta e mostra a cor do botão. */
+  -webkit-mask: var(--ui-arrow) center / 1rem no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--ui-arrow) center / 1rem no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: transform .22s var(--ui-ease);
+}
+:is(.atlas-segment-button, .atlas-button, .atlas-header__contact, .atlas-hero__choices a > small):is(:hover, :focus-visible)::after,
+.atlas-hero__choices a:is(:hover, :focus-visible) > small::after {
+  transform: rotate(45deg);
+}
+
+/* Botão sobre foto/fundo escuro: contorno branco, chip branco. */
+.atlas-segment-button {
+  display: inline-flex !important;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: .55rem 1.1rem .55rem 1.5rem !important;
+  border-color: rgba(255, 255, 255, .7) !important;
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, .06);
+}
+.atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0d2a78 !important; --chip-bg: #0d338c; }
+.atlas-segment-button--dark { background: #fff !important; color: #0d2a78 !important; --chip-bg: #0d338c; }
+.atlas-segment-button--dark:is(:hover, :focus-visible) { background: #00add7 !important; color: #0a1952 !important; border-color: #00add7 !important; --chip-bg: #0a1952; }
+
+/* Botão em fundo claro (seção ULOG em Operação): antes ficava branco sobre claro. */
+.atlas-operation-ulog .atlas-segment-button {
+  border-color: #0d338c !important;
+  color: #fff !important;
+  background: #0d338c !important;
+}
+.atlas-operation-ulog .atlas-segment-button:is(:hover, :focus-visible) { background: #0a1952 !important; }
+
+/* Botão sólido ciano (CTA de embarcação e ULOG). */
+.atlas-button { padding: .55rem 1.1rem .55rem 1.5rem !important; --chip-bg: #0a1952; }
+.atlas-button:is(:hover, :focus-visible) { background: #fff !important; color: #0a1952 !important; }
+
+/* ════════════════════════════════════════════════════════════
+   HEADER — navegação em pílula de vidro (desktop)
+   ════════════════════════════════════════════════════════════ */
+@media (min-width: 901px) {
+  .atlas-header {
+    top: 12px !important;
+    left: 50% !important;
+    width: min(calc(100% - 24px), 1500px) !important;
+    min-height: 76px !important;
+    padding: 0 .75rem 0 1.75rem !important;
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-lg);
+    transform: translateX(-50%);
+    transition: background-color .3s var(--ui-ease), border-color .3s var(--ui-ease), box-shadow .3s var(--ui-ease) !important;
+  }
+  .atlas-header.is-condensed,
+  .atlas-header--solid {
+    border-color: rgba(255, 255, 255, .14);
+    background: rgba(10, 25, 82, .82) !important;
+    box-shadow: 0 18px 40px rgba(10, 25, 82, .28) !important;
+    backdrop-filter: blur(16px) saturate(1.3);
+  }
+  .atlas-nav {
+    gap: .25rem !important;
+    padding: .35rem .35rem .35rem .6rem;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    backdrop-filter: blur(12px);
+  }
+  .atlas-nav > a:not(.atlas-header__contact) {
+    padding: .55rem .9rem !important;
+    border-radius: 999px;
+    transition: background-color .2s var(--ui-ease), color .2s var(--ui-ease);
+  }
+  .atlas-nav > a:not(.atlas-header__contact):is(:hover, :focus-visible) { background: rgba(255, 255, 255, .12); }
+  .atlas-nav a[aria-current="page"] { color: #0a1952 !important; background: #8accde; }
+  .atlas-nav a[aria-current="page"]::after { display: none !important; }
+  .atlas-header__contact {
+    display: inline-flex !important;
+    align-items: center;
+    margin-left: .5rem;
+    padding: .45rem .55rem .45rem 1.1rem !important;
+    border: 0 !important;
+    color: #0a1952 !important;
+    background: #fff;
+    letter-spacing: .02em !important;
+    --chip-bg: #0d338c;
+  }
+  .atlas-header__contact::after { margin-right: 0; }
+  .atlas-header__contact:is(:hover, :focus-visible) { background: #00add7; }
+}
+
+/* Menu mobile: painel arredondado e alvos de 48 px. */
+@media (max-width: 900px) {
+  .atlas-menu { min-width: 48px; min-height: 48px; padding: 0 .9rem !important; border: 1px solid rgba(255, 255, 255, .35) !important; border-radius: 999px; font-size: .95rem !important; font-weight: 700; }
+  .atlas-header.is-open .atlas-nav { margin: 0 12px; border-radius: 0 0 var(--ui-radius-md) var(--ui-radius-md); box-shadow: 0 24px 48px rgba(10, 25, 82, .35); }
+  .atlas-nav a { min-height: 48px; display: flex !important; align-items: center; }
+  .atlas-header__contact { justify-content: space-between; margin-top: .75rem; padding: .5rem .55rem .5rem 1.2rem !important; border: 0 !important; border-bottom: 0 !important; color: #0a1952 !important; background: #fff; --chip-bg: #0d338c; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   HERÓI DA HOME — escolhas como pílulas com seta
+   ════════════════════════════════════════════════════════════ */
+.atlas-hero__choices a > small {
+  display: inline-flex !important;
+  align-items: center;
+  padding: .5rem .55rem .5rem 1.2rem !important;
+  border-color: rgba(255, 255, 255, .7) !important;
+  backdrop-filter: blur(6px);
+}
+.atlas-hero__choices a:is(:hover, :focus-visible) > small { --chip-bg: #0d338c; }
+
+/* ════════════════════════════════════════════════════════════
+   CARDS — cantos arredondados, chip de seta na foto, zoom suave
+   ════════════════════════════════════════════════════════════ */
+.atlas-content-card > a,
+.atlas-card {
+  border-radius: var(--ui-radius-md) !important;
+  overflow: hidden;
+}
+.atlas-content-card figure { border-radius: 0; }
+.atlas-content-card figure::before,
+.atlas-card figure::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: .9rem;
+  right: .9rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  -webkit-mask: var(--ui-arrow) center / 1.1rem no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--ui-arrow) center / 1.1rem no-repeat, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .92;
+  transition: transform .25s var(--ui-ease), background-color .25s var(--ui-ease);
+}
+.atlas-card figure { position: relative; }
+.atlas-card figure img { transition: transform .4s var(--ui-ease); }
+:is(.atlas-content-card > a, .atlas-card):is(:hover, :focus-visible) figure::before { transform: rotate(45deg); background: #00add7; }
+.atlas-card:is(:hover, :focus-visible) figure img { transform: scale(1.05); }
+.atlas-card:focus-visible { outline: 3px solid #00add7; outline-offset: 4px; }
+.atlas-content-card__action > span[aria-hidden="true"] { display: none; }
+
+/* ════════════════════════════════════════════════════════════
+   MARCADOR DE TÍTULO — traço aqua antes do h2 (inspirado na TKE)
+   ════════════════════════════════════════════════════════════ */
+main section:not(.atlas-segment-hero):not(.atlas-ulog-hero) > div > h2::before,
+main .atlas-segment-heading > h2::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 4px;
+  margin-bottom: .9rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #00add7, #8accde);
+}
+main :is(.atlas-segment-heading, .atlas-segment-services__intro, .atlas-tourism-destinations__intro) > h2::before { margin-inline: auto; }
+
+/* ════════════════════════════════════════════════════════════
+   REVELAÇÃO AO ROLAR — seções ganham .is-visible (main.ts)
+   ════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal main > section:not(:first-child) > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s var(--ui-ease), transform .7s var(--ui-ease);
+  }
+  .js-reveal main > section.is-revealed > * { opacity: 1; transform: none; }
+  .js-reveal main > section.is-revealed > *:nth-child(2) { transition-delay: .08s; }
+  .js-reveal main > section.is-revealed > *:nth-child(3) { transition-delay: .16s; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FATOS NO HERÓI DA HOME — prova logo abaixo das escolhas
+   ════════════════════════════════════════════════════════════ */
+.atlas-hero .u-fatos { position: relative; z-index: 2; margin: clamp(2rem, 5vh, 3.5rem) 0 clamp(1.5rem, 4vh, 3rem); }
+.atlas-hero__copy { align-content: end !important; padding-top: clamp(7rem, 16vh, 10rem) !important; }
+/* Setores dentro da coluna de texto da seção de Operação. */
+.atlas-segment-sectors .u-setores { margin-top: 2rem; }
