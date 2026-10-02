@@ -2,6 +2,9 @@ import "../css/design-system.css";
 import "../css/style.css";
 import "../css/atlas.css";
 import "../css/ulog.css";
+// Identidade rev11: fonte display + camada de marca (independente; remover o import restaura o visual anterior).
+import "@fontsource-variable/archivo/wdth-italic.css";
+import "../css/brand-rev11.css";
 import faviconPng from "../img/favicon.png";
 import faviconIco from "../img/favicon.ico";
 import appleTouchIcon from "../img/apple-touch-icon.png";
