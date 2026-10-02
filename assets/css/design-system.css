@@ -3,18 +3,18 @@
 @font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-bold.woff") format("woff"); font-style: normal; font-weight: 700; font-display: swap; }
 
 :root {
-  --navy-950: #00172e;
-  --navy-900: #001e3b;
-  --navy-800: #052b4d;
-  --blue-600: #007bbd;
-  --blue-500: #0097d5;
-  --cyan-400: #00b8de;
-  --sky-100: #e8f7fc;
+  --navy-950: #0a1952;
+  --navy-900: #10267a;
+  --navy-800: #183b90;
+  --blue-600: #1d47a8;
+  --blue-500: #008cc0;
+  --cyan-400: #00add7;
+  --sky-100: #eaf6fa;
   --white: #ffffff;
-  --ink: #08243d;
-  --muted: #446176;
+  --ink: #1b2550;
+  --muted: #4a5163;
   --content: min(82rem, calc(100vw - 8rem));
-  --shadow: 0 24px 64px rgba(0, 23, 46, 0.18);
+  --shadow: 0 24px 64px rgba(10,25,82,0.18);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -294,6 +294,14 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-02 — Identidade visual APT rev11
+- chore(fonts): adicionada `@fontsource-variable/archivo` (autohospedada via Vite) para títulos h1/h2.
+- style(cores): paleta navy remapeada para azul royal, índigo e oceano do APT rev11 em `design-system.css`, `style.css`, `atlas.css` e `ulog.css`, sem mudar seletores.
+- style(identidade): nova camada independente `assets/css/brand-rev11.css` com títulos expandidos, gradiente oceano nas seções escuras, títulos aqua, molduras de foto e curva no herói.
+- style(meta): `theme-color` unificado em `#10267a` nas 17 páginas.
+- fix(scripts): validadores passaram a resolver a raiz com `fileURLToPath` (antes falhavam no Windows).
+- docs: `docs/identidade-rev11.md` (regras, verificação e divergências de conteúdo PDF × site), `DESIGN.md` e `PRODUCT.md` atualizados. Elementor não alterado.
+
 ### 2026-08-16
 - feat(design): adicionada camada `assets/css/design-system.css` com tokens em três níveis, direção editorial, foco visível, reduced motion e estados consistentes.
 - feat(architecture): adicionados `safe-widget.ts`, `cookie-banner.ts`, `smooth-scroll.ts` e `site-config.ts`; entradas principal e legal passaram a compartilhar componentes isolados.

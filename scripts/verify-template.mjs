@@ -1,7 +1,8 @@
 import { access, readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
-const root = resolve(new URL("..", import.meta.url).pathname);
+const root = fileURLToPath(new URL("..", import.meta.url));
 const pages = [
   ["index.html", "home"],
   ["politica-de-privacidade.html", "privacy"],
