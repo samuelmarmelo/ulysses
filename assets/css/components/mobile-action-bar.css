@@ -1,0 +1,88 @@
+/* ══════════════════════════════════════════════════════════════
+   BARRA DE AÇÕES MOBILE — u-acoes (Safe Widget, reutilizável)
+   Visível só ≤ 760px. z-index 90: acima do header (80), abaixo da navbar legada (100)
+   e do skip-link (200). Banner de cookies está desativado (display: none).
+   Contraste WhatsApp: #0a1952 sobre #00add7 ≈ 6,3:1 (AA).
+══════════════════════════════════════════════════════════════ */
+.u-acoes {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body.has-acoes-mobile {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .u-acoes {
+    position: fixed;
+    z-index: 90;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    border-radius: 20px;
+    background: rgba(10, 25, 82, .92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(10, 25, 82, .35);
+    transition: transform 250ms ease, opacity 250ms ease;
+  }
+
+  .u-acoes.is-hidden {
+    opacity: 0;
+    transform: translateY(140%);
+    pointer-events: none;
+  }
+
+  .u-acoes__link {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 0 .75rem;
+    border-radius: 14px;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .u-acoes__link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .u-acoes__icon,
+  .u-acoes__link svg {
+    flex: none;
+  }
+
+  .u-acoes__link--whatsapp {
+    color: #0a1952;
+    background: #00add7;
+  }
+
+  .u-acoes__link--cotacao {
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #fff;
+    background: rgba(255, 255, 255, .1);
+  }
+
+  .u-acoes__link:focus-visible {
+    outline: 3px solid #8accde;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .u-acoes {
+    transition: none;
+  }
+}
