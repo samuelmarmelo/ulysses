@@ -8,12 +8,10 @@
   --ui-radius: 6px;
   --ui-radius-card: 10px;
   --ui-ease: cubic-bezier(.2, .8, .2, 1);
-  --ui-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
 }
 
 /* ════════════════════════════════════════════════════════════
    BOTÕES — canto reto, seta pequena que desliza no hover
-   A seta usa máscara de camada única (currentColor), sem recorte.
    ════════════════════════════════════════════════════════════ */
 .atlas-segment-button,
 .atlas-button,
@@ -26,20 +24,14 @@
   letter-spacing: .01em !important;
   transition: background-color .2s var(--ui-ease), color .2s var(--ui-ease), border-color .2s var(--ui-ease) !important;
 }
-.atlas-segment-button::after,
-.atlas-button::after,
-.atlas-hero__choices a > small::after {
-  content: "";
-  flex: 0 0 auto;
-  width: 1rem;
-  height: 1rem;
-  background: currentColor;
-  -webkit-mask: var(--ui-arrow) center / contain no-repeat;
-  mask: var(--ui-arrow) center / contain no-repeat;
-  transition: transform .2s var(--ui-ease);
-}
-:is(.atlas-segment-button, .atlas-button):is(:hover, :focus-visible)::after,
-.atlas-hero__choices a:is(:hover, :focus-visible) > small::after { transform: translateX(3px); }
+/* Seta em SVG inline (getIcon, classe .u-btn-icone). A versão em máscara CSS
+   não renderizava no Chrome do Windows; SVG no HTML é robusto. */
+.u-btn-icone { flex: 0 0 auto; transition: transform .2s var(--ui-ease); }
+:is(.atlas-segment-button, .atlas-button):is(:hover, :focus-visible) .u-btn-icone,
+.atlas-hero__choices a:is(:hover, :focus-visible) .u-btn-icone { transform: translateX(3px); }
+/* Garante que nenhuma regra antiga gere pseudo-seta duplicada. */
+.atlas-segment-button::after, .atlas-button::after, .atlas-hero__choices a > small::after { content: none !important; }
+.atlas-header__contact { white-space: nowrap; }
 
 .atlas-segment-button { padding: .85rem 1.35rem !important; border-color: rgba(255, 255, 255, .75) !important; }
 .atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0d2a78 !important; }
@@ -62,7 +54,7 @@
   background: rgba(10, 25, 82, .96) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(3, 18, 31, .22) !important;
 }
-@media (min-width: 901px) {
+@media (min-width: 1181px) {
   .atlas-nav > a:not(.atlas-header__contact) { position: relative; padding: .5rem 0 !important; }
   .atlas-nav > a:not(.atlas-header__contact)::after {
     content: "" !important;
@@ -86,8 +78,31 @@
   .atlas-header__contact:is(:hover, :focus-visible) { color: #0a1952 !important; background: #fff; border-color: #fff !important; }
 }
 
+/* Menu em gaveta até 1180 px: com 7 links, o menu encostava no logo
+   entre 901 e 1180 px. Replica as regras mobile do atlas.css. */
+@media (max-width: 1180px) {
+  .atlas-menu { display: block !important; }
+  .atlas-nav {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: .5rem 4vw 1.25rem !important;
+    background: #0a1952 !important;
+    box-shadow: 0 18px 36px rgba(3, 18, 31, .3);
+  }
+  .atlas-header.is-open .atlas-nav { display: flex !important; }
+  .atlas-header.is-open { background: #0a1952 !important; }
+  .atlas-nav > a:not(.atlas-header__contact) { padding: .9rem 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .atlas-nav a[aria-current="page"] { color: #8accde !important; }
+}
+
 /* Menu mobile: alvos de 48 px. */
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .atlas-menu { min-width: 48px; min-height: 44px; padding: 0 .9rem !important; border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: var(--ui-radius); font-size: .95rem !important; font-weight: 600; }
   .atlas-nav a { min-height: 48px; display: flex !important; align-items: center; }
   .atlas-header__contact { justify-content: center; margin-top: .75rem; padding: .8rem 1rem !important; border: 1px solid rgba(255, 255, 255, .7) !important; }
