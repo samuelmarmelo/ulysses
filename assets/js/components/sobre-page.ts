@@ -2,6 +2,7 @@
 import { renderContactPanel } from "./contact-panel";
 import { renderSiteFooter } from "./site-footer";
 import { renderSiteHeader } from "./site-header";
+import { getIcon } from "../utils/icons";
 
 export function renderSobrePage(): string {
   return `${renderSiteHeader("home")}<main id="conteudo">
@@ -12,7 +13,7 @@ export function renderSobrePage(): string {
     <a href="/" class="atlas-back">← Voltar ao início</a>
     <h1>Mais de 15 anos no mar.</h1>
     <p>Inovando soluções marítimas integradas na Baía de Guanabara desde 2013, com frota própria, estrutura terrestre e equipe especializada em Itaipu.</p>
-    <a class="atlas-segment-button" href="#historia">Conhecer nossa história</a>
+    <a class="atlas-segment-button" href="#historia">Conhecer nossa história${getIcon("arrow-right", 16, "u-btn-icone")}</a>
   </div>
 </section>
 
@@ -45,7 +46,7 @@ export function renderSobrePage(): string {
       <li><strong>Batimetria</strong> – mapeamento de profundidade e leito marinho.</li>
       <li><strong>Sinalização</strong> – implantação e manutenção de boias e sinais náuticos.</li>
     </ul>
-    <a class="atlas-segment-button atlas-segment-services__cta" href="/operacao/">Conhecer Operação Marítima</a>
+    <a class="atlas-segment-button atlas-segment-services__cta" href="/operacao/">Conhecer Operação Marítima${getIcon("arrow-right", 16, "u-btn-icone")}</a>
   </div>
 </section>
 
@@ -54,7 +55,7 @@ export function renderSobrePage(): string {
   <div>
     <h2>Os valores que sustentam a operação.</h2>
     <p>Profundo conhecimento da Baía, atendimento rápido e valorização do tempo do cliente, segurança operacional consolidada em mais de uma década de atividades.</p>
-    <a class="atlas-segment-button atlas-segment-button--dark" href="/frota/">Conhecer a frota</a>
+    <a class="atlas-segment-button atlas-segment-button--dark" href="/frota/">Conhecer a frota${getIcon("arrow-right", 16, "u-btn-icone")}</a>
   </div>
 </section>
 
