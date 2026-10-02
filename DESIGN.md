@@ -99,6 +99,8 @@ Curvas brancas recortam a base dos heróis (slides 1 e 12). Diagonais conectam c
 
 **Contact Close.** O encerramento combina contatos clicáveis, CTA do WhatsApp, imagem operacional e links jurídicos.
 
+**Facts Strip, Sectors Grid, Marquee Band, Quote Form, Mobile Action Bar (rev11).** Componentes SafeWidget documentados em `docs/uiux-componentes.md`. CTAs são pílulas com chip circular de seta, sem "→" no texto.
+
 ## Do's and Don'ts
 
 ### Do:
