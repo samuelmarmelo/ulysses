@@ -286,13 +286,25 @@ Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` co
 
 O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
 
-`public/img/og-image.jpg` é o asset padrão versionável do template, com 1200×630px. Substitua-o por uma composição real da marca do cliente mantendo a dimensão e atualize as URLs absolutas nos shells. O gate `pnpm run validate:template` falha se o arquivo estiver ausente, se a metadata estiver incompleta ou se uma página deixar de declarar a imagem social.
+**Imagem social atual: `public/img/og-image-rev11.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
+
+**Regra:** mudou a identidade visual, regenera a OG. Toda versão nova ganha nome novo, porque `/img/*` tem cache imutável de 1 ano no `vercel.json` e as redes cacheiam a URL. Para trocar:
+1. Ajustar `OUTPUT_NAME` no script.
+2. Ajustar `OG_IMAGE_FILE` em `scripts/generate-mpa-seo.mjs`.
+3. Rodar `pnpm run prepare:seo`, que reescreve `og:image`, `og:image:secure_url`, `type`, `width`, `height`, `alt`, `twitter:image` e o JSON-LD nos 18 shells.
+
+`og-image.jpg` e `ulysses/atlas/og-ulysses.jpg` ficam preservados (soft delete). O gate `pnpm run validate:template` falha se o arquivo estiver ausente, se a metadata estiver incompleta ou se uma página deixar de declarar a imagem social.
 
 As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel.json` e o `.htaccess` mapeiam essas rotas aos shells multi-page publicados, preservando uma URL única para indexação e compartilhamento.
 
 ---
 
 ## Histórico de Alterações
+
+### 2026-10-02 — Imagem Open Graph da identidade rev11
+- feat(og): `scripts/generate-og-image.py` gera `public/img/og-image-rev11.jpg` (1200×630) com foto da frota, véu navy neutro, logo branco e título do APT rev11.
+- feat(seo): os 18 shells apontam para a nova imagem e ganharam `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height` e texto alternativo descritivo; o JSON-LD usa a mesma URL.
+- chore: script `pnpm run og`; `verify-template.mjs` aceita nomes versionados (`og-image-*.jpg`).
 
 ### 2026-10-02 — Ícones dos botões e menu em gaveta
 - fix(botoes): a seta dos CTAs passou a ser SVG inline (`getIcon("arrow-right", 16, "u-btn-icone")`). A versão com `mask` CSS aparecia no Chrome headless, mas não no Chrome do Windows.
