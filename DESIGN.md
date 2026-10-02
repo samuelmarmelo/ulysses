@@ -17,11 +17,11 @@ colors:
 typography:
   display:
     fontFamily: "Archivo Variable, Montserrat, sans-serif"
-    fontStyle: "italic"
-    fontStretch: "125%"
-    fontWeight: 800
-    lineHeight: 1.12
-    letterSpacing: "-0.01em"
+    fontStyle: "normal"
+    fontStretch: "108%"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.022em"
   body:
     fontFamily: "Montserrat, sans-serif"
     fontSize: "1rem"
@@ -67,13 +67,13 @@ A identidade usa o contraste entre campos azul-marinho e fotografias reais da op
 
 **The Ocean Gradient Rule (rev11).** Seções escuras usam o gradiente oceano do APT rev11: ciano `#00add7` no canto superior direito para índigo `#0a1952` no inferior esquerdo. Branco e azul-neblina `#f3f6fc` preservam a leitura nas seções técnicas.
 
-**The Royal Title Rule (rev11).** Em fundo claro, títulos usam azul royal `#0d338c`; em fundo escuro, gradiente aqua `#86c9dc` → `#f4fbfd`.
+**The Royal Title Rule (rev11).** Em fundo claro, títulos usam azul royal `#0d338c`; em fundo escuro, branco sólido. Fotos usam véu navy neutro, nunca azul.
 
 **The Signal Blue Rule.** Ciano aparece em palavras decisivas, estados de foco e pequenos marcadores, nunca como preenchimento indiscriminado.
 
 ## Typography
 
-Títulos h1 e h2 usam Archivo Variable itálico 800 com `font-stretch: 125%`, a alternativa livre mais próxima dos títulos expandidos do APT rev11. Corpo, h3, botões e especificações seguem em Montserrat, com altura de linha 1.5. Detalhes em `docs/identidade-rev11.md`.
+Títulos h1 e h2 usam Archivo Variable 600, sem itálico, com `font-stretch: 108%`. A versão itálica 800 a 125% do APT rev11 foi recusada pelo cliente como infantilizada. Corpo, h3, botões e especificações seguem em Montserrat, com altura de linha 1.5. Detalhes em `docs/identidade-rev11.md`.
 
 **The Supplied Scale Rule.** No mobile, H1 usa 6vw, H2 5vw, H3 4,5vw e texto 4vw, conforme o padrão fornecido.
 
@@ -99,7 +99,7 @@ Curvas brancas recortam a base dos heróis (slides 1 e 12). Diagonais conectam c
 
 **Contact Close.** O encerramento combina contatos clicáveis, CTA do WhatsApp, imagem operacional e links jurídicos.
 
-**Facts Strip, Sectors Grid, Marquee Band, Quote Form, Mobile Action Bar (rev11).** Componentes SafeWidget documentados em `docs/uiux-componentes.md`. CTAs são pílulas com chip circular de seta, sem "→" no texto.
+**Facts Strip, Sectors Grid, Marquee Band, Quote Form, Mobile Action Bar (rev11).** Componentes SafeWidget documentados em `docs/uiux-componentes.md`. CTAs têm raio de 6 px e seta discreta via CSS, sem "→" no texto e sem círculos.
 
 ## Do's and Don'ts
 

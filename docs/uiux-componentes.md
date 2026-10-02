@@ -40,6 +40,17 @@ Cada componente importa o próprio CSS (`assets/css/components/*.css`). Se o com
 
 Testado no navegador: envio vazio mostra os dois erros e foca "Nome"; envio válido gera a mensagem com o caractere bidi removido e as linhas em branco recolhidas.
 
+## Revisão "visual mais maduro" (2026-10-02)
+
+O cliente achou a primeira versão infantilizada: dois menus sobrepostos, círculos brancos vazios (a máscara com `mask-composite` falhou no Chrome), véu azul no herói e títulos grandes em itálico 800. Regras atuais:
+
+- **Header:** camada única, sem pílula de vidro.
+- **Botões:** raio de 6 px e seta simples em máscara de camada única (`currentColor`). Não usar círculo com seta recortada.
+- **Títulos:** Archivo 600, sem itálico, 108%. Em fundo escuro, branco sólido, sem gradiente no texto.
+- **Fotos:** véu navy neutro (`rgba(3,18,31,…)`), nunca azul royal.
+- **Home:** somente as 3 colunas no herói.
+- **Raios:** 10 px nos cards e 6 px nos controles.
+
 ## Regras novas
 
 - **Botões não levam "→" no texto.** O chip de seta vem do CSS (`::after`), e uma seta no texto ficaria duplicada.

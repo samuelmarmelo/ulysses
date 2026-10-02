@@ -294,6 +294,14 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-02 — Revisão "visual mais maduro"
+- fix(hero): véus das fotos voltaram ao navy neutro original. O remapeamento de paleta os tinha deixado azuis.
+- fix(hero): a home voltou às 3 colunas, sem a faixa de fatos sobreposta. O componente segue disponível, mas fora de uso.
+- style(tipografia): títulos em Archivo 600, sem itálico, `font-stretch: 108%`, brancos sobre fundo escuro (o gradiente aqua foi removido); títulos do herói da home contidos em `clamp(1.75rem, 2.6vw, 2.5rem)`.
+- style(ui): header em camada única (transparente no topo, faixa sólida ao rolar, sublinhado aqua no hover); botões com raio de 6 px e seta discreta; cards sem selo circular.
+- style(componentes): raios menores e sem círculos em setores, cotação, faixa em movimento e barra mobile.
+- fix(nav): links de âncora deixaram de receber `aria-current="page"`.
+
 ### 2026-10-02 — Componentes de UI/UX rev11
 - feat(icones): `assets/js/utils/icons.ts` com mapa SVG único (`getIcon`).
 - feat: novos SafeWidgets, cada um com CSS próprio em `assets/css/components/`: faixa de fatos, grade de setores, faixa em movimento, formulário de cotação via WhatsApp e barra de ações mobile.
