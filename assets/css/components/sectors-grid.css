@@ -19,7 +19,7 @@
   gap: 0.75rem;
   min-width: 0;
   padding: 1.5rem;
-  border-radius: 20px;
+  border-radius: 10px;
   border: 1px solid #dde4f2;
   background: #fff;
   transition: border-color 220ms ease, transform 220ms ease;
@@ -30,9 +30,9 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
   background: #eaf0fb;
   color: #0d338c;
   transition: background-color 220ms ease, color 220ms ease;
@@ -59,7 +59,7 @@
 .u-setores__item:hover,
 .u-setores__item:focus-within {
   border-color: #00add7;
-  transform: translateY(-3px);
+  transform: none;
 }
 
 .u-setores__item:hover .u-setores__icone,
