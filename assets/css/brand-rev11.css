@@ -28,21 +28,23 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   TIPOGRAFIA DISPLAY — títulos largos, itálicos e pesados
-   Tamanhos continuam no contrato tipográfico global.
+   TIPOGRAFIA DISPLAY — Archivo levemente expandida, sóbria
+   Revisão 2026-10-02: itálico 800 a 125% ficou infantilizado;
+   títulos agora em 600, sem itálico, 108%. Tamanhos seguem o
+   contrato tipográfico global.
    ════════════════════════════════════════════════════════════ */
 body h1,
 body h2,
 .atlas-hero__choices a > strong,
 .atlas-footer__brand strong {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.022em;
 }
-body h1, body h2 { line-height: 1.12; text-wrap: balance; }
-.atlas-hero__choices a > strong { letter-spacing: -0.015em !important; text-transform: none !important; }
+body h1, body h2 { line-height: 1.15; text-wrap: balance; }
+.atlas-hero__choices a > strong { font-size: clamp(1.75rem, 2.6vw, 2.5rem) !important; font-weight: 600 !important; letter-spacing: -0.025em !important; line-height: 1.08 !important; text-transform: none !important; }
 body h3 { color: inherit; font-weight: 700; }
 /* Fonte expandida ocupa ~15% mais largura: libera o limite de 20ch do herói (nowrap). */
 .atlas-segment-hero h1 { max-width: none !important; }
@@ -58,7 +60,7 @@ main h2 { max-width: min(100%, 22ch) !important; margin-bottom: .6em !important;
 }
 
 /* ════════════════════════════════════════════════════════════
-   SEÇÕES ESCURAS — gradiente oceano + título aqua
+   SEÇÕES ESCURAS — gradiente oceano + título branco
    ════════════════════════════════════════════════════════════ */
 .atlas-segment-services,
 .atlas-segment-structure,
@@ -71,26 +73,13 @@ main h2 { max-width: min(100%, 22ch) !important; margin-bottom: .6em !important;
 }
 .atlas-site-footer { background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-950) 100%) !important; }
 
+/* Títulos em fundo escuro: branco sólido (gradiente aqua removido por parecer decorativo demais). */
 :is(.atlas-segment-services, .atlas-segment-structure, .atlas-tourism-history, .atlas-vessel__hero,
     .atlas-vessel__cta, .atlas-ulog-editorial, .atlas-segment-hero, .atlas-segment-experience, .atlas-ulog-hero) :is(h1, h2) {
-  color: #b9e2ec;
-  background: var(--aqua-title-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-/* Fallback de leitura: navegadores sem background-clip mantêm cor sólida. */
-@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  :is(.atlas-segment-services, .atlas-segment-structure, .atlas-tourism-history, .atlas-vessel__hero,
-      .atlas-vessel__cta, .atlas-ulog-editorial, .atlas-segment-hero, .atlas-segment-experience, .atlas-ulog-hero) :is(h1, h2) {
-    -webkit-text-fill-color: currentColor;
-  }
+  color: #fff !important;
 }
 
-/* Véus dos heróis: azul royal no lugar do navy neutro. */
-.atlas-hero__veil {
-  background: linear-gradient(180deg, rgba(10, 25, 82, .42) 0%, rgba(16, 38, 122, .5) 45%, rgba(10, 25, 82, .78) 100%) !important;
-}
+/* Véus dos heróis: mantidos os originais (navy neutro), sem tom azul. */
 
 /* ════════════════════════════════════════════════════════════
    CURVA DE TRANSIÇÃO — recorte branco dos slides 1 e 12
