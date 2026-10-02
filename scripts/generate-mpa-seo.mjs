@@ -3,7 +3,11 @@ import path from "node:path";
 
 const root = process.cwd();
 const origin = "https://ulyssesapoiomaritmo.vercel.app";
-const image = `${origin}/img/og-image.jpg`;
+// Imagem social gerada por scripts/generate-og-image.py. Versão nova = nome novo
+// (/img/* tem cache imutável de 1 ano; redes cacheiam a URL).
+const OG_IMAGE_FILE = "og-image-rev11.jpg";
+const image = `${origin}/img/${OG_IMAGE_FILE}`;
+const imageAlt = "Ulysses Apoio Marítimo: operações marítimas conduzidas com inteligência operacional na Baía de Guanabara";
 const routes = [
   { file: "index.html", path: "/", title: "Ulysses Apoio Marítimo | Operações na Baía de Guanabara", description: "Logística integrada, frota própria e apoio marítimo na Baía de Guanabara. Conheça as soluções e embarcações da Ulysses." },
   { file: "operacao/index.html", path: "/operacao", title: "Operação Marítima | Ulysses Apoio Marítimo", description: "Operação marítima integrada, frota própria e apoio especializado na Baía de Guanabara." },
@@ -33,13 +37,17 @@ const metadata = (entry) => {
     `    <meta property="og:description" content="${escape(entry.description)}" />`,
     `    <meta property="og:url" content="${url}" />`,
     `    <meta property="og:image" content="${image}" />`,
-    `    <meta property="og:image:alt" content="Ulysses Apoio Marítimo" />`,
+    `    <meta property="og:image:secure_url" content="${image}" />`,
+    `    <meta property="og:image:type" content="image/jpeg" />`,
+    `    <meta property="og:image:width" content="1200" />`,
+    `    <meta property="og:image:height" content="630" />`,
+    `    <meta property="og:image:alt" content="${escape(imageAlt)}" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${escape(entry.title)}" />`,
     `    <meta name="twitter:description" content="${escape(entry.description)}" />`,
     `    <meta name="twitter:url" content="${url}" />`,
     `    <meta name="twitter:image" content="${image}" />`,
-    `    <meta name="twitter:image:alt" content="Ulysses Apoio Marítimo" />`,
+    `    <meta name="twitter:image:alt" content="${escape(imageAlt)}" />`,
   ];
   return lines.join("\n");
 };
