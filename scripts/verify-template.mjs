@@ -20,11 +20,11 @@ const main = await readFile(resolve(root, "assets/js/main.ts"), "utf8");
 const navbar = await readFile(resolve(root, "assets/js/components/navbar.ts"), "utf8");
 const siteConfig = await readFile(resolve(root, "assets/js/config/site-config.ts"), "utf8");
 const designSystem = await readFile(resolve(root, "assets/css/design-system.css"), "utf8");
-const socialImagePath = resolve(root, "public/img/og-image.jpg");
+const socialImagePath = resolve(root, "public/img/og-image-rev11.jpg");
 try {
   await access(socialImagePath);
 } catch {
-  failures.push("social: public/img/og-image.jpg ausente");
+  failures.push("social: public/img/og-image-rev11.jpg ausente");
 }
 check(templates.includes("export function renderPage"), "templates: renderPage ausente");
 check(main.includes('import "../css/style.css";'), "main.ts: style.css não é importado globalmente");
@@ -67,7 +67,7 @@ for (const [page, key] of pages) {
   check(/<meta\s+property="og:title"\s+content="[^"]+"/i.test(html), `${page}: og:title ausente`);
   check(/<meta\s+property="og:description"\s+content="[^"]+"/i.test(html), `${page}: og:description ausente`);
   check(/<meta\s+property="og:url"\s+content="https:\/\/[^\"]+"/i.test(html), `${page}: og:url absoluto ausente`);
-  check(/<meta\s+property="og:image"\s+content="https:\/\/[^\"]+\/img\/og-image\.jpg"/i.test(html), `${page}: og:image absoluto ou asset padrão ausente`);
+  check(/<meta\s+property="og:image"\s+content="https:\/\/[^\"]+\/img\/og-image[\w-]*\.jpg"/i.test(html), `${page}: og:image absoluto ou asset padrão ausente`);
   check(/<meta\s+property="og:image:width"\s+content="1200"/i.test(html), `${page}: og:image:width ausente`);
   check(/<meta\s+property="og:image:height"\s+content="630"/i.test(html), `${page}: og:image:height ausente`);
   check(/<meta\s+name="twitter:card"\s+content="summary_large_image"/i.test(html), `${page}: twitter:card ausente`);
