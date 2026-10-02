@@ -1,24 +1,27 @@
 ---
 name: Ulysses Apoio Marítimo
-description: Inteligência operacional marítima com a linguagem visual do material institucional aprovado.
+description: Inteligência operacional marítima com a linguagem visual do APT rev11 (azul royal, gradiente oceano e títulos expandidos).
 colors:
-  navy-deep: "#00172e"
-  navy-primary: "#001e3b"
-  navy-raised: "#052b4d"
-  ocean-blue: "#007bbd"
-  signal-blue: "#0097d5"
-  cyan-accent: "#00b8de"
-  mist: "#e8f7fc"
+  brand-950: "#0a1952"
+  brand-900: "#10267a"
+  brand-800: "#0d338c"
+  brand-ink: "#0d2a78"
+  brand-600: "#1d47a8"
+  ocean-600: "#008cc0"
+  ocean-500: "#00add7"
+  aqua-300: "#8accde"
+  mist: "#f3f6fc"
   white: "#ffffff"
-  ink: "#08243d"
-  muted: "#446176"
+  ink: "#1b2550"
+  muted: "#4a5163"
 typography:
   display:
-    fontFamily: "Montserrat, sans-serif"
-    fontSize: "clamp(2.65rem, 5.2vw, 5.8rem)"
+    fontFamily: "Archivo Variable, Montserrat, sans-serif"
+    fontStyle: "italic"
+    fontStretch: "125%"
     fontWeight: 800
-    lineHeight: 1.04
-    letterSpacing: "-0.035em"
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Montserrat, sans-serif"
     fontSize: "1rem"
@@ -36,13 +39,13 @@ spacing:
   xl: "6rem"
 components:
   button-primary:
-    backgroundColor: "{colors.navy-primary}"
+    backgroundColor: "{colors.brand-800}"
     textColor: "{colors.white}"
     rounded: "{rounded.control}"
     padding: "0.75rem 1.4rem"
   button-light:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.navy-deep}"
+    textColor: "{colors.brand-950}"
     rounded: "{rounded.control}"
     padding: "0.75rem 1.4rem"
 ---
@@ -62,13 +65,15 @@ A identidade usa o contraste entre campos azul-marinho e fotografias reais da op
 
 ## Colors
 
-**The Deep Water Rule.** O azul-marinho sustenta navegação, hero e contato; branco e azul-neblina preservam leitura nas seções técnicas.
+**The Ocean Gradient Rule (rev11).** Seções escuras usam o gradiente oceano do APT rev11: ciano `#00add7` no canto superior direito para índigo `#0a1952` no inferior esquerdo. Branco e azul-neblina `#f3f6fc` preservam a leitura nas seções técnicas.
+
+**The Royal Title Rule (rev11).** Em fundo claro, títulos usam azul royal `#0d338c`; em fundo escuro, gradiente aqua `#86c9dc` → `#f4fbfd`.
 
 **The Signal Blue Rule.** Ciano aparece em palavras decisivas, estados de foco e pequenos marcadores, nunca como preenchimento indiscriminado.
 
 ## Typography
 
-Montserrat é a única família tipográfica. Títulos combinam peso regular e extrabold para reproduzir a ênfase do PDF; corpo e especificações mantêm altura de linha 1.5.
+Títulos h1 e h2 usam Archivo Variable itálico 800 com `font-stretch: 125%`, a alternativa livre mais próxima dos títulos expandidos do APT rev11. Corpo, h3, botões e especificações seguem em Montserrat, com altura de linha 1.5. Detalhes em `docs/identidade-rev11.md`.
 
 **The Supplied Scale Rule.** No mobile, H1 usa 6vw, H2 5vw, H3 4,5vw e texto 4vw, conforme o padrão fornecido.
 
@@ -80,11 +85,11 @@ Seções de tela cheia alternam conteúdo e fotografia. Em telas grandes, o grid
 
 ## Elevation & Depth
 
-Sombras são reservadas às fotografias de embarcações e usam deslocamento vertical difuso (`0 24px 64px rgba(0, 23, 46, 0.18)`). A profundidade principal vem da sobreposição entre campos e imagens.
+Fotografias de embarcações usam moldura aqua de 3 px, raio 22 px e brilho ciano (`0 18px 48px rgba(0, 173, 215, .28)`), como nos slides de frota. A profundidade principal vem da sobreposição entre campos e imagens.
 
 ## Shapes
 
-Diagonais conectam campos de cor e fotografia. Ondas aparecem nas transições de frota e estrutura. Recortes de embarcações usam curvas amplas; controles pequenos usam formato pill.
+Curvas brancas recortam a base dos heróis (slides 1 e 12). Diagonais conectam campos de cor e fotografia. Ondas aparecem nas transições de frota e estrutura. Recortes de embarcações usam curvas amplas; controles pequenos usam formato pill.
 
 ## Components
 
@@ -105,5 +110,5 @@ Diagonais conectam campos de cor e fotografia. Ondas aparecem nas transições d
 ### Don't:
 
 - **Don't** inventar certificações, clientes, números ou promessas comerciais.
-- **Don't** substituir Montserrat por fontes genéricas.
+- **Don't** substituir Montserrat no corpo nem usar a fonte display fora de h1/h2.
 - **Don't** transformar as especificações em cartões decorativos repetitivos.
