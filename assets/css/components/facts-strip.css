@@ -1,0 +1,111 @@
+/* ══════════════════════════════════════════════════════════════
+   FAIXA DE FATOS — estilos do componente u-fatos
+   Uso: importado por assets/js/components/facts-strip.ts
+   Variantes: --light | --dark | --glass. Não estiliza h1–h4.
+══════════════════════════════════════════════════════════════ */
+.u-fatos {
+  --u-fatos-valor: #0d338c;
+  --u-fatos-rotulo: #4a5163;
+  --u-fatos-chip-bg: rgba(13, 51, 140, 0.08);
+  --u-fatos-chip-cor: #0d338c;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-fatos__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: 20px;
+  transition: transform 200ms ease;
+}
+
+.u-fatos__item:hover {
+  transform: translateY(-2px);
+}
+
+.u-fatos__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--u-fatos-chip-bg);
+  color: var(--u-fatos-chip-cor);
+}
+
+.u-fatos__valor {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  color: var(--u-fatos-valor);
+  overflow-wrap: anywhere;
+}
+
+.u-fatos__rotulo {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--u-fatos-rotulo);
+}
+
+/* Variante clara */
+.u-fatos--light .u-fatos__item {
+  background: #fff;
+  border: 1px solid #dde4f2;
+}
+
+/* Variante escura */
+.u-fatos--dark,
+.u-fatos--glass {
+  --u-fatos-valor: #fff;
+  --u-fatos-chip-bg: rgba(138, 204, 222, 0.16);
+  --u-fatos-chip-cor: #8accde;
+}
+
+.u-fatos--dark {
+  --u-fatos-rotulo: rgba(255, 255, 255, 0.78);
+}
+
+.u-fatos--dark .u-fatos__item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Variante vidro (sobre foto) */
+.u-fatos--glass {
+  --u-fatos-rotulo: rgba(255, 255, 255, 0.82);
+}
+
+.u-fatos--glass .u-fatos__item {
+  background: rgba(10, 25, 82, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+@media (max-width: 760px) {
+  .u-fatos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-fatos__item {
+    transition: none;
+  }
+
+  .u-fatos__item:hover {
+    transform: none;
+  }
+}
