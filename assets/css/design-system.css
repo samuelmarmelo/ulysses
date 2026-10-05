@@ -27,6 +27,8 @@ h2 { font-size: var(--type-h2-size, 1.5em); line-height: 1.5em; min-width: 0; le
 h3 { font-size: var(--type-h3-size, 1.2em); line-height: 1.5em; }
 h4 { font-size: var(--type-h4-size, 1em); font-weight: 600; line-height: 1.5em; }
 p, li, a, button { line-height: 1.5em; }
+/* Regra contra palavras viúvas: parágrafos, legendas e lides nunca terminam com uma palavra sozinha na última linha. Títulos usam text-wrap: balance nos próprios componentes. */
+p, figcaption, blockquote, dd { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.25em; }
 button { font: inherit; }
 img { display: block; max-width: 100%; }

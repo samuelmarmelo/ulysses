@@ -26,3 +26,7 @@ Este documento descreve a estratégia de implementação do contrato tipográfic
 - **Ferramentas**: `grep`/`rg` para localizar remanescentes de `font-size`.
 - **Validação**: Execução de `pnpm check` para garantir que as mudanças não impactaram o build ou SEO.
 - **Limitações**: Não foram alterados links de navegação pura ou labels informativos que não funcionam como botões de ação.
+
+## Palavras viúvas
+
+Regra global em `assets/css/design-system.css`: `p, figcaption, blockquote, dd { text-wrap: pretty; }`. O navegador reequilibra as quebras para que a última linha nunca fique com uma palavra sozinha. Títulos (`h1`–`h3`) continuam com `text-wrap: balance` nos próprios componentes. Nenhum componente precisa repetir a regra; se um texto novo exibir viúva, verifique se o elemento é um `p` (ou um dos seletores acima) antes de criar exceção.
