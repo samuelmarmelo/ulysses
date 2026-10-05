@@ -286,7 +286,7 @@ Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` co
 
 O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
 
-**Imagem social atual: `public/img/og-image-rev11.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
+**Imagem social atual: `public/img/og-image-rev12.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v3.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
 
 **Regra:** mudou a identidade visual, regenera a OG. Toda versão nova ganha nome novo, porque `/img/*` tem cache imutável de 1 ano no `vercel.json` e as redes cacheiam a URL. Para trocar:
 1. Ajustar `OUTPUT_NAME` no script.
@@ -300,6 +300,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ---
 
 ## Histórico de Alterações
+
+### 2026-10-05 — Nova foto da frota reunida (v3)
+- feat(home): a Hero da home usa `public/img/ulysses/atlas/hero-fleet-v3.webp` (1672×941), foto da frota Ulysses reunida na Baía de Guanabara entregue pelo cliente. `hero-fleet.webp` permanece na pasta (soft delete).
+- feat(ulog): o bloco editorial "Da base ao mar" troca `ulog-frota-aerea.png` (6,7 MB) pela mesma `hero-fleet-v3.webp`.
+- feat(og): OG regenerada com a nova foto como `public/img/og-image-rev12.jpg`; `generate-og-image.py`, `generate-mpa-seo.mjs` e `verify-template.mjs` apontam para rev12; os 18 shells e o sitemap foram regenerados por `pnpm run prepare:seo`.
+- chore: `verify-ulysses.mjs` passa a exigir `hero-fleet-v3.webp` com `width="1672" height="941"` na Hero.
 
 ### 2026-10-05 — Hero da ULOG em coluna única
 - feat(ulog): Hero de `/ulog-apoio-terrestre/` passou de duas colunas para coluna única, com texto, ações, veículos e endereço centralizados (mesmo padrão dos heróis de Operação e Turismo). Véu do fundo virou gradiente vertical.
