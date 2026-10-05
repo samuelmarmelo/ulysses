@@ -304,6 +304,7 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ### 2026-10-05 — Hero da ULOG em coluna única
 - feat(ulog): Hero de `/ulog-apoio-terrestre/` passou de duas colunas para coluna única, com texto, ações, veículos e endereço centralizados (mesmo padrão dos heróis de Operação e Turismo). Véu do fundo virou gradiente vertical.
 - feat(ulog): a dupla de picapes é agora uma única imagem composta entregue pelo cliente, `public/img/ulysses/atlas/ulog-veiculos-duo-3d.webp` (2000×821), sem o espelhamento da Strada. As regras `.atlas-ulog-hero__visual--duo` foram substituídas; os ativos antigos permanecem na pasta. Detalhes em `docs/ulog-hero.md`.
+- chore(ulog): seção "Operação em terra" (galeria) desligada por `ULOG_GALLERY_ENABLED = false` em `ulog-page.ts`. Soft delete: componente, dados, fotos e CSS permanecem; ver `docs/ulog-gallery.md`.
 - style(tipografia): regra global contra palavras viúvas em `assets/css/design-system.css`: `p, figcaption, blockquote, dd { text-wrap: pretty }`. Nenhum parágrafo termina com uma palavra sozinha na última linha. Títulos seguem com `text-wrap: balance`.
 
 ### 2026-10-02 — Imagem Open Graph da identidade rev11

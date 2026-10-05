@@ -1,5 +1,7 @@
 # Galeria da operação terrestre (ULOG)
 
+> **Status: desligada desde 2026-10-05** a pedido do cliente. A constante `ULOG_GALLERY_ENABLED = false` em `assets/js/components/ulog-page.ts` tira a seção da página. Componente, dados (`ulog-gallery.ts`), fotos e CSS permanecem intactos; para reativar, troque a constante para `true`.
+
 A seção **Operação em terra**, com o título "Mobilização que começa na base.", fica entre os serviços e o bloco editorial da página `/ulog-apoio-terrestre/`. Ela mostra registros reais de transporte, içamento e preparação de embarcações.
 
 ## Componentes
