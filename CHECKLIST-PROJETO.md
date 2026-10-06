@@ -66,7 +66,7 @@
 - [ ] `<meta name="description">` único em cada página
 - [ ] `<link rel="canonical">` com URL correta em cada página
 - [ ] Open Graph: `og:title`, `og:description`, `og:image`, `og:url` em cada página
-- [x] Imagem OG 1200×630 com a arte real do cliente (`og-image-rev12.jpg`, gerada por `pnpm run og`); regenerar com nome novo a cada mudança de identidade
+- [x] Imagem OG 1200×630 com a arte real do cliente (`og-image-rev13.jpg`, gerada por `pnpm run og`); regenerar com nome novo a cada mudança de identidade
 - [ ] `og:image` usa URL absoluta e aponta para asset publicado
 - [ ] Twitter Card configurado com `summary_large_image` e `twitter:image`
 - [ ] Preview validado em WhatsApp/LinkedIn/Facebook/X após publicação
