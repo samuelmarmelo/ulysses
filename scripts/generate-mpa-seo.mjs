@@ -67,10 +67,10 @@ const jsonLd = () => {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Rua Dep. Jorge Cury, 21 – Itaipu",
+      streetAddress: "Tv. José Mauricio, 72 – Jurujuba",
       addressLocality: "Niterói",
       addressRegion: "RJ",
-      postalCode: "24346-098",
+      postalCode: "24370-195",
       addressCountry: "BR",
     },
     areaServed: { "@type": "Place", name: "Baía de Guanabara, Rio de Janeiro e Niterói" },

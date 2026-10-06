@@ -184,4 +184,3 @@ main > section.is-visible .section__content, .structure.is-visible .structure__c
 .gov-page p, .gov-page li { color: var(--muted); }
 .gov-page .meta { padding-bottom: 1.5rem; border-bottom: 1px solid rgba(10,41,69,.18); }
 .gov-breadcrumb { display: flex; gap: .6rem; margin-bottom: 2rem; color: var(--blue-600); font-size: .85rem; }
-.cookie-banner { display: none; }

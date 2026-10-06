@@ -194,6 +194,7 @@ As páginas de governança usam a mesma entrada `assets/js/main.ts`, o cabeçalh
 - Subseções numeradas ("2.1 …") são renderizadas como `h3`; só os `h2` entram no índice.
 - Estilos em `assets/css/legal.css`. O mapa do site lista as páginas institucionais, toda a frota e os documentos legais; nova embarcação em `fleet.ts` entra sozinha.
 - O rodapé global tem a linha "Privacidade · Cookies · Termos de uso · Mapa do site" na barra inferior.
+- Banner de cookies global, consentimento de 12 meses, link "Preferências de cookies" no rodapé e preparo para Google Ads (Consent Mode v2): `docs/cookie-banner-e-sede.md`.
 - Nova página legal: shell com `data-page`, entrada em `vite.config.ts`, rewrite em `vercel.json`, rota em `scripts/generate-mpa-seo.mjs` e em `scripts/verify-seo.mjs`, e o documento em `LEGAL_DOCUMENTS`.
 
 ---------|---------------|----------|------------------------|

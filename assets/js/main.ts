@@ -18,6 +18,7 @@ import { renderSobrePage } from "./components/sobre-page";
 import { renderUlogPage } from "./components/ulog-page";
 import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
+import { mountCookieBanner } from "./components/cookie-banner";
 import { initQuoteForms } from "./components/quote-form";
 import { initMarqueeBands } from "./components/marquee-band";
 import { mountMobileActionBar } from "./components/mobile-action-bar";
@@ -148,6 +149,7 @@ async function boot(): Promise<void> {
 
 /* Componentes globais pós-render: cada um é no-op quando ausente da página. */
 function initGlobalWidgets(): void {
+  mountCookieBanner();
   initQuoteForms();
   initMarqueeBands();
   // Página sem formulário próprio (home, frota, ULOG) leva à cotação de Operação.
