@@ -6,6 +6,7 @@ import "../css/ulog.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "../css/brand-rev11.css";
 import "../css/brand-ui.css";
+import "../css/vessel.css";
 import faviconPng from "../img/favicon.png";
 import faviconIco from "../img/favicon.ico";
 import appleTouchIcon from "../img/apple-touch-icon.png";

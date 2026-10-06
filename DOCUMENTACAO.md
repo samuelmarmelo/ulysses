@@ -37,7 +37,8 @@ Template base para sites institucionais e de landing page, construído em HTML +
 ├── assets/                         ← APENAS arquivos-fonte compilados pelo Vite
 │   ├── css/
 │   │   ├── style.css               ← Compatibilidade e estilos legados
-│   │   └── design-system.css        ← Camada editorial de tokens e componentes
+│   │   ├── design-system.css        ← Camada editorial de tokens e componentes
+│   │   └── vessel.css               ← Página da embarcação (containers de 1200 px)
 │   └── js/
 │       ├── main.ts                 ← Entry point compartilhado de todas as páginas
 │       ├── pages/
