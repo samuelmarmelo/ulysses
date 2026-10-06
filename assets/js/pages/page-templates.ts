@@ -21,7 +21,7 @@ interface LegalDocument {
 }
 
 const PRIVACY_CONTENT = String.raw`
-<p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede em Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
+<p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede em Tv. José Mauricio, 72 – Jurujuba, Niterói – RJ, CEP 24370-195, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
 
 <p>Ao utilizar nosso site ou serviços, você concorda com os termos desta política. Caso não concorde, pedimos que não utilize nossos serviços.</p>
 <h2>1. Quais dados coletamos</h2>
@@ -108,7 +108,7 @@ const PRIVACY_CONTENT = String.raw`
 <ul>
   <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
   <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
-  <li><strong>Endereço:</strong> Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098</li>
+  <li><strong>Endereço:</strong> Tv. José Mauricio, 72 – Jurujuba, Niterói – RJ, CEP 24370-195</li>
 </ul>
 <p>Você também pode apresentar reclamação perante a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">www.gov.br/anpd</a>.</p>
 `;
@@ -181,7 +181,7 @@ const COOKIES_CONTENT = String.raw`
 <p><strong>Atenção:</strong> desativar cookies essenciais pode comprometer o funcionamento do site. Desativar cookies de analytics não afeta sua navegação, mas prejudica nossa capacidade de melhorar os serviços.</p>
 
 <h2>5. Consentimento</h2>
-<p>Ao continuar navegando em nosso site após o aviso de cookies, ou ao clicar em "Aceitar Cookies", você consente com o uso de cookies não essenciais conforme descrito nesta política. Você pode revogar seu consentimento a qualquer momento limpando os cookies do navegador ou usando as opções de gerenciamento acima.</p>
+<p>Cookies não essenciais só são utilizados depois que você clica em "Aceitar cookies" no aviso exibido ao acessar o site. Ao clicar em "Recusar", apenas os cookies essenciais permanecem ativos. Sua escolha é registrada por 12 meses. Você pode revogar ou alterar seu consentimento a qualquer momento pelo link "Preferências de cookies", no rodapé de todas as páginas, limpando os cookies do navegador ou usando as opções de gerenciamento acima.</p>
 
 <h2>6. Alterações nesta política</h2>
 <p>Podemos atualizar esta Política de Cookies periodicamente para refletir mudanças tecnológicas ou regulatórias. A versão mais recente estará sempre disponível nesta página.</p>
@@ -193,7 +193,7 @@ const COOKIES_CONTENT = String.raw`
 const TERMS_CONTENT = String.raw`
 <p>Bem-vindo ao site da <strong>Ulysses Apoio Marítimo</strong>. Ao acessar ou utilizar nosso site e serviços, você declara ter lido, compreendido e concordado com os presentes Termos de Uso. Caso não concorde com algum destes termos, pedimos que não utilize nossos serviços.</p>
 <h2>1. Identificação da empresa</h2>
-<p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede em Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098.</p>
+<p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede em Tv. José Mauricio, 72 – Jurujuba, Niterói – RJ, CEP 24370-195.</p>
 <p>Contato: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a> | <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></p>
 
 <h2>2. Objeto</h2>
@@ -255,9 +255,9 @@ const TERMS_CONTENT = String.raw`
 `;
 
 const LEGAL_DOCUMENTS: Record<LegalKey, LegalDocument> = {
-  privacy: { href: "/politica-de-privacidade", label: "Política de Privacidade", title: "Política de Privacidade", meta: "Última atualização: <time datetime=\"2025-01-01\">Janeiro de 2025</time> · Em conformidade com a LGPD (Lei n.º 13.709/2018)", content: PRIVACY_CONTENT },
-  cookies: { href: "/politica-de-cookies", label: "Política de Cookies", title: "Política de Cookies", meta: "Última atualização: <time datetime=\"2025-01-01\">Janeiro de 2025</time> · Em conformidade com a LGPD e ePrivacy", content: COOKIES_CONTENT },
-  terms: { href: "/termos-de-uso", label: "Termos de Uso", title: "Termos de Uso e Condições", meta: "Última atualização: <time datetime=\"2025-01-01\">Janeiro de 2025</time>", content: TERMS_CONTENT },
+  privacy: { href: "/politica-de-privacidade", label: "Política de Privacidade", title: "Política de Privacidade", meta: "Última atualização: <time datetime=\"2026-10-06\">Outubro de 2026</time> · Em conformidade com a LGPD (Lei n.º 13.709/2018)", content: PRIVACY_CONTENT },
+  cookies: { href: "/politica-de-cookies", label: "Política de Cookies", title: "Política de Cookies", meta: "Última atualização: <time datetime=\"2026-10-06\">Outubro de 2026</time> · Em conformidade com a LGPD e ePrivacy", content: COOKIES_CONTENT },
+  terms: { href: "/termos-de-uso", label: "Termos de Uso", title: "Termos de Uso e Condições", meta: "Última atualização: <time datetime=\"2026-10-06\">Outubro de 2026</time>", content: TERMS_CONTENT },
 };
 
 const slugify = (text: string): string => text
