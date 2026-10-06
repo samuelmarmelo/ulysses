@@ -16,10 +16,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_NAME = "og-image-rev12.jpg"
+OUTPUT_NAME = "og-image-rev13.jpg"
 W, H = 1200, 630
 
-BACKGROUND = ROOT / "public/img/ulysses/atlas/hero-fleet-v3.webp"
+BACKGROUND = ROOT / "public/img/ulysses/atlas/hero-fleet-v5.webp"
 LOGO = ROOT / "public/img/ulysses/logo-ulysses.webp"
 FONT_TITLE = ROOT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
 FONT_BODY = ROOT / "public/fonts/montserrat-400.woff2"
