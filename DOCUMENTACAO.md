@@ -286,7 +286,7 @@ Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` co
 
 O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
 
-**Imagem social atual: `public/img/og-image-rev12.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v3.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
+**Imagem social atual: `public/img/og-image-rev13.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v5.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
 
 **Regra:** mudou a identidade visual, regenera a OG. Toda versão nova ganha nome novo, porque `/img/*` tem cache imutável de 1 ano no `vercel.json` e as redes cacheiam a URL. Para trocar:
 1. Ajustar `OUTPUT_NAME` no script.
@@ -300,6 +300,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ---
 
 ## Histórico de Alterações
+
+### 2026-10-06 — Foto da frota reunida v5 (substitui a v3)
+- feat(frota): a foto definitiva do cliente é `public/img/ulysses/atlas/hero-fleet-v5.webp` (1672×941, convertida de RGBA para RGB). Usada na Hero da home e no bloco editorial "Da base ao mar" da ULOG, nos mesmos pontos da v3. A v3 permanece na pasta (soft delete).
+- feat(og): OG regenerada como `public/img/og-image-rev13.jpg`; scripts de OG, SEO e validação apontam para rev13; 18 shells e sitemap regenerados.
 
 ### 2026-10-05 — Nova foto da frota reunida (v3)
 - feat(home): a Hero da home usa `public/img/ulysses/atlas/hero-fleet-v3.webp` (1672×941), foto da frota Ulysses reunida na Baía de Guanabara entregue pelo cliente. `hero-fleet.webp` permanece na pasta (soft delete).
