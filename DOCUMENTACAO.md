@@ -301,6 +301,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-06 — Navy original restaurado como cor principal
+- style(cores): os azuis royal/índigo da rev11 (`#0a1952`, `#10267a`, `#183b90`, `#0d2a78`, `#0d338c`, `#1d47a8`, `#1b2550` e os `rgba` derivados) voltaram ao navy original (`#061d34`, `#001e3b`, `#052b4d`, `#0a2945`, `#0d5790`, `#0a6d8d`, `#08243d`) em todos os CSS, em `DESIGN.md` e nos componentes. Só valores de cor mudaram; seletores e layout intactos.
+- style(secoes-escuras): o gradiente oceano (ciano → índigo) das seções escuras foi desligado em `assets/css/brand-rev11.css`; elas usam navy sólido (`--brand-950`). A variável `--ocean-gradient` permanece definida para reativação.
+- Acentos aqua/ciano, neutros e tipografia da rev11 não mudaram. OG não precisou ser regenerada: a foto, o véu neutro e o aqua do rótulo são os mesmos.
+
 ### 2026-10-06 — Foto da frota reunida v5 (substitui a v3)
 - feat(frota): a foto definitiva do cliente é `public/img/ulysses/atlas/hero-fleet-v5.webp` (1672×941, convertida de RGBA para RGB). Usada na Hero da home e no bloco editorial "Da base ao mar" da ULOG, nos mesmos pontos da v3. A v3 permanece na pasta (soft delete).
 - feat(og): OG regenerada como `public/img/og-image-rev13.jpg`; scripts de OG, SEO e validação apontam para rev13; 18 shells e sitemap regenerados.

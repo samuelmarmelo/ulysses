@@ -1,5 +1,8 @@
 # Identidade visual rev11
 
+> **Revisão 2026-10-06:** a pedido do cliente, a cor principal voltou ao navy original (`#061d34` / `#001e3b` / `#0a2945`) e o gradiente oceano das seções escuras foi desligado (navy sólido). Tipografia, acentos aqua e molduras da rev11 permanecem. Os valores royal/índigo citados na tabela abaixo descrevem a rev11 como entregue em 2026-10-02 e ficam no histórico do git.
+
+
 Atualização visual do site com base em `APT - ULYSSES 2026 rev11.pdf` (17 slides, 1920×1080, somente imagens rasterizadas, sem texto ou fontes embutidas). O Elementor **não** foi alterado nesta etapa.
 
 ## O que mudou
