@@ -3,9 +3,9 @@
    Uso: importado por assets/js/components/marquee-band.ts.
 ══════════════════════════════════════════════════════════════ */
 .u-faixa {
-  --u-faixa-solida: #0d338c;
-  --u-faixa-contorno: #0d338c;
-  --u-faixa-chip-bg: #0d338c;
+  --u-faixa-solida: #0d5790;
+  --u-faixa-contorno: #0d5790;
+  --u-faixa-chip-bg: #0d5790;
   --u-faixa-chip-cor: #fff;
   position: relative;
   overflow: hidden;
@@ -19,8 +19,8 @@
   --u-faixa-solida: #fff;
   --u-faixa-contorno: #8accde;
   --u-faixa-chip-bg: #00add7;
-  --u-faixa-chip-cor: #0a1952;
-  background: linear-gradient(120deg, #0a1952, #10267a);
+  --u-faixa-chip-cor: #061d34;
+  background: linear-gradient(120deg, #061d34, #001e3b);
 }
 
 .u-faixa__trilho {

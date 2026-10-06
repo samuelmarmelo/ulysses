@@ -34,16 +34,16 @@
 .atlas-header__contact { white-space: nowrap; }
 
 .atlas-segment-button { padding: .85rem 1.35rem !important; border-color: rgba(255, 255, 255, .75) !important; }
-.atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0d2a78 !important; }
-.atlas-segment-button--dark { background: #fff !important; color: #0d2a78 !important; }
-.atlas-segment-button--dark:is(:hover, :focus-visible) { background: #00add7 !important; color: #0a1952 !important; border-color: #00add7 !important; }
+.atlas-segment-button:is(:hover, :focus-visible) { background: #fff !important; color: #0a2945 !important; }
+.atlas-segment-button--dark { background: #fff !important; color: #0a2945 !important; }
+.atlas-segment-button--dark:is(:hover, :focus-visible) { background: #00add7 !important; color: #061d34 !important; border-color: #00add7 !important; }
 
 /* Botão em fundo claro (seção ULOG em Operação): antes ficava branco sobre claro. */
-.atlas-operation-ulog .atlas-segment-button { border-color: #0d338c !important; color: #fff !important; background: #0d338c !important; }
-.atlas-operation-ulog .atlas-segment-button:is(:hover, :focus-visible) { background: #0a1952 !important; border-color: #0a1952 !important; }
+.atlas-operation-ulog .atlas-segment-button { border-color: #0d5790 !important; color: #fff !important; background: #0d5790 !important; }
+.atlas-operation-ulog .atlas-segment-button:is(:hover, :focus-visible) { background: #061d34 !important; border-color: #061d34 !important; }
 
 .atlas-button { padding: .8rem 1.35rem !important; }
-.atlas-button:is(:hover, :focus-visible) { background: #fff !important; color: #0a1952 !important; }
+.atlas-button:is(:hover, :focus-visible) { background: #fff !important; color: #061d34 !important; }
 
 /* ════════════════════════════════════════════════════════════
    HEADER — camada única: transparente no topo, faixa sólida ao rolar
@@ -51,7 +51,7 @@
 .atlas-header { transition: background-color .3s var(--ui-ease), box-shadow .3s var(--ui-ease), min-height .3s var(--ui-ease) !important; }
 .atlas-header.is-condensed,
 .atlas-header--solid {
-  background: rgba(10, 25, 82, .96) !important;
+  background: rgba(3, 21, 37, .96) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(3, 18, 31, .22) !important;
 }
 @media (min-width: 1181px) {
@@ -75,7 +75,7 @@
   .atlas-nav > a[aria-current="page"]::after { transform: scaleX(1); }
   .atlas-nav a[aria-current="page"] { color: #fff !important; }
   .atlas-header__contact { margin-left: .75rem; padding: .7rem 1.1rem !important; border: 1px solid rgba(255, 255, 255, .7) !important; }
-  .atlas-header__contact:is(:hover, :focus-visible) { color: #0a1952 !important; background: #fff; border-color: #fff !important; }
+  .atlas-header__contact:is(:hover, :focus-visible) { color: #061d34 !important; background: #fff; border-color: #fff !important; }
 }
 
 /* Menu em gaveta até 1180 px: com 7 links, o menu encostava no logo
@@ -92,11 +92,11 @@
     align-items: stretch !important;
     gap: 0 !important;
     padding: .5rem 4vw 1.25rem !important;
-    background: #0a1952 !important;
+    background: #061d34 !important;
     box-shadow: 0 18px 36px rgba(3, 18, 31, .3);
   }
   .atlas-header.is-open .atlas-nav { display: flex !important; }
-  .atlas-header.is-open { background: #0a1952 !important; }
+  .atlas-header.is-open { background: #061d34 !important; }
   .atlas-nav > a:not(.atlas-header__contact) { padding: .9rem 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .12); }
   .atlas-nav a[aria-current="page"] { color: #8accde !important; }
 }

@@ -1,18 +1,18 @@
 ---
 name: Ulysses Apoio Marítimo
-description: Inteligência operacional marítima com a linguagem visual do APT rev11 (azul royal, gradiente oceano e títulos expandidos).
+description: Inteligência operacional marítima com a linguagem visual do APT rev11 (navy original, seções escuras sólidas e títulos expandidos).
 colors:
-  brand-950: "#0a1952"
-  brand-900: "#10267a"
-  brand-800: "#0d338c"
-  brand-ink: "#0d2a78"
-  brand-600: "#1d47a8"
+  brand-950: "#061d34"
+  brand-900: "#001e3b"
+  brand-800: "#0d5790"
+  brand-ink: "#0a2945"
+  brand-600: "#0a6d8d"
   ocean-600: "#008cc0"
   ocean-500: "#00add7"
   aqua-300: "#8accde"
   mist: "#f3f6fc"
   white: "#ffffff"
-  ink: "#1b2550"
+  ink: "#08243d"
   muted: "#4a5163"
 typography:
   display:
@@ -65,9 +65,9 @@ A identidade usa o contraste entre campos azul-marinho e fotografias reais da op
 
 ## Colors
 
-**The Ocean Gradient Rule (rev11).** Seções escuras usam o gradiente oceano do APT rev11: ciano `#00add7` no canto superior direito para índigo `#0a1952` no inferior esquerdo. Branco e azul-neblina `#f3f6fc` preservam a leitura nas seções técnicas.
+**The Solid Navy Rule (2026-10-06).** Seções escuras usam navy sólido `#061d34` (`--brand-950`). O gradiente oceano da rev11 (ciano `#00add7` para índigo) fica desligado; a variável `--ocean-gradient` permanece em `brand-rev11.css` para reativação. Branco e azul-neblina `#f3f6fc` preservam a leitura nas seções técnicas.
 
-**The Royal Title Rule (rev11).** Em fundo claro, títulos usam azul royal `#0d338c`; em fundo escuro, branco sólido. Fotos usam véu navy neutro, nunca azul.
+**The Royal Title Rule (rev11).** Em fundo claro, títulos usam azul royal `#0d5790`; em fundo escuro, branco sólido. Fotos usam véu navy neutro, nunca azul.
 
 **The Signal Blue Rule.** Ciano aparece em palavras decisivas, estados de foco e pequenos marcadores, nunca como preenchimento indiscriminado.
 

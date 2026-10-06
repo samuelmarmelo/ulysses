@@ -34,7 +34,7 @@
   height: 40px;
   border-radius: 6px;
   background: #eaf0fb;
-  color: #0d338c;
+  color: #0d5790;
   transition: background-color 220ms ease, color 220ms ease;
 }
 
@@ -44,7 +44,7 @@
 
 .u-setores__nome {
   margin: 0.25rem 0 0;
-  color: #0d338c;
+  color: #0d5790;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -64,7 +64,7 @@
 
 .u-setores__item:hover .u-setores__icone,
 .u-setores__item:focus-within .u-setores__icone {
-  background: #0d338c;
+  background: #0d5790;
   color: #fff;
 }
 
@@ -95,7 +95,7 @@
 .u-setores--dark .u-setores__item:hover .u-setores__icone,
 .u-setores--dark .u-setores__item:focus-within .u-setores__icone {
   background: #00add7;
-  color: #0a1952;
+  color: #061d34;
 }
 
 /* Responsivo: 2 colunas 481–900, 1 coluna ≤ 480 */
