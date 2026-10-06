@@ -1,0 +1,164 @@
+/* ════════════════════════════════════════════════════════════
+   PÁGINAS DE GOVERNANÇA — privacidade, cookies, termos e mapa do site
+   Hero navy com trilha e data; corpo em coluna de leitura de 760 px
+   com índice lateral fixo no desktop. Tipografia segue o contrato global.
+   ════════════════════════════════════════════════════════════ */
+.atlas-legal {
+  --legal-max: 1200px;
+  --legal-gutter: clamp(1rem, 5vw, 4rem);
+  background: #fff;
+}
+
+/* Índice sticky: overflow hidden (body e main > section, globais) criaria
+   containers de rolagem e anularia o sticky. clip corta sem criar container. */
+body:has(.atlas-legal) { overflow-x: clip; }
+.atlas-legal > section { overflow: visible; }
+
+/* ── Hero ── */
+.atlas-legal__hero {
+  padding: calc(92px + clamp(2.5rem, 5vw, 4rem)) var(--legal-gutter) clamp(2.5rem, 5vw, 4rem);
+  color: #fff;
+  background: var(--brand-950, #061d34);
+}
+.atlas-legal__inner {
+  max-width: var(--legal-max);
+  margin-inline: auto;
+}
+.atlas-legal__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+  color: #a6dbe6;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.atlas-legal__breadcrumb a { color: inherit; text-decoration: none; }
+.atlas-legal__breadcrumb a:hover,
+.atlas-legal__breadcrumb a:focus-visible { color: #fff; text-decoration: underline; }
+.atlas-legal__breadcrumb [aria-current] { color: #d8e7ec; }
+.atlas-legal__hero h1 { max-width: 24ch; margin: 0; color: #fff; line-height: 1.1; text-wrap: balance; }
+.atlas-legal__meta { max-width: 60ch; margin: 1rem 0 0; color: #bfd5df; font-size: .9rem; }
+
+/* ── Corpo ── */
+.atlas-legal__body { padding: clamp(3rem, 6vw, 5rem) var(--legal-gutter) clamp(4rem, 7vw, 6rem); }
+.atlas-legal__layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 760px);
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--legal-max);
+  margin-inline: auto;
+}
+.atlas-legal__aside {
+  position: sticky;
+  top: 108px;
+  display: grid;
+  align-self: start;
+  gap: 2rem;
+  max-height: calc(100svh - 128px);
+  overflow-y: auto;
+}
+.atlas-legal__nav-title {
+  margin: 0 0 .75rem;
+  color: #587889;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.atlas-legal__nav ol,
+.atlas-legal__nav ul { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.atlas-legal__nav a {
+  display: block;
+  padding: .4rem 0 .4rem .85rem;
+  border-left: 2px solid #d3dcef;
+  color: #4a5163;
+  font-size: .88rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.atlas-legal__nav a:hover,
+.atlas-legal__nav a:focus-visible { border-left-color: var(--brand-800, #0d5790); color: var(--brand-800, #0d5790); }
+
+.atlas-legal__article { min-width: 0; color: #3b4356; }
+.atlas-legal__article > :first-child { margin-top: 0; }
+.atlas-legal__article h2 {
+  max-width: none !important;
+  margin: 2.75rem 0 .9rem !important;
+  padding-top: 1.75rem;
+  border-top: 1px solid #e1e7f2;
+  color: var(--brand-800, #0d5790);
+  line-height: 1.25 !important;
+  scroll-margin-top: 110px;
+}
+.atlas-legal__article h3 { margin: 1.75rem 0 .6rem; color: var(--brand-ink, #0a2945); }
+.atlas-legal__article p,
+.atlas-legal__article li { line-height: 1.7; }
+.atlas-legal__article p { margin: 0 0 1rem; }
+.atlas-legal__article ul { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.atlas-legal__article li { margin-bottom: .4rem; }
+.atlas-legal__article a { color: var(--brand-800, #0d5790); text-underline-offset: .2em; }
+.atlas-legal__article strong { color: var(--brand-ink, #0a2945); }
+
+/* Tabela de cookies: rola na horizontal em telas estreitas, sem estourar a página. */
+.atlas-legal__article .cookies-table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+.atlas-legal__article .cookies-table th,
+.atlas-legal__article .cookies-table td {
+  padding: .7rem .9rem;
+  border: 1px solid #d3dcef;
+  text-align: left;
+  vertical-align: top;
+}
+.atlas-legal__article .cookies-table th { color: var(--brand-ink, #0a2945); background: #f3f6fc; font-weight: 700; }
+
+/* ── Mapa do site ── */
+.atlas-sitemap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  max-width: var(--legal-max);
+  margin-inline: auto;
+}
+.atlas-sitemap__group h2 {
+  max-width: none !important;
+  margin: 0 0 1rem !important;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid #d3dcef;
+  color: var(--brand-800, #0d5790);
+}
+.atlas-sitemap__group ul { display: grid; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.atlas-sitemap__group a {
+  display: block;
+  padding: .55rem 0;
+  color: #3b4356;
+  font-weight: 600;
+  text-decoration: none;
+}
+.atlas-sitemap__group a:hover,
+.atlas-sitemap__group a:focus-visible { color: var(--brand-800, #0d5790); text-decoration: underline; text-underline-offset: .2em; }
+
+/* ── Rodapé: links legais na barra inferior ── */
+.atlas-site-footer__legal { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.atlas-site-footer__legal a:hover,
+.atlas-site-footer__legal a:focus-visible { color: #fff; }
+
+@media (max-width: 900px) {
+  .atlas-legal__hero { padding: calc(70px + 2rem) 6vw 2.5rem; }
+  .atlas-legal__body { padding: 2.5rem 6vw 4rem; }
+  .atlas-legal__layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  /* Mobile: índice vira bloco no topo; "Outros documentos" fica no rodapé do artigo. */
+  .atlas-legal__aside { position: static; max-height: none; overflow: visible; display: contents; }
+  .atlas-legal__aside > .atlas-legal__nav:first-child { order: 0; padding: 1.25rem; background: #f3f6fc; }
+  .atlas-legal__article { order: 1; }
+  .atlas-legal__aside > .atlas-legal__nav:last-child { order: 2; padding-top: 1.5rem; border-top: 1px solid #d3dcef; }
+  .atlas-sitemap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+}

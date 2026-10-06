@@ -22,6 +22,7 @@ export default defineConfig({
         privacidade: path.resolve(import.meta.dirname, "politica-de-privacidade.html"),
         termos: path.resolve(import.meta.dirname, "termos-de-uso.html"),
         cookies: path.resolve(import.meta.dirname, "politica-de-cookies.html"),
+        "mapa-do-site": path.resolve(import.meta.dirname, "mapa-do-site.html"),
         "frota-bote-caveirao": path.resolve(import.meta.dirname, "frota/bote-caveirao/index.html"),
         "frota-dona-laura-viii": path.resolve(import.meta.dirname, "frota/dona-laura-viii/index.html"),
         "frota-oceanic-32": path.resolve(import.meta.dirname, "frota/oceanic-32/index.html"),

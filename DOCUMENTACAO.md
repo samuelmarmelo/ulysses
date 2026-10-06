@@ -38,7 +38,8 @@ Template base para sites institucionais e de landing page, construído em HTML +
 │   ├── css/
 │   │   ├── style.css               ← Compatibilidade e estilos legados
 │   │   ├── design-system.css        ← Camada editorial de tokens e componentes
-│   │   └── vessel.css               ← Página da embarcação (containers de 1200 px)
+│   │   ├── vessel.css               ← Página da embarcação (containers de 1200 px)
+│   │   └── legal.css                ← Páginas de governança e mapa do site
 │   └── js/
 │       ├── main.ts                 ← Entry point compartilhado de todas as páginas
 │       ├── pages/
@@ -180,10 +181,22 @@ public/fonts/dmsans-bold.woff2
 
 ## Páginas de Governança (LGPD)
 
-As páginas de governança compartilham a mesma entrada `assets/js/main.ts`, o CSS global importado por ela e os templates de `assets/js/pages/page-templates.ts`:
+As páginas de governança usam a mesma entrada `assets/js/main.ts`, o cabeçalho (`renderSiteHeader("legal")`) e o rodapé globais do site. O conteúdo vive em `assets/js/pages/page-templates.ts`, carregado sob demanda por `main.ts`:
 
-| Shell | `data-page` | Template | Componentes Carregados |
-|---------|---------------|----------|------------------------|
+| Shell | URL | `data-page` | Conteúdo |
+|-------|-----|-------------|----------|
+| `politica-de-privacidade.html` | `/politica-de-privacidade` | `privacy` | `PRIVACY_CONTENT` |
+| `politica-de-cookies.html` | `/politica-de-cookies` | `cookies` | `COOKIES_CONTENT` |
+| `termos-de-uso.html` | `/termos-de-uso` | `terms` | `TERMS_CONTENT` |
+| `mapa-do-site.html` | `/mapa-do-site` | `sitemap` | gerado das rotas e de `data/fleet.ts` |
+
+- Layout: hero navy com trilha, título e data de atualização; artigo em coluna de leitura de 760 px; índice "Nesta página" (gerado dos `h2`) e "Outros documentos" em coluna lateral fixa no desktop. No mobile, o índice fica antes do artigo e "Outros documentos" depois.
+- Subseções numeradas ("2.1 …") são renderizadas como `h3`; só os `h2` entram no índice.
+- Estilos em `assets/css/legal.css`. O mapa do site lista as páginas institucionais, toda a frota e os documentos legais; nova embarcação em `fleet.ts` entra sozinha.
+- O rodapé global tem a linha "Privacidade · Cookies · Termos de uso · Mapa do site" na barra inferior.
+- Nova página legal: shell com `data-page`, entrada em `vite.config.ts`, rewrite em `vercel.json`, rota em `scripts/generate-mpa-seo.mjs` e em `scripts/verify-seo.mjs`, e o documento em `LEGAL_DOCUMENTS`.
+
+---------|---------------|----------|------------------------|
 | `politica-de-privacidade.html` | `privacy` | `PRIVACY_BODY` | navbar, cookie banner, smooth scroll |
 | `termos-de-uso.html` | `terms` | `TERMS_BODY` | navbar, cookie banner, smooth scroll |
 | `politica-de-cookies.html` | `cookies` | `COOKIES_BODY` | navbar, cookie banner, smooth scroll |

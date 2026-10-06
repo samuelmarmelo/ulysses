@@ -7,6 +7,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "../css/brand-rev11.css";
 import "../css/brand-ui.css";
 import "../css/vessel.css";
+import "../css/legal.css";
 import faviconPng from "../img/favicon.png";
 import faviconIco from "../img/favicon.ico";
 import appleTouchIcon from "../img/apple-touch-icon.png";
@@ -16,8 +17,6 @@ import { renderSegmentPage } from "./components/segment-page";
 import { renderSobrePage } from "./components/sobre-page";
 import { renderUlogPage } from "./components/ulog-page";
 import { renderVesselPage } from "./components/vessel-page";
-import { initCookieBanner } from "./components/cookie-banner";
-import { initNavbarComponent } from "./components/navbar";
 import { safeInit } from "./utils/safe-widget";
 import { initQuoteForms } from "./components/quote-form";
 import { initMarqueeBands } from "./components/marquee-band";
@@ -99,13 +98,11 @@ async function boot(): Promise<void> {
   installFavicons();
   const page = document.documentElement.dataset.page;
 
-  if (page === "privacy" || page === "cookies" || page === "terms") {
+  // Governança (privacidade, cookies, termos, mapa do site): módulo carregado sob demanda.
+  if (page === "privacy" || page === "cookies" || page === "terms" || page === "sitemap") {
     const { renderPage } = await import("./pages/page-templates");
     app.innerHTML = renderPage(page);
-    initNavbarComponent();
-    initCookieBanner();
-    const year = document.getElementById("ano-atual");
-    if (year) year.textContent = String(new Date().getFullYear());
+    initNavigation();
     initSmoothScroll();
     return;
   }

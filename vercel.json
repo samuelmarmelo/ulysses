@@ -9,6 +9,7 @@
     { "source": "/politica-de-privacidade", "destination": "/politica-de-privacidade.html" },
     { "source": "/termos-de-uso", "destination": "/termos-de-uso.html" },
     { "source": "/politica-de-cookies", "destination": "/politica-de-cookies.html" },
+    { "source": "/mapa-do-site", "destination": "/mapa-do-site.html" },
     { "source": "/frota", "destination": "/frota/index.html" },
     { "source": "/operacao", "destination": "/operacao/index.html" },
     { "source": "/turismo", "destination": "/turismo/index.html" },
