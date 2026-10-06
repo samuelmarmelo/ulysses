@@ -5,11 +5,11 @@
    visual anterior sem quebrar layout (camada independente).
    ════════════════════════════════════════════════════════════ */
 :root {
-  --brand-950: #0a1952;
-  --brand-900: #10267a;
-  --brand-800: #0d338c;
-  --brand-700: #183b90;
-  --brand-600: #1d47a8;
+  --brand-950: #061d34;
+  --brand-900: #001e3b;
+  --brand-800: #0d5790;
+  --brand-700: #052b4d;
+  --brand-600: #0a6d8d;
   --ocean-600: #008cc0;
   --ocean-500: #00add7;
   --aqua-300: #8accde;
@@ -19,7 +19,7 @@
   /* Fundo dos slides de frota: ciano no alto à direita, índigo embaixo à esquerda. */
   --ocean-gradient:
     radial-gradient(120% 90% at 100% 0%, rgba(0, 173, 215, .95) 0%, rgba(0, 140, 192, .55) 32%, rgba(0, 140, 192, 0) 62%),
-    linear-gradient(200deg, #0089c4 0%, #1d47a8 48%, #10267a 78%, #0a1952 100%);
+    linear-gradient(200deg, #0089c4 0%, #0a6d8d 48%, #001e3b 78%, #061d34 100%);
   /* Títulos sobre fundo escuro: aqua para branco, como em "Dona Laura VIII". */
   --aqua-title-gradient: linear-gradient(90deg, #86c9dc 0%, #b9e2ec 55%, #f4fbfd 100%);
   --frame-border: 3px solid rgba(138, 204, 222, .85);
@@ -68,7 +68,8 @@ main h2 { max-width: min(100%, 22ch) !important; margin-bottom: .6em !important;
 .atlas-vessel__hero,
 .atlas-vessel__cta,
 .atlas-ulog-editorial {
-  background: var(--ocean-gradient) !important;
+  /* 2026-10-06: gradiente oceano desligado a pedido do cliente; seções escuras voltam ao navy sólido original. --ocean-gradient fica definido para reativação. */
+  background: var(--brand-950) !important;
   background-color: var(--brand-950) !important;
 }
 .atlas-site-footer { background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-950) 100%) !important; }
@@ -114,7 +115,7 @@ main h2 { max-width: min(100%, 22ch) !important; margin-bottom: .6em !important;
 .atlas-vessel__hero figure img { border-radius: calc(var(--frame-radius) - 3px); }
 .atlas-card figure { overflow: hidden; border-radius: 16px 16px 0 0; }
 .atlas-card { border-radius: 16px; transition: box-shadow .25s ease-out, transform .25s ease-out; }
-.atlas-card:hover, .atlas-card:focus-visible { box-shadow: 0 0 0 2px var(--aqua-300), 0 18px 40px rgba(13, 51, 140, .18); }
+.atlas-card:hover, .atlas-card:focus-visible { box-shadow: 0 0 0 2px var(--aqua-300), 0 18px 40px rgba(10, 41, 69, .18); }
 
 /* ════════════════════════════════════════════════════════════
    AÇÕES — botões em azul royal, foco aqua

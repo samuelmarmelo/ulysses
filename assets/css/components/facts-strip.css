@@ -4,10 +4,10 @@
    Variantes: --light | --dark | --glass. Não estiliza h1–h4.
 ══════════════════════════════════════════════════════════════ */
 .u-fatos {
-  --u-fatos-valor: #0d338c;
+  --u-fatos-valor: #0d5790;
   --u-fatos-rotulo: #4a5163;
-  --u-fatos-chip-bg: rgba(13, 51, 140, 0.08);
-  --u-fatos-chip-cor: #0d338c;
+  --u-fatos-chip-bg: rgba(10, 41, 69, 0.08);
+  --u-fatos-chip-cor: #0d5790;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
@@ -88,7 +88,7 @@
 }
 
 .u-fatos--glass .u-fatos__item {
-  background: rgba(10, 25, 82, 0.38);
+  background: rgba(3, 21, 37, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.18);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);

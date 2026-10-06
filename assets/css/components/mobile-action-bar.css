@@ -2,7 +2,7 @@
    BARRA DE AÇÕES MOBILE — u-acoes (Safe Widget, reutilizável)
    Visível só ≤ 760px. z-index 90: acima do header (80), abaixo da navbar legada (100)
    e do skip-link (200). Banner de cookies está desativado (display: none).
-   Contraste WhatsApp: #0a1952 sobre #00add7 ≈ 6,3:1 (AA).
+   Contraste WhatsApp: #061d34 sobre #00add7 ≈ 6,3:1 (AA).
 ══════════════════════════════════════════════════════════════ */
 .u-acoes {
   display: none;
@@ -24,10 +24,10 @@
     gap: 8px;
     padding: 8px;
     border-radius: 12px;
-    background: rgba(10, 25, 82, .92);
+    background: rgba(3, 21, 37, .92);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    box-shadow: 0 12px 32px rgba(10, 25, 82, .35);
+    box-shadow: 0 12px 32px rgba(3, 21, 37, .35);
     transition: transform 250ms ease, opacity 250ms ease;
   }
 
@@ -65,7 +65,7 @@
   }
 
   .u-acoes__link--whatsapp {
-    color: #0a1952;
+    color: #061d34;
     background: #00add7;
   }
 

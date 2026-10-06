@@ -4,9 +4,9 @@
    Campos de 16px (evita zoom no iOS). Não define font-size em h1–h4.
 ══════════════════════════════════════════════════════════════ */
 .u-cotacao {
-  --u-cotacao-royal: #0d338c;
-  --u-cotacao-indigo: #0a1952;
-  --u-cotacao-ink: #1b2550;
+  --u-cotacao-royal: #0d5790;
+  --u-cotacao-indigo: #061d34;
+  --u-cotacao-ink: #08243d;
   --u-cotacao-muted: #4a5163;
   --u-cotacao-borda: #c9d3ea;
   --u-cotacao-campo-bg: #f8faff;
@@ -16,7 +16,7 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 10px;
   background: #fff;
-  box-shadow: 0 24px 60px rgba(13, 51, 140, 0.12);
+  box-shadow: 0 24px 60px rgba(10, 41, 69, 0.12);
   color: var(--u-cotacao-ink);
 }
 
@@ -72,7 +72,7 @@
 .u-cotacao__select {
   appearance: none;
   padding-right: 2.5rem;
-  background-image: linear-gradient(45deg, transparent 50%, #0d338c 50%), linear-gradient(135deg, #0d338c 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, #0d5790 50%), linear-gradient(135deg, #0d5790 50%, transparent 50%);
   background-position: calc(100% - 1.2rem) 50%, calc(100% - 0.85rem) 50%;
   background-size: 0.35rem 0.35rem;
   background-repeat: no-repeat;
@@ -196,7 +196,7 @@
   align-items: center;
   padding: clamp(4rem, 8vw, 7rem) max(7vw, calc((100vw - 1440px) / 2));
   color: #fff;
-  background: var(--ocean-gradient, linear-gradient(200deg, #0089c4, #10267a 70%, #0a1952));
+  background: var(--ocean-gradient, linear-gradient(200deg, #0089c4, #001e3b 70%, #061d34));
 }
 .u-cotacao-secao__kicker {
   margin: 0 0 .75rem;
