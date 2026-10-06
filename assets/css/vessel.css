@@ -1,0 +1,108 @@
+/* ════════════════════════════════════════════════════════════
+   PÁGINA DA EMBARCAÇÃO — layout contido e harmônico
+   Carregado por último: substitui o grid de tela cheia de atlas.css
+   (hero 1.15fr/.85fr, figura colada na borda) por containers de 1200 px.
+   Desktop: voltar no topo, texto à esquerda, foto 16:10 à direita.
+   Mobile (≤ 900 px): voltar, foto e texto em coluna única.
+   ════════════════════════════════════════════════════════════ */
+.atlas-vessel {
+  --vessel-max: 1200px;
+  --vessel-gutter: clamp(1rem, 5vw, 4rem);
+}
+
+/* ── Hero ── */
+.atlas-vessel .atlas-vessel__hero {
+  display: block;
+  min-height: 0;
+  padding: calc(92px + clamp(2rem, 4vw, 3.5rem)) var(--vessel-gutter) clamp(3.5rem, 6vw, 5.5rem);
+}
+.atlas-vessel__inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 1.75rem clamp(2.5rem, 5vw, 5rem);
+  max-width: var(--vessel-max);
+  margin-inline: auto;
+}
+.atlas-vessel__inner > .atlas-back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  text-decoration: none;
+}
+.atlas-vessel__inner > .atlas-back:hover,
+.atlas-vessel__inner > .atlas-back:focus-visible { color: #fff; }
+.atlas-vessel .atlas-vessel__copy { padding: 0; }
+.atlas-vessel .atlas-vessel__copy h1 { margin: 0; line-height: 1.05; }
+.atlas-vessel .atlas-vessel__copy > p {
+  max-width: 38ch;
+  margin: 1.25rem 0 0;
+  color: #bfd5df;
+}
+.atlas-vessel .atlas-vessel__hero figure {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  margin: 0;
+}
+
+/* ── Especificações ── */
+.atlas-vessel .atlas-specs { padding: clamp(3.5rem, 6vw, 5.5rem) var(--vessel-gutter); }
+.atlas-specs__inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 2rem clamp(2.5rem, 5vw, 5rem);
+  max-width: var(--vessel-max);
+  margin-inline: auto;
+}
+.atlas-vessel .atlas-specs h2 { margin: 0 !important; }
+.atlas-vessel .atlas-specs dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid #d3dcef;
+  border-left: 1px solid #d3dcef;
+  background: #fff;
+}
+.atlas-vessel .atlas-specs dl div { padding: 1.25rem 1.4rem; }
+/* Quantidade ímpar: o último item ocupa a linha inteira, sem célula vazia. */
+.atlas-vessel .atlas-specs dl div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.atlas-vessel .atlas-specs dt { letter-spacing: .06em; }
+.atlas-vessel .atlas-specs dd {
+  margin-top: .45rem;
+  color: var(--brand-ink, #0a2945);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* ── CTA ── */
+.atlas-vessel .atlas-vessel__cta {
+  display: block;
+  padding: clamp(3rem, 5vw, 4.5rem) var(--vessel-gutter);
+}
+.atlas-vessel__cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+  max-width: var(--vessel-max);
+  margin-inline: auto;
+}
+.atlas-vessel .atlas-vessel__cta h2 { margin: 0 !important; }
+.atlas-vessel__cta-inner .atlas-button { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .atlas-vessel .atlas-vessel__hero { padding: calc(70px + 1.5rem) 6vw 3rem; }
+  .atlas-vessel__inner,
+  .atlas-specs__inner { grid-template-columns: minmax(0, 1fr); }
+  .atlas-vessel__inner { gap: 1.5rem; }
+  .atlas-vessel .atlas-vessel__hero figure { order: 1; min-height: 0; }
+  .atlas-vessel .atlas-vessel__copy { order: 2; }
+  .atlas-vessel .atlas-specs { padding: 3rem 6vw; }
+  .atlas-vessel .atlas-specs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .atlas-vessel .atlas-vessel__cta { padding: 3rem 6vw; }
+  .atlas-vessel__cta-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .atlas-vessel .atlas-specs dl div { padding: 1rem; }
+  .atlas-vessel .atlas-specs dd { font-size: 1rem; }
+}
