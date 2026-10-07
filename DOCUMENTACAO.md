@@ -316,6 +316,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-07 — Foto do escritório na ULOG
+- feat(ulog): `public/img/ulysses/atlas/ulog-escritorio-ulysses.webp` (2000×1500, ~100 KB, redimensionada de 4032×3024) é o fundo da Hero da página ULOG (`.atlas-ulog-hero::before` em `assets/css/ulog.css`) e a foto do bloco editorial "Da base ao mar".
+- `ulog-caminhao-munck-transporte-bote-niteroi.webp` segue na galeria ULOG; `hero-fleet-v5.webp` segue na Hero da home e na OG. Nenhum arquivo removido.
+
 ### 2026-10-06 — Navy original restaurado como cor principal
 - style(cores): os azuis royal/índigo da rev11 (`#0a1952`, `#10267a`, `#183b90`, `#0d2a78`, `#0d338c`, `#1d47a8`, `#1b2550` e os `rgba` derivados) voltaram ao navy original (`#061d34`, `#001e3b`, `#052b4d`, `#0a2945`, `#0d5790`, `#0a6d8d`, `#08243d`) em todos os CSS, em `DESIGN.md` e nos componentes. Só valores de cor mudaram; seletores e layout intactos.
 - style(secoes-escuras): o gradiente oceano (ciano → índigo) das seções escuras foi desligado em `assets/css/brand-rev11.css`; elas usam navy sólido (`--brand-950`). A variável `--ocean-gradient` permanece definida para reativação.

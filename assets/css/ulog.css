@@ -3,7 +3,7 @@
 .atlas-ulog-page h1,.atlas-ulog-page h2,.atlas-ulog-page h3{font-family:var(--font-heading,"Montserrat",sans-serif)}
 /* ULOG – hero em coluna única: texto, dupla de veículos e endereço centralizados, na mesma linha dos heróis de Operação e Turismo. */
 .atlas-ulog-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;min-height:78svh;overflow:hidden;padding:8.5rem 7vw 4rem;color:#fff;text-align:center;background:linear-gradient(108deg,#061d34 0%,#001e3b 55%,#0a2945 100%);isolation:isolate}
-.atlas-ulog-hero::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(3,18,31,.9),rgba(3,18,31,.72) 55%,rgba(3,18,31,.6)),url('/img/ulysses/atlas/ulog-caminhao-munck-transporte-bote-niteroi.webp') center/cover;content:"";opacity:.78}
+.atlas-ulog-hero::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(3,18,31,.9),rgba(3,18,31,.72) 55%,rgba(3,18,31,.6)),url('/img/ulysses/atlas/ulog-escritorio-ulysses.webp') center/cover;content:"";opacity:.78}
 .atlas-ulog-hero::after{position:absolute;z-index:-1;right:-8vw;bottom:-18vw;width:48vw;height:48vw;border:1px solid rgba(138,204,222,.35);border-radius:50%;box-shadow:0 0 0 5vw rgba(138,204,222,.06),0 0 0 10vw rgba(138,204,222,.04);content:""}
 .atlas-ulog-hero__content{display:grid;grid-column:1;grid-row:1;justify-items:center;width:min(760px,100%)}.atlas-ulog-hero__content .atlas-back{margin-bottom:1.75rem}
 .atlas-ulog-hero__visual{grid-column:1;grid-row:2;justify-self:center;width:min(100%,880px);margin-top:2.75rem}.atlas-ulog-hero__visual img{display:block;width:100%;height:auto;filter:drop-shadow(0 1.5rem 2.5rem rgba(0,0,0,.3))}
