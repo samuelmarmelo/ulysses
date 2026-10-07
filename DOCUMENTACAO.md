@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-07 — Cards dos veículos em "Estrutura em Itaipu"
+- feat(ulog): a imagem em grade `ulog-estrutura-itaipu.png` saiu da seção "Estrutura em Itaipu". No lugar, `renderFleetCards()` (em `assets/js/components/ulog-page.ts`) mostra um card por veículo, com foto e descrição abaixo: Fiat Strada (`ulog-carro-3d.webp`) e Mitsubishi Triton (`ulog-triton-3d.webp`).
+- Dados em `assets/js/data/ulog-fleet.ts` (`ULOG_FLEET`). Lista vazia devolve `""` (SafeWidget). CSS `.atlas-ulog-fleet` / `.atlas-ulog-vehicle` em `assets/css/ulog.css`: 2 colunas no desktop, 1 coluna até 760px.
+- `ulog-estrutura-itaipu.png` e as regras `.atlas-ulog-intro__media` permanecem (soft delete).
+
 ### 2026-10-07 — Foto do escritório na ULOG
 - feat(ulog): `public/img/ulysses/atlas/ulog-escritorio-ulysses.webp` (2000×1500, ~100 KB, redimensionada de 4032×3024) é o fundo da Hero da página ULOG (`.atlas-ulog-hero::before` em `assets/css/ulog.css`) e a foto do bloco editorial "Da base ao mar".
 - `ulog-caminhao-munck-transporte-bote-niteroi.webp` segue na galeria ULOG; `hero-fleet-v5.webp` segue na Hero da home e na OG. Nenhum arquivo removido.
