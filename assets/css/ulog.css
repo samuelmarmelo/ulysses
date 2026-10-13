@@ -67,3 +67,6 @@
 @media (max-width:900px){.atlas-ulog-process,.atlas-ulog-team,.atlas-ulog-photos{padding-inline:6vw}.atlas-ulog-process__heading{grid-template-columns:1fr}}
 @media (max-width:600px){.atlas-ulog-team__grade{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-ulog-team__foto:nth-child(even){margin-top:1.75rem}}
 @media (prefers-reduced-motion:reduce){.atlas-ulog-service-card__media img{transition:none}.atlas-ulog-service-card--foto:hover .atlas-ulog-service-card__media img{transform:none}}
+/* ULOG – Hero com mosaico em movimento (2026-10-13). O véu ::before deixa de carregar a foto do escritório
+   e vira só gradiente sobre as faixas; sem o mosaico, a regra base com a foto continua valendo. */
+.atlas-ulog-hero--mosaico::before{background:radial-gradient(ellipse 60% 55% at 50% 38%,rgba(3,18,31,.62),rgba(3,18,31,0) 70%),linear-gradient(180deg,rgba(3,18,31,.9) 0%,rgba(3,18,31,.7) 45%,rgba(3,18,31,.82) 100%);opacity:1}

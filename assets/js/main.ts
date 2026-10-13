@@ -18,6 +18,7 @@ import { renderSegmentPage } from "./components/segment-page";
 import { renderSobrePage } from "./components/sobre-page";
 import { renderUlogPage } from "./components/ulog-page";
 import { initPhotoGallery } from "./components/photo-gallery";
+import { initPhotoMarquees } from "./components/photo-marquee";
 import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
 import { mountCookieBanner } from "./components/cookie-banner";
@@ -141,6 +142,7 @@ async function boot(): Promise<void> {
     initSmoothScroll();
     initSectionObserver();
     safeInit("photo-gallery", initPhotoGallery);
+    safeInit("photo-marquee", initPhotoMarquees);
     return;
   }
 
