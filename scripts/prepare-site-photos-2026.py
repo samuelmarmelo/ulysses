@@ -3,7 +3,10 @@
 # Origem: G:\Meu Drive\2025\Ulysses e G:\Meu Drive\2026\ULYSSES (Drive para computador). Arquivos novos, nomes novos:
 # os WebP antigos permanecem na pasta (soft delete). Recorte por "cover" com centro ajustável (cx, cy de 0 a 1).
 import os, sys
-sys.path.insert(0, r"C:\Users\Computador\Documents\Ulysses\.image-tools")
+# Pasta local opcional com pillow-heif (fotos HEIC). Sem ela, usa o Pillow do ambiente.
+TOOLS = r"C:\Users\Computador\Documents\Ulysses\.image-tools"
+if os.path.isdir(TOOLS):
+    sys.path.append(TOOLS)
 from PIL import Image, ImageOps
 try:
     import pillow_heif
