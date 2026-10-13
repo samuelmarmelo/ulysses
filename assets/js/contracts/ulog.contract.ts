@@ -62,6 +62,17 @@ export interface CaptionedImage extends ResponsiveImage {
   caption: string;
 }
 
+/**
+ * Miniatura decorativa (mosaico em movimento do Hero). Sem alt: a faixa
+ * inteira é aria-hidden. Recorte 4:3 de 400×300 px gerado por
+ * scripts/prepare-ulog-mosaic.py.
+ */
+export interface DecorativeTile {
+  src: string;
+  width: number;
+  height: number;
+}
+
 /* ── Validadores (guardas de entrada) ─────────────────────── */
 
 const SAFE_PATH = /^\/[a-z0-9/_.-]+\.webp$/;
@@ -73,6 +84,10 @@ export function isValidImage(image: ResponsiveImage | null | undefined): image i
   if (srcSmall !== undefined && !SAFE_PATH.test(srcSmall)) return false;
   if (typeof alt !== "string" || alt.trim().length < 10) return false;
   return Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0;
+}
+
+export function isValidTile(tile: DecorativeTile | null | undefined): tile is DecorativeTile {
+  return !!tile && typeof tile.src === "string" && SAFE_PATH.test(tile.src) && tile.width > 0 && tile.height > 0;
 }
 
 function hasText(value: unknown, max = 400): value is string {
