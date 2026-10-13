@@ -68,3 +68,26 @@ html.lightbox-aberto{overflow:hidden}
 @keyframes lightbox-entrada{from{opacity:0}to{opacity:1}}
 @media (max-width:600px){.lightbox__figura{padding:0 .75rem 5.5rem}.lightbox__nav{top:auto;bottom:1.25rem;transform:none}.lightbox__nav--anterior{left:calc(50% - 3.5rem)}.lightbox__nav--proxima{right:calc(50% - 3.5rem)}}
 @media (prefers-reduced-motion:reduce){.etapas__media img,.galeria__abrir img,.galeria__icone,.lightbox[open]{transition:none;animation:none}.etapas__item:hover .etapas__media img,.galeria__abrir:hover img{transform:none}}
+
+/* ════════════════════════════════════════════════════════════
+   MOSAICO EM MOVIMENTO (.mosaico-movel) — fundo de Hero
+   O contêiner não cria contexto de empilhamento: as faixas ficam em
+   z-index -2 (abaixo do véu ::before do Hero) e o botão de pausa em 2.
+   ════════════════════════════════════════════════════════════ */
+.mosaico-movel{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mosaico-movel__faixas{position:absolute;z-index:-2;inset:-6% -4%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:.6rem;transform:rotate(-3deg);background:#061d34}
+.mosaico-movel__linha{min-height:0;overflow:hidden}
+.mosaico-movel__trilho{display:flex;width:max-content;height:100%;will-change:transform;animation:mosaico-esquerda 90s linear infinite}
+.mosaico-movel__linha--direita .mosaico-movel__trilho{animation-name:mosaico-direita}
+.mosaico-movel__linha:nth-child(2) .mosaico-movel__trilho{animation-duration:105s}
+.mosaico-movel__linha:nth-child(3) .mosaico-movel__trilho{animation-duration:96s}
+.mosaico-movel__linha:nth-child(4) .mosaico-movel__trilho{animation-duration:112s}
+.mosaico-movel__trilho img{display:block;width:auto;height:100%;margin-right:.6rem;aspect-ratio:4 / 3;object-fit:cover;border-radius:6px;filter:saturate(.85)}
+.mosaico-movel.is-paused .mosaico-movel__trilho,.mosaico-movel.is-offscreen .mosaico-movel__trilho{animation-play-state:paused}
+.mosaico-movel__pausa{position:absolute;z-index:2;right:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,2rem);display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:6px;color:#fff;background:rgba(6,29,52,.55);cursor:pointer;pointer-events:auto;transition:background .2s,border-color .2s}
+.mosaico-movel__pausa:hover{border-color:rgba(138,204,222,.7);background:rgba(13,87,144,.7)}
+.mosaico-movel__pausa:focus-visible{outline:3px solid #00add7;outline-offset:3px}
+@media (max-width:900px){.mosaico-movel__pausa{top:5.25rem;right:1rem;bottom:auto}} /* No celular, a barra fixa de contato cobre o rodapé do Hero. */
+@keyframes mosaico-esquerda{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mosaico-direita{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.mosaico-movel__trilho{animation:none}.mosaico-movel__pausa{display:none}}

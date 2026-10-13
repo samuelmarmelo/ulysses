@@ -73,6 +73,7 @@ O cliente achou a primeira versão infantilizada: dois menus sobrepostos, círcu
 | Imagem responsiva | `assets/js/components/responsive-image.ts` | `renderResponsiveImage(img, { sizes })`: `srcset` 800w + original, `width`/`height`, lazy por padrão |
 | Etapas de processo | `assets/js/components/process-steps.ts` | `renderProcessSteps(etapas, rótulo)`: lista ordenada com foto, número, título e texto |
 | Galeria filtrável | `assets/js/components/photo-gallery.ts` | `renderPhotoGallery({ id, label, items, categories })` + `initPhotoGallery()` |
+| Mosaico em movimento | `assets/js/components/photo-marquee.ts` | `renderPhotoMarquee(faixas)` + `initPhotoMarquees()`: fundo de Hero com faixas de fotos, pausa e reduced-motion |
 | Lightbox | `assets/js/components/lightbox.ts` | `initLightbox()`: abre links `a[data-lightbox="grupo"]` num `<dialog>` |
 
 Todos validam a entrada pelo contrato (`assets/js/contracts/ulog.contract.ts`) e devolvem `""` sem dados válidos. CSS em `assets/css/galeria.css`, com cores por custom properties (`--etapas-*`, `--galeria-*`) para adaptar a fundos claros ou escuros. Filtros são abas retangulares com sublinhado, sem pílulas; botões do lightbox têm raio de 6 px.

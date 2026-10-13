@@ -21,6 +21,7 @@
 | `ProcessStep` | `id`, `title` (≤60), `description` (≤220), `image` | ordem do array = ordem exibida |
 | `GalleryPhoto<C>` | `ResponsiveImage` + `id`, `category`, `caption` (≤70) | categoria precisa existir na lista de categorias |
 | `CaptionedImage` | `ResponsiveImage` + `caption` (≤70) | — |
+| `DecorativeTile` | `src`, `width`, `height` | miniatura decorativa sem `alt` (faixa inteira `aria-hidden`); faixa com menos de 2 itens válidos é descartada |
 
 `validList` também descarta `id` repetido. `ulogPhoto(slug, alt, w, h)` monta a imagem a partir de `ULOG_PHOTO_BASE` com as duas larguras.
 
@@ -36,7 +37,7 @@
 
 | Ordem | Seção | Dados | Componente |
 |---|---|---|---|
-| 1 | Hero | — | `ulog-page.ts` (inalterado) |
+| 1 | Hero com mosaico em movimento | `ulog-hero-mosaic.ts` | `ulog-page.ts` + `photo-marquee.ts` |
 | 2 | Estrutura em Itaipu | `ulog-fleet.ts` | `ulog-page.ts` (inalterado) |
 | 3 | Serviços com foto | `ulog-services.ts` | `ulog-page.ts` + `responsive-image.ts` |
 | 4 | Da base ao cais | `ulog-process.ts` | `process-steps.ts` |
@@ -51,7 +52,8 @@ A galeria antiga "Operação em terra" (`ULOG_GALLERY_ENABLED = false`) segue de
 
 - **Filtro da galeria:** botões com `aria-pressed`; itens fora do filtro recebem `hidden`; uma região `aria-live="polite"` anuncia a quantidade. Sem JavaScript, todas as fotos aparecem e os botões ficam ocultos.
 - **Lightbox:** `<dialog>` nativo, aberto por botões `[data-lightbox]` do mesmo grupo. Teclas ← e → navegam só entre as fotos visíveis, Esc fecha, o foco volta ao botão de origem e o scroll do corpo fica travado enquanto aberto. Gesto de arrastar navega no celular.
-- `prefers-reduced-motion` desliga transições.
+- **Mosaico do Hero:** 4 faixas em loop (conjunto duplicado, 0 → -50%), velocidades por `:nth-child` (sem `style` inline por causa da CSP). Botão pausar/retomar com `aria-pressed`; pausa automática fora da tela.
+- `prefers-reduced-motion` desliga transições e o movimento do mosaico.
 
 ## 6. Checklist de mudança
 
