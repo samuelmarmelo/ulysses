@@ -2,6 +2,7 @@ import "../css/design-system.css";
 import "../css/style.css";
 import "../css/atlas.css";
 import "../css/ulog.css";
+import "../css/galeria.css";
 // Identidade rev11: fonte display + camada de marca (independente; remover o import restaura o visual anterior).
 import "@fontsource-variable/archivo/wdth.css";
 import "../css/brand-rev11.css";
@@ -16,6 +17,7 @@ import { renderFleetPage } from "./components/fleet-page";
 import { renderSegmentPage } from "./components/segment-page";
 import { renderSobrePage } from "./components/sobre-page";
 import { renderUlogPage } from "./components/ulog-page";
+import { initPhotoGallery } from "./components/photo-gallery";
 import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
 import { mountCookieBanner } from "./components/cookie-banner";
@@ -138,6 +140,7 @@ async function boot(): Promise<void> {
     initNavigation();
     initSmoothScroll();
     initSectionObserver();
+    safeInit("photo-gallery", initPhotoGallery);
     return;
   }
 

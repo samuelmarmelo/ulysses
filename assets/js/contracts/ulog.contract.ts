@@ -99,14 +99,15 @@ export function isValidGalleryPhoto<C extends string>(photo: GalleryPhoto<C> | n
  * Filtra uma lista pelo validador e descarta ids repetidos.
  * Uso: `validList(ULOG_SERVICES, isValidService)`.
  */
-export function validList<T extends { id?: string }>(items: readonly T[] | null | undefined, guard: (item: T) => boolean): T[] {
+export function validList<T>(items: readonly T[] | null | undefined, guard: (item: T) => boolean): T[] {
   if (!Array.isArray(items)) return [];
   const seen = new Set<string>();
   return items.filter((item) => {
     if (!guard(item)) return false;
-    if (!item.id) return true;
-    if (seen.has(item.id)) return false;
-    seen.add(item.id);
+    const id = (item as { id?: unknown }).id;
+    if (typeof id !== "string") return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
     return true;
   });
 }
