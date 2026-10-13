@@ -316,6 +316,14 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-13 — Fotos reais da base e das operações na ULOG
+- docs(ulog): contrato de dados da página em `assets/js/contracts/ulog.contract.ts` (tipos `ResponsiveImage`, `UlogService`, `ProcessStep`, `GalleryPhoto`, `CaptionedImage` e validadores). Regras em `docs/contratos/ulog-pagina.md`. **Regra:** dado novo da ULOG entra primeiro no contrato; componente filtra a entrada com `validList(itens, isValidX)`.
+- perf(ulog): 26 fotos do acervo `Fotos ULOG - organizadas` convertidas para `public/img/ulysses/ulog/` em duas larguras (`<slug>.webp` até 1600 px e ≤ 195 KB; `<slug>-800.webp` ≤ 70 KB) por `scripts/prepare-ulog-photos.py`. Placas legíveis pixelizadas em duas fotos. `ulog-patio-prancha-embarcacao` e `ulog-boias-galpao-detalhe` ficam de reserva (fora da página).
+- feat(ulog): cards de "Apoio à mobilização" ganharam foto (`data/ulog-services.ts`). A lista antiga `services` em `ulog-page.ts` fica como fallback só texto (`@deprecated`).
+- feat(ulog): novas seções "Da base ao cais" (4 etapas, fundo navy), "Equipe em campo" (4 fotos) e "A base por dentro" (galeria com filtro por categoria e lightbox), entre os serviços e o bloco editorial. Hero, Estrutura em Itaipu, editorial e contato não mudaram.
+- feat(componentes): `responsive-image.ts`, `process-steps.ts`, `photo-gallery.ts` e `lightbox.ts`, genéricos e reutilizáveis em qualquer página; CSS em `assets/css/galeria.css` (classes `.etapas`, `.galeria`, `.lightbox`). Ícone `expand` no mapa de ícones.
+- A galeria antiga "Operação em terra" continua desligada (`ULOG_GALLERY_ENABLED = false`).
+
 ### 2026-10-07 — Cards dos veículos em "Estrutura em Itaipu"
 - feat(ulog): a imagem em grade `ulog-estrutura-itaipu.png` saiu da seção "Estrutura em Itaipu". No lugar, `renderFleetCards()` (em `assets/js/components/ulog-page.ts`) mostra um card por veículo, com foto e descrição abaixo: Fiat Strada (`ulog-carro-3d.webp`) e Mitsubishi Triton (`ulog-triton-3d.webp`).
 - Dados em `assets/js/data/ulog-fleet.ts` (`ULOG_FLEET`). Lista vazia devolve `""` (SafeWidget). CSS `.atlas-ulog-fleet` / `.atlas-ulog-vehicle` em `assets/css/ulog.css`: 2 colunas no desktop, 1 coluna até 760px.
