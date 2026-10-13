@@ -1,0 +1,9 @@
+/* Registros da equipe em campo (seção "Equipe em campo"). Contrato: CaptionedImage. */
+import { ulogPhoto, type CaptionedImage } from "../contracts/ulog.contract";
+
+export const ULOG_TEAM: readonly CaptionedImage[] = [
+  { ...ulogPhoto("ulog-colaborador-uniformizado-galpao", "Colaborador de capacete e macacão com faixas refletivas em frente aos botes guardados no galpão", 1200, 1600), caption: "Galpão de embarcações" },
+  { ...ulogPhoto("ulog-colaborador-epi-oficina", "Colaborador com capacete e macacão refletivo na oficina da base", 1200, 1600), caption: "Oficina da base" },
+  { ...ulogPhoto("ulog-equipe-boia-sinalizacao", "Equipe com uniforme Ulysses e colete salva-vidas junto a uma boia de sinalização vermelha", 1200, 1600), caption: "Sinalização náutica" },
+  { ...ulogPhoto("ulog-colaborador-boia-vermelha", "Colaborador com colete salva-vidas trabalha sobre uma boia de sinalização vermelha na baía", 1200, 1600), caption: "Operação na boia" },
+];
