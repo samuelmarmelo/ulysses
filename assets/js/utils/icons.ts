@@ -9,6 +9,7 @@ const ICONS: Record<string, string> = {
   "arrow-up-right": '<path d="M7 17 17 7M8 7h9v9"/>',
   "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
   "arrow-left": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   message: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/>',
