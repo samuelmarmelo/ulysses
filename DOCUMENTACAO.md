@@ -316,6 +316,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-13 — Fotos reais 2025/2026 na frota e nos serviços (fase 1)
+- content(frota): Caveirão II, Rinter II e Ulysses IV ganharam fotos reais do acervo do cliente (`public/img/ulysses/atlas/frota-2026/`, 1200×653). Origem: `G:\Meu Drive\2025\Ulysses\Embarcações`, `Mídias\4-outubro` e `G:\Meu Drive\2026\ULYSSES\mídias\3- Agosto`. Os WebP antigos ficam na pasta (soft delete).
+- content(operacao): cards de Transporte, Mergulho e Sinalização com fotos reais de 2025/2026 (`atlas/services-2026/`, 1200×718) e `alt` descritivo (antes vazio). Diferencial "Estrutura terrestre" passou a usar a vista aérea da base ULOG.
+- Script reprodutível: `scripts/prepare-site-photos-2026.py`. `verify-ulysses.mjs` aceita pasta de serviços datada (`services-AAAA`).
+- Pendências (aguardando cliente): fotos de inspeção subaquática, batimetria/sondagem, monitoramento ambiental e rancho; divergências de especificação entre o site e o APT rev15.
+
 ### 2026-10-13 — Mosaico de fotos em movimento no Hero da ULOG
 - feat(ulog): fundo do Hero de `/ulog-apoio-terrestre/` virou um mosaico de 4 faixas de fotos reais (equipe, operações e base) deslizando em sentidos alternados, sob véu navy. Componente genérico `components/photo-marquee.ts` (`renderPhotoMarquee` + `initPhotoMarquees`), dados em `data/ulog-hero-mosaic.ts`, tipo `DecorativeTile` no contrato.
 - 24 miniaturas 400×300 (~12 KB cada, ~290 KB no total) em `public/img/ulysses/ulog/mosaico/`, geradas por `scripts/prepare-ulog-mosaic.py`.

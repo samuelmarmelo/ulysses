@@ -30,7 +30,7 @@ check(segmentPage.includes('class="atlas-segment-fleet"'), "Atlas: frota não fo
 check(segmentPage.includes('atlas-segment-fleet__heading') && segmentPage.includes('<h2>Frota para operação marítima.</h2>'), "Operação: introdução de frota centralizada ausente");
 check(segmentPage.includes("renderContactPanel"), "Atlas: ContactPanel não foi redistribuído para páginas internas");
 check(["Transporte", "Mergulho", "Salvatagem", "Monitoramento", "Batimetria", "Sinalização"].every((service) => servicesSource.includes(`name: "${service}"`)), "Operação: cards das seis soluções institucionais ausentes");
-check(["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"].every((asset) => servicesSource.includes(`/img/ulysses/atlas/services/${asset}.webp`)), "Operação: imagens WebP dos cards ausentes");
+check(["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"].every((asset) => new RegExp(`/img/ulysses/atlas/services(-\\d{4})?/${asset}\\.webp`).test(servicesSource)), "Operação: imagens WebP dos cards ausentes");
 check(contentCardGrid.includes('variant?: "default" | "operation" | "services"') && contentCardGrid.includes('atlas-content-card-grid--${options.variant}'), "cards: variante reutilizável de Serviços ausente");
 check(segmentPage.includes('atlas-segment-services__content') && segmentPage.includes('atlas-segment-services__cta') && /\$\{getIcon\([^)]*\)\}<\/a>|>Falar com a equipe<\/a>/.test(segmentPage) && segmentPage.includes('>Falar com a equipe'), "Operação: CTA posterior à grade de serviços ausente");
 check(segmentPage.includes('variant: "services"') && atlasStyles.includes('.atlas-content-card-grid--services{grid-template-columns:1fr') && atlasStyles.includes('.atlas-segment-services__cta{justify-self:center}'), "Operação: cards centralizados em coluna única ausentes");
@@ -75,7 +75,9 @@ for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/i
   check(await exists(file), `asset/build: ${file} ausente`);
 }
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
-  check(await exists(`public/img/ulysses/atlas/services/${asset}.webp`), `asset: imagem de solução ${asset} ausente`);
+  // Confere o arquivo que services.ts realmente referencia (pasta services/ ou services-AAAA/).
+  const referenced = servicesSource.match(new RegExp(`/img/ulysses/atlas/services(?:-\\d{4})?/${asset}\\.webp`))?.[0];
+  check(Boolean(referenced) && await exists(`public${referenced}`), `asset: imagem de solução ${asset} ausente`);
 }
 for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
   check(await exists(`dist/frota/${slug}/index.html`), `build: página da embarcação ${slug} ausente`);
