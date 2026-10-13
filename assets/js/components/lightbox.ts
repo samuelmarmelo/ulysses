@@ -67,8 +67,14 @@ export function initLightbox(scope: ParentNode = document): void {
   dialog.querySelector(".lightbox__fechar")?.addEventListener("click", () => dialog.close());
   dialog.querySelector(".lightbox__nav--anterior")?.addEventListener("click", () => show(index - 1));
   dialog.querySelector(".lightbox__nav--proxima")?.addEventListener("click", () => show(index + 1));
-  // Clique no fundo (fora da foto e dos botões) fecha.
-  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  // Clique no fundo (fora da foto, da legenda e dos botões) fecha; o clique que encerra um arrasto não conta.
+  let swiped = false;
+  dialog.addEventListener("click", (event) => {
+    if (swiped) { swiped = false; return; }
+    const target = event.target as Element | null;
+    if (target?.closest(".lightbox__img, .lightbox__legenda, .lightbox__botao, .lightbox__contador")) return;
+    dialog.close();
+  });
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1); }
     if (event.key === "ArrowRight") { event.preventDefault(); show(index + 1); }
@@ -86,6 +92,10 @@ export function initLightbox(scope: ParentNode = document): void {
     if (startX === null) return;
     const delta = event.clientX - startX;
     startX = null;
-    if (Math.abs(delta) > 50) show(delta < 0 ? index + 1 : index - 1);
+    if (Math.abs(delta) > 50) {
+      swiped = true;
+      setTimeout(() => { swiped = false; }, 0);
+      show(delta < 0 ? index + 1 : index - 1);
+    }
   });
 }
