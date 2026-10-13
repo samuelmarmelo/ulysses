@@ -316,6 +316,13 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-13 — Mosaico de fotos em movimento no Hero da ULOG
+- feat(ulog): fundo do Hero de `/ulog-apoio-terrestre/` virou um mosaico de 4 faixas de fotos reais (equipe, operações e base) deslizando em sentidos alternados, sob véu navy. Componente genérico `components/photo-marquee.ts` (`renderPhotoMarquee` + `initPhotoMarquees`), dados em `data/ulog-hero-mosaic.ts`, tipo `DecorativeTile` no contrato.
+- 24 miniaturas 400×300 (~12 KB cada, ~290 KB no total) em `public/img/ulysses/ulog/mosaico/`, geradas por `scripts/prepare-ulog-mosaic.py`.
+- Acessibilidade e desempenho: faixas `aria-hidden`, botão pausar/retomar (WCAG 2.2.2; no celular fica no topo, fora da barra fixa), animação parada fora da tela e com `prefers-reduced-motion`, `fetchpriority="low"` nas miniaturas.
+- **Regra:** a CSP do site (`default-src 'self' https:`) bloqueia atributo `style` inline. Componentes não usam `style=""`; variações vão para classes ou `:nth-child` no CSS.
+- Sem o mosaico, a regra antiga do `::before` (foto do escritório) volta a valer (Safe Widget).
+
 ### 2026-10-13 — Fotos reais da base e das operações na ULOG
 - docs(ulog): contrato de dados da página em `assets/js/contracts/ulog.contract.ts` (tipos `ResponsiveImage`, `UlogService`, `ProcessStep`, `GalleryPhoto`, `CaptionedImage` e validadores). Regras em `docs/contratos/ulog-pagina.md`. **Regra:** dado novo da ULOG entra primeiro no contrato; componente filtra a entrada com `validList(itens, isValidX)`.
 - perf(ulog): 26 fotos do acervo `Fotos ULOG - organizadas` convertidas para `public/img/ulysses/ulog/` em duas larguras (`<slug>.webp` até 1600 px e ≤ 195 KB; `<slug>-800.webp` ≤ 70 KB) por `scripts/prepare-ulog-photos.py`. Placas legíveis pixelizadas em duas fotos. `ulog-patio-prancha-embarcacao` e `ulog-boias-galpao-detalhe` ficam de reserva (fora da página).
