@@ -75,7 +75,9 @@ for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/i
   check(await exists(file), `asset/build: ${file} ausente`);
 }
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
-  check(await exists(`public/img/ulysses/atlas/services/${asset}.webp`), `asset: imagem de solução ${asset} ausente`);
+  // Confere o arquivo que services.ts realmente referencia (pasta services/ ou services-AAAA/).
+  const referenced = servicesSource.match(new RegExp(`/img/ulysses/atlas/services(?:-\\d{4})?/${asset}\\.webp`))?.[0];
+  check(Boolean(referenced) && await exists(`public${referenced}`), `asset: imagem de solução ${asset} ausente`);
 }
 for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
   check(await exists(`dist/frota/${slug}/index.html`), `build: página da embarcação ${slug} ausente`);
