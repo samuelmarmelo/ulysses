@@ -16,7 +16,6 @@ export interface PhotoMarqueeOptions {
 }
 
 const LABEL_PAUSE = "Pausar fotos em movimento";
-const LABEL_RESUME = "Retomar fotos em movimento";
 
 function renderTile(tile: DecorativeTile): string {
   return `<img src="${escapeHtml(tile.src)}" alt="" width="${tile.width}" height="${tile.height}" decoding="async" fetchpriority="low">`;
@@ -35,7 +34,7 @@ export function renderPhotoMarquee(rows: readonly (readonly DecorativeTile[])[] 
     })
     .join("");
   const extra = className ? ` ${escapeHtml(className)}` : "";
-  return `<div class="mosaico-movel${extra}" data-mosaico><div class="mosaico-movel__faixas" aria-hidden="true">${lines}</div><button type="button" class="mosaico-movel__pausa" aria-pressed="false" aria-label="${LABEL_PAUSE}">${getIcon("pause", 16)}</button></div>`;
+  return `<div class="mosaico-movel${extra}" data-mosaico><div class="mosaico-movel__faixas" aria-hidden="true">${lines}</div><button type="button" class="mosaico-movel__pausa" aria-pressed="false" aria-label="${LABEL_PAUSE}" title="${LABEL_PAUSE}">${getIcon("pause", 16)}</button></div>`;
 }
 
 export function initPhotoMarquees(): void {
@@ -46,7 +45,6 @@ export function initPhotoMarquees(): void {
     button?.addEventListener("click", () => {
       const paused = marquee.classList.toggle("is-paused");
       button.setAttribute("aria-pressed", String(paused));
-      button.setAttribute("aria-label", paused ? LABEL_RESUME : LABEL_PAUSE);
       button.innerHTML = getIcon(paused ? "play" : "pause", 16);
     });
     if (!("IntersectionObserver" in window)) return;
