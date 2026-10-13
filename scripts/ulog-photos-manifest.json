@@ -1,0 +1,132 @@
+{
+ "ulog-boias-sinalizacao-galpao": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 194
+ },
+ "ulog-caminhao-munck-bote-carroceria": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 131
+ },
+ "ulog-embarcacao-ulysses-carreta-base": {
+  "w": 1360,
+  "h": 1020,
+  "kb": 161
+ },
+ "ulog-prancha-embarcacao-motor-popa": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 192
+ },
+ "ulog-manutencao-ancora-oficina": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 195
+ },
+ "ulog-icamento-bote-entre-caminhoes": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 148
+ },
+ "ulog-caminhao-munck-bote-aerea": {
+  "w": 1360,
+  "h": 1020,
+  "kb": 193
+ },
+ "ulog-icamento-bote-cais": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 195
+ },
+ "ulog-colaborador-uniformizado-galpao": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 88
+ },
+ "ulog-colaborador-epi-oficina": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 91
+ },
+ "ulog-equipe-boia-sinalizacao": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 101
+ },
+ "ulog-colaborador-boia-vermelha": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 119
+ },
+ "ulog-operacao-munck-cais-aerea": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 185
+ },
+ "ulog-munck-cais-aerea-guanabara": {
+  "w": 1360,
+  "h": 1020,
+  "kb": 196
+ },
+ "ulog-caminhao-munck-bote-icado": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 153
+ },
+ "ulog-icamento-bote-equipe-caminhoes": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 190
+ },
+ "ulog-base-vista-aerea-superior": {
+  "w": 1360,
+  "h": 1020,
+  "kb": 143
+ },
+ "ulog-base-patio-galpoes-aerea": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 186
+ },
+ "ulog-patio-prancha-embarcacao": {
+  "w": 1360,
+  "h": 1020,
+  "kb": 183
+ },
+ "ulog-picape-bote-patio": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 188
+ },
+ "ulog-detalhe-ancora-luvas": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 124
+ },
+ "ulog-area-convivencia-base": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 177
+ },
+ "ulog-escritorio-estacoes-trabalho": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 65
+ },
+ "ulog-sala-reuniao-grupo-ubm": {
+  "w": 1600,
+  "h": 1200,
+  "kb": 64
+ },
+ "ulog-motor-popa-base": {
+  "w": 1020,
+  "h": 1360,
+  "kb": 167
+ },
+ "ulog-boias-galpao-detalhe": {
+  "w": 1200,
+  "h": 1600,
+  "kb": 188
+ }
+}

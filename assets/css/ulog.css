@@ -37,3 +37,33 @@
 /* ULOG – galeria da operação terrestre usa o mosaico global .atlas-media-mosaic de atlas.css. */
 .atlas-ulog-gallery{display:grid;gap:clamp(2rem,4vw,3.5rem);padding:clamp(4.5rem,9vw,8.5rem) 7vw;background:#fff}.atlas-ulog-gallery .atlas-ulog-section-heading{max-width:760px}
 @media (max-width:760px){.atlas-ulog-gallery{padding-inline:6vw}}
+/* ════════════════════════════════════════════════════════════
+   ULOG – FOTOS REAIS DA BASE (2026-10-13)
+   Serviços com foto, "Da base ao cais", "Equipe em campo" e galeria.
+   Componentes genéricos (.etapas, .galeria, .lightbox) ficam em galeria.css.
+   ════════════════════════════════════════════════════════════ */
+.atlas-ulog-service-card--foto{min-height:0;padding:0}
+.atlas-ulog-service-card__media{margin:0;overflow:hidden;aspect-ratio:16 / 10;background:#0a2945}
+.atlas-ulog-service-card__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.atlas-ulog-service-card--foto:hover .atlas-ulog-service-card__media img{transform:scale(1.03)}
+.atlas-ulog-service-card__body{display:flex;flex:1;flex-direction:column;padding:1.4rem 1.5rem 1.6rem}
+.atlas-ulog-service-card--foto h3{margin:.65rem 0 .6rem}
+.atlas-ulog-service-card--foto p{text-wrap:pretty}
+.atlas-ulog-process{display:grid;gap:clamp(2.5rem,5vw,4rem);padding:clamp(4.5rem,9vw,8.5rem) 7vw;color:#fff;background:#061d34}
+.atlas-ulog-process__heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 7vw;align-items:end;max-width:1440px;width:100%;margin:0 auto}
+.atlas-ulog-process__heading .atlas-ulog-kicker{grid-column:1 / -1;margin-bottom:0}
+.atlas-ulog-process__heading h2{max-width:16ch;margin:0;color:#fff;letter-spacing:-.045em;text-wrap:balance}
+.atlas-ulog-process__heading>p:last-child{max-width:46ch;margin:0;color:#d3dcef;line-height:1.65;text-wrap:pretty}
+.atlas-ulog-process .etapas{--etapas-texto:#fff;--etapas-suave:#c9d4e6;--etapas-linha:rgba(255,255,255,.22);--etapas-destaque:#8accde}
+.atlas-ulog-team{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,7vw,7rem);align-items:center;padding:clamp(4.5rem,9vw,8.5rem) 7vw;background:#fff}
+.atlas-ulog-team__copy{max-width:460px}.atlas-ulog-team__copy h2{max-width:14ch;margin:0;color:#0a2945;letter-spacing:-.045em;text-wrap:balance}.atlas-ulog-team__copy>p:last-child{margin:1.35rem 0 0;color:#4a5163;line-height:1.7;text-wrap:pretty}
+.atlas-ulog-team__grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.25rem);align-items:start}
+.atlas-ulog-team__foto{margin:0}.atlas-ulog-team__foto:nth-child(even){margin-top:clamp(2rem,5vw,4rem)}
+.atlas-ulog-team__foto img{display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;border-radius:0 1.5rem 0 1.5rem;background:#0a2945}
+.atlas-ulog-team__foto figcaption{margin-top:.7rem;color:#4a5163;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.atlas-ulog-photos{display:grid;gap:clamp(2rem,4vw,3rem);padding:clamp(4.5rem,9vw,8.5rem) 7vw;background:#f3f6fc}
+.atlas-ulog-photos .atlas-ulog-section-heading{max-width:1440px;width:100%;margin:0 auto}.atlas-ulog-photos .atlas-ulog-section-heading h2{max-width:20ch}
+@media (max-width:1100px){.atlas-ulog-team{grid-template-columns:1fr}.atlas-ulog-team__copy{max-width:640px}}
+@media (max-width:900px){.atlas-ulog-process,.atlas-ulog-team,.atlas-ulog-photos{padding-inline:6vw}.atlas-ulog-process__heading{grid-template-columns:1fr}}
+@media (max-width:600px){.atlas-ulog-team__grade{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-ulog-team__foto:nth-child(even){margin-top:1.75rem}}
+@media (prefers-reduced-motion:reduce){.atlas-ulog-service-card__media img{transition:none}.atlas-ulog-service-card--foto:hover .atlas-ulog-service-card__media img{transform:none}}

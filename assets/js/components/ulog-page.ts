@@ -6,9 +6,18 @@ import { renderMediaMosaic } from "./media-mosaic";
 import { renderSiteFooter } from "./site-footer";
 import { renderSiteHeader } from "./site-header";
 import { getIcon } from "../utils/icons";
+import { isValidCaptionedImage, isValidService, validList } from "../contracts/ulog.contract";
+import { ULOG_SERVICES } from "../data/ulog-services";
+import { ULOG_PROCESS } from "../data/ulog-process";
+import { ULOG_TEAM } from "../data/ulog-team";
+import { ULOG_PHOTOS, ULOG_PHOTO_CATEGORIES } from "../data/ulog-photos";
+import { renderResponsiveImage } from "./responsive-image";
+import { renderProcessSteps } from "./process-steps";
+import { renderPhotoGallery } from "./photo-gallery";
 
 const ULOG_ADDRESS = CONTACT_CONFIG.locationLabel;
 
+/** @deprecated Substituído por ULOG_SERVICES (data/ulog-services.ts), com foto. Mantido como fallback textual. */
 const services = [
   {
     title: "Armazenamento de equipamentos",
@@ -37,12 +46,51 @@ function renderGallerySection(): string {
   return `<section class="atlas-ulog-gallery" aria-labelledby="ulog-gallery-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">Operação em terra</p><h2 id="ulog-gallery-title">Mobilização que começa na base.</h2><p>Transporte, içamento e preparação de embarcações conduzidos pela equipe em terra.</p></div>${mosaic}</section>`;
 }
 
+/** Cards de serviço com foto (contrato UlogService). Sem dados válidos, cai para a versão só texto. */
 function renderServiceCards(): string {
+  const withPhotos = validList(ULOG_SERVICES, isValidService);
+  if (withPhotos.length) {
+    return withPhotos
+      .map(
+        (service, index) => `<article class="atlas-ulog-service-card atlas-ulog-service-card--foto"><figure class="atlas-ulog-service-card__media">${renderResponsiveImage(service.image, { sizes: "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 30vw" })}</figure><div class="atlas-ulog-service-card__body"><span class="atlas-ulog-service-card__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p></div></article>`,
+      )
+      .join("");
+  }
   return services
     .map(
       (service, index) => `<article class="atlas-ulog-service-card"><span class="atlas-ulog-service-card__index" aria-hidden="true">0${index + 1}</span><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p></article>`,
     )
     .join("");
+}
+
+/* ══════════════════════════════════════════════════════════
+   DA BASE AO CAIS — etapas da mobilização (Safe Widget)
+════════════════════════════════════════════════════════════ */
+function renderProcessSection(): string {
+  const steps = renderProcessSteps(ULOG_PROCESS, "Etapas da mobilização em terra");
+  if (!steps) return "";
+  return `<section class="atlas-ulog-process" id="da-base-ao-cais" aria-labelledby="ulog-process-title"><div class="atlas-ulog-process__heading"><p class="atlas-ulog-kicker">Operação em terra</p><h2 id="ulog-process-title">Do pátio ao cais, cada etapa acompanhada.</h2><p>Registros reais da ULOG mostram como a embarcação sai da base e chega ao ponto de operação.</p></div>${steps}</section>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   EQUIPE EM CAMPO (Safe Widget)
+════════════════════════════════════════════════════════════ */
+function renderTeamSection(): string {
+  const photos = validList(ULOG_TEAM, isValidCaptionedImage);
+  if (!photos.length) return "";
+  const figures = photos
+    .map((photo) => `<figure class="atlas-ulog-team__foto">${renderResponsiveImage(photo, { sizes: "(max-width: 600px) 50vw, 22vw" })}<figcaption>${escapeHtml(photo.caption)}</figcaption></figure>`)
+    .join("");
+  return `<section class="atlas-ulog-team" aria-labelledby="ulog-team-title"><div class="atlas-ulog-team__copy"><p class="atlas-ulog-kicker">Equipe em campo</p><h2 id="ulog-team-title">Gente preparada, do galpão ao mar.</h2><p>Na oficina, no pátio e nas operações com boias de sinalização, a equipe trabalha uniformizada e com equipamentos de proteção individual.</p></div><div class="atlas-ulog-team__grade">${figures}</div></section>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   A BASE POR DENTRO — galeria filtrável com lightbox (Safe Widget)
+════════════════════════════════════════════════════════════ */
+function renderPhotosSection(): string {
+  const gallery = renderPhotoGallery({ id: "galeria-ulog", label: "Fotos da base e das operações da ULOG", items: ULOG_PHOTOS, categories: ULOG_PHOTO_CATEGORIES });
+  if (!gallery) return "";
+  return `<section class="atlas-ulog-photos" id="galeria" aria-labelledby="ulog-photos-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">A base por dentro</p><h2 id="ulog-photos-title">Estrutura e operação, como elas são.</h2><p>Pátio, galpões, escritório e operações externas registrados pela equipe. Toque em uma foto para ampliar.</p></div>${gallery}</section>`;
 }
 
 function renderFleetCards(): string {
@@ -60,5 +108,5 @@ export function renderUlogPage(): string {
   const phoneDisplay = escapeHtml(CONTACT_CONFIG.phoneDisplay);
   const email = escapeHtml(CONTACT_CONFIG.email);
 
-  return `${renderSiteHeader("ulog")}<main id="conteudo" class="atlas-ulog-page"><section class="atlas-ulog-hero" aria-labelledby="ulog-title"><div class="atlas-ulog-hero__content"><a href="/" class="atlas-back">← Voltar ao início</a><p class="atlas-ulog-kicker">Base operacional Ulysses</p><h1 id="ulog-title">Apoio terrestre para operações marítimas.</h1><p class="atlas-ulog-hero__lede">A ULOG organiza o que acontece em terra para que a mobilização e a preparação das operações marítimas tenham uma base operacional dedicada.</p><div class="atlas-ulog-actions"><a class="atlas-button" href="#servicos">Conhecer o apoio${getIcon("arrow-right", 16, "u-btn-icone")}</a><a class="atlas-ulog-text-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">Ver localização <span aria-hidden="true">↗</span></a></div></div><div class="atlas-ulog-hero__visual"><img class="atlas-ulog-hero__vehicles" src="/img/ulysses/atlas/ulog-veiculos-duo-3d.webp" alt="Picapes Mitsubishi Triton e Fiat Strada da ULOG, apoio terrestre da Ulysses Apoio Marítimo" loading="eager" decoding="async" width="2000" height="821"></div><div class="atlas-ulog-hero__address"><span>Onde estamos</span><strong>${address}</strong></div></section><section class="atlas-ulog-intro" aria-labelledby="ulog-base-title"><div><p class="atlas-ulog-kicker">Estrutura em Itaipu</p><h2 id="ulog-base-title">Uma base para mobilizar, preparar e apoiar.</h2></div><div class="atlas-ulog-intro__copy"><p>A ULOG é a base operacional da Ulysses na ${address}. É onde a estrutura terrestre se conecta ao planejamento e à preparação das operações marítimas.</p><p>Seu apoio reúne armazenamento de equipamentos, transporte terrestre, apoio terrestre e suporte logístico, sem separar a operação em terra do trabalho realizado no mar.</p></div>${renderFleetCards()}</section><section class="atlas-ulog-services" id="servicos" aria-labelledby="ulog-services-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">Apoio à mobilização</p><h2 id="ulog-services-title">O suporte que começa em terra.</h2><p>Uma frente de apoio logístico para preparar os recursos necessários às operações marítimas.</p></div><div class="atlas-ulog-service-grid">${renderServiceCards()}</div></section>${ULOG_GALLERY_ENABLED ? renderGallerySection() : ""}<section class="atlas-ulog-editorial" aria-labelledby="ulog-editorial-title"><div class="atlas-ulog-editorial__media"><img src="/img/ulysses/atlas/ulog-escritorio-ulysses.webp" alt="Escritório do Grupo UBM com as marcas Ulysses e ULOG na parede azul" loading="lazy" decoding="async" width="2000" height="1500"><span>Escritório Ulysses e ULOG</span></div><div class="atlas-ulog-editorial__copy"><p class="atlas-ulog-kicker">Da base ao mar</p><h2 id="ulog-editorial-title">Logística integrada à preparação da operação.</h2><p>A ULOG apoia a mobilização e a preparação das operações marítimas a partir de Itaipu, Niterói, conectando a estrutura terrestre à frota Ulysses reunida.</p><a class="atlas-ulog-text-link atlas-ulog-text-link--dark" href="#contato">Falar com a equipe <span aria-hidden="true">→</span></a></div></section><section class="atlas-ulog-contact" id="contato" aria-labelledby="ulog-contact-title"><div><p class="atlas-ulog-kicker">Converse com a Ulysses</p><h2 id="ulog-contact-title">Planeje o próximo movimento da sua operação.</h2><p>Para entender como o apoio terrestre e logístico pode participar da sua mobilização, fale com a equipe.</p></div><div class="atlas-ulog-contact__links"><a href="${phoneHref}" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>${phoneDisplay} ↗</strong></a><a href="mailto:${email}"><span>E-mail</span><strong>${email}</strong></a><a href="${mapHref}" target="_blank" rel="noopener noreferrer"><span>Base operacional</span><strong>${address} ↗</strong></a></div></section></main>${renderSiteFooter()}`;
+  return `${renderSiteHeader("ulog")}<main id="conteudo" class="atlas-ulog-page"><section class="atlas-ulog-hero" aria-labelledby="ulog-title"><div class="atlas-ulog-hero__content"><a href="/" class="atlas-back">← Voltar ao início</a><p class="atlas-ulog-kicker">Base operacional Ulysses</p><h1 id="ulog-title">Apoio terrestre para operações marítimas.</h1><p class="atlas-ulog-hero__lede">A ULOG organiza o que acontece em terra para que a mobilização e a preparação das operações marítimas tenham uma base operacional dedicada.</p><div class="atlas-ulog-actions"><a class="atlas-button" href="#servicos">Conhecer o apoio${getIcon("arrow-right", 16, "u-btn-icone")}</a><a class="atlas-ulog-text-link" href="${mapHref}" target="_blank" rel="noopener noreferrer">Ver localização <span aria-hidden="true">↗</span></a></div></div><div class="atlas-ulog-hero__visual"><img class="atlas-ulog-hero__vehicles" src="/img/ulysses/atlas/ulog-veiculos-duo-3d.webp" alt="Picapes Mitsubishi Triton e Fiat Strada da ULOG, apoio terrestre da Ulysses Apoio Marítimo" loading="eager" decoding="async" width="2000" height="821"></div><div class="atlas-ulog-hero__address"><span>Onde estamos</span><strong>${address}</strong></div></section><section class="atlas-ulog-intro" aria-labelledby="ulog-base-title"><div><p class="atlas-ulog-kicker">Estrutura em Itaipu</p><h2 id="ulog-base-title">Uma base para mobilizar, preparar e apoiar.</h2></div><div class="atlas-ulog-intro__copy"><p>A ULOG é a base operacional da Ulysses na ${address}. É onde a estrutura terrestre se conecta ao planejamento e à preparação das operações marítimas.</p><p>Seu apoio reúne armazenamento de equipamentos, transporte terrestre, apoio terrestre e suporte logístico, sem separar a operação em terra do trabalho realizado no mar.</p></div>${renderFleetCards()}</section><section class="atlas-ulog-services" id="servicos" aria-labelledby="ulog-services-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">Apoio à mobilização</p><h2 id="ulog-services-title">O suporte que começa em terra.</h2><p>Uma frente de apoio logístico para preparar os recursos necessários às operações marítimas.</p></div><div class="atlas-ulog-service-grid">${renderServiceCards()}</div></section>${renderProcessSection()}${renderTeamSection()}${renderPhotosSection()}${ULOG_GALLERY_ENABLED ? renderGallerySection() : ""}<section class="atlas-ulog-editorial" aria-labelledby="ulog-editorial-title"><div class="atlas-ulog-editorial__media"><img src="/img/ulysses/atlas/ulog-escritorio-ulysses.webp" alt="Escritório do Grupo UBM com as marcas Ulysses e ULOG na parede azul" loading="lazy" decoding="async" width="2000" height="1500"><span>Escritório Ulysses e ULOG</span></div><div class="atlas-ulog-editorial__copy"><p class="atlas-ulog-kicker">Da base ao mar</p><h2 id="ulog-editorial-title">Logística integrada à preparação da operação.</h2><p>A ULOG apoia a mobilização e a preparação das operações marítimas a partir de Itaipu, Niterói, conectando a estrutura terrestre à frota Ulysses reunida.</p><a class="atlas-ulog-text-link atlas-ulog-text-link--dark" href="#contato">Falar com a equipe <span aria-hidden="true">→</span></a></div></section><section class="atlas-ulog-contact" id="contato" aria-labelledby="ulog-contact-title"><div><p class="atlas-ulog-kicker">Converse com a Ulysses</p><h2 id="ulog-contact-title">Planeje o próximo movimento da sua operação.</h2><p>Para entender como o apoio terrestre e logístico pode participar da sua mobilização, fale com a equipe.</p></div><div class="atlas-ulog-contact__links"><a href="${phoneHref}" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>${phoneDisplay} ↗</strong></a><a href="mailto:${email}"><span>E-mail</span><strong>${email}</strong></a><a href="${mapHref}" target="_blank" rel="noopener noreferrer"><span>Base operacional</span><strong>${address} ↗</strong></a></div></section></main>${renderSiteFooter()}`;
 }

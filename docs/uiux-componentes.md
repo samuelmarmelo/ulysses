@@ -65,3 +65,14 @@ O cliente achou a primeira versão infantilizada: dois menus sobrepostos, círcu
 - `pnpm run check`: typecheck, build, `validate:ulysses` PASS e `validate:seo` PASS.
 - Capturas de página inteira em 1440 e 390 px de Home, Operação, Turismo, Sobre, Frota, embarcação e ULOG.
 - `scrollWidth == clientWidth` em todas as 7 páginas nas duas larguras. A faixa em movimento passa da tela, mas é recortada pelo próprio contêiner.
+
+## Componentes de mídia (2026-10-13)
+
+| Componente | Arquivo | Uso |
+|---|---|---|
+| Imagem responsiva | `assets/js/components/responsive-image.ts` | `renderResponsiveImage(img, { sizes })`: `srcset` 800w + original, `width`/`height`, lazy por padrão |
+| Etapas de processo | `assets/js/components/process-steps.ts` | `renderProcessSteps(etapas, rótulo)`: lista ordenada com foto, número, título e texto |
+| Galeria filtrável | `assets/js/components/photo-gallery.ts` | `renderPhotoGallery({ id, label, items, categories })` + `initPhotoGallery()` |
+| Lightbox | `assets/js/components/lightbox.ts` | `initLightbox()`: abre links `a[data-lightbox="grupo"]` num `<dialog>` |
+
+Todos validam a entrada pelo contrato (`assets/js/contracts/ulog.contract.ts`) e devolvem `""` sem dados válidos. CSS em `assets/css/galeria.css`, com cores por custom properties (`--etapas-*`, `--galeria-*`) para adaptar a fundos claros ou escuros. Filtros são abas retangulares com sublinhado, sem pílulas; botões do lightbox têm raio de 6 px.
