@@ -83,7 +83,7 @@ function renderTeamSection(): string {
   const figures = photos
     .map((photo) => `<figure class="atlas-ulog-team__foto">${renderResponsiveImage(photo, { sizes: "(max-width: 600px) 50vw, 22vw" })}<figcaption>${escapeHtml(photo.caption)}</figcaption></figure>`)
     .join("");
-  return `<section class="atlas-ulog-team" aria-labelledby="ulog-team-title"><div class="atlas-ulog-team__copy"><p class="atlas-ulog-kicker">Equipe em campo</p><h2 id="ulog-team-title">Gente preparada, do galpão ao mar.</h2><p>Na oficina, no pátio e nas operações com boias de sinalização, a equipe trabalha uniformizada e com equipamentos de proteção individual.</p></div><div class="atlas-ulog-team__grade">${figures}</div></section>`;
+  return `<section class="atlas-ulog-team" aria-labelledby="ulog-team-title"><div class="atlas-ulog-team__copy"><p class="atlas-ulog-kicker">Equipe em campo</p><h2 id="ulog-team-title">Gente preparada, do galpão ao mar.</h2><p>Nas operações de sinalização náutica, a equipe trabalha uniformizada, com colete salva-vidas e equipamentos de proteção individual.</p></div><div class="atlas-ulog-team__grade">${figures}</div></section>`;
 }
 
 /* ══════════════════════════════════════════════════════════

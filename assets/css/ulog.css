@@ -57,7 +57,7 @@
 .atlas-ulog-process .etapas{--etapas-texto:#fff;--etapas-suave:#c9d4e6;--etapas-linha:rgba(255,255,255,.22);--etapas-destaque:#8accde}
 .atlas-ulog-team{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,7vw,7rem);align-items:center;padding:clamp(4.5rem,9vw,8.5rem) 7vw;background:#fff}
 .atlas-ulog-team__copy{max-width:460px}.atlas-ulog-team__copy h2{max-width:14ch;margin:0;color:#0a2945;letter-spacing:-.045em;text-wrap:balance}.atlas-ulog-team__copy>p:last-child{margin:1.35rem 0 0;color:#4a5163;line-height:1.7;text-wrap:pretty}
-.atlas-ulog-team__grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.25rem);align-items:start}
+.atlas-ulog-team__grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-self:end;width:100%;max-width:620px;gap:clamp(.75rem,1.5vw,1.25rem);align-items:start}
 .atlas-ulog-team__foto{margin:0}.atlas-ulog-team__foto:nth-child(even){margin-top:clamp(2rem,5vw,4rem)}
 .atlas-ulog-team__foto img{display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;border-radius:0 1.5rem 0 1.5rem;background:#0a2945}
 .atlas-ulog-team__foto figcaption{margin-top:.7rem;color:#4a5163;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}

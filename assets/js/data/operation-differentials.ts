@@ -21,8 +21,8 @@ export const operationDifferentials: ContentCard[] = [
   {
     slug: "estrutura-terrestre",
     name: "Estrutura terrestre",
-    image: "/img/ulysses/ulog/ulog-base-patio-galpoes-aerea.webp",
-    alt: "Vista aérea do pátio e dos galpões da base terrestre ULOG em Itaipu, Niterói",
+    image: "/img/ulysses/atlas/operation-differentials/estrutura-terrestre.webp",
+    alt: "Equipe reunida em embarcação Ulysses",
     eyebrow: "Diferencial 03",
     description: "Base de apoio para organização, equipamentos e equipes.",
   },

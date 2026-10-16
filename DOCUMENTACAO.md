@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-16 — Fotos retiradas da ULOG a pedido do cliente
+- content(ulog): saem da galeria "A base por dentro" as fotos "A base vista de cima", "Pátio e galpões" e "Manutenção de âncora"; saem de "Equipe em campo" as fotos posadas "Galpão de embarcações" e "Oficina da base". As mesmas cenas saíram do mosaico do Hero e o diferencial "Estrutura terrestre" de Operação voltou à foto original (`atlas/operation-differentials/estrutura-terrestre.webp`, usada até 13/10). Soft delete: linhas comentadas com `ARQUIVADO 2026-10-16` em `data/ulog-photos.ts` e `data/ulog-team.ts`; arquivos WebP mantidos.
+- fix(mosaico): faixas com poucas fotos repetem fotos em ciclo até 8 itens por metade do trilho (`photo-marquee.ts`), para o loop cobrir telas de 1920 px sem vão.
+- "Equipe em campo" agora tem 2 fotos alinhadas à direita; texto ajustado para o que as fotos mostram (sinalização náutica).
+
 ### 2026-10-13 — Fotos reais 2025/2026 na frota e nos serviços (fase 1)
 - content(frota): Caveirão II, Rinter II e Ulysses IV ganharam fotos reais do acervo do cliente (`public/img/ulysses/atlas/frota-2026/`, 1200×653). Origem: `G:\Meu Drive\2025\Ulysses\Embarcações`, `Mídias\4-outubro` e `G:\Meu Drive\2026\ULYSSES\mídias\3- Agosto`. Os WebP antigos ficam na pasta (soft delete).
 - content(operacao): cards de Transporte, Mergulho e Sinalização com fotos reais de 2025/2026 (`atlas/services-2026/`, 1200×718) e `alt` descritivo (antes vazio). Diferencial "Estrutura terrestre" passou a usar a vista aérea da base ULOG.
