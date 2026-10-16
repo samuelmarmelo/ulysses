@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-16 — SD Ceará passa a se chamar Caveirão III
+- content(frota): embarcação renomeada a pedido do cliente. Slug `sd-ceara` → `caveirao-iii` em `data/fleet.ts`, `data/landing-content.ts`, `vite.config.ts`, `scripts/generate-mpa-seo.mjs`, `verify-seo.mjs`, `verify-ulysses.mjs` e sitemap. Nova página `/frota/caveirao-iii`.
+- Redirecionamento 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` em `vercel.json` (preserva links e indexação).
+- Soft delete: `frota/sd-ceara/index.html` fica no repositório, fora do build. A foto continua em `img/ulysses/atlas/sd-ceara.webp` (só o nome do arquivo é antigo). Especificações sem alteração.
+
 ### 2026-10-16 — Fotos retiradas da ULOG a pedido do cliente
 - content(ulog): saem da galeria "A base por dentro" as fotos "A base vista de cima", "Pátio e galpões" e "Manutenção de âncora"; saem de "Equipe em campo" as fotos posadas "Galpão de embarcações" e "Oficina da base". As mesmas cenas saíram do mosaico do Hero e o diferencial "Estrutura terrestre" de Operação voltou à foto original (`atlas/operation-differentials/estrutura-terrestre.webp`, usada até 13/10). Soft delete: linhas comentadas com `ARQUIVADO 2026-10-16` em `data/ulog-photos.ts` e `data/ulog-team.ts`; arquivos WebP mantidos.
 - fix(mosaico): faixas com poucas fotos repetem fotos em ciclo até 8 itens por metade do trilho (`photo-marquee.ts`), para o loop cobrir telas de 1920 px sem vão.
