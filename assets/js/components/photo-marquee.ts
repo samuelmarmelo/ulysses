@@ -26,7 +26,9 @@ export function renderPhotoMarquee(rows: readonly (readonly DecorativeTile[])[] 
   if (!valid.length) return "";
   const lines = valid
     .map((row, index) => {
-      const set = row.map(renderTile).join("");
+      // Cada metade do trilho precisa cobrir telas largas: faixas curtas repetem as fotos até 8 itens.
+      const filled = Array.from({ length: Math.ceil(8 / row.length) }, () => row).flat();
+      const set = filled.map(renderTile).join("");
       const direction = index % 2 ? "direita" : "esquerda";
       // Conjunto duplicado: a animação vai de 0 a -50% e emenda sem salto.
       // Velocidades por :nth-child no CSS (a CSP do site bloqueia style inline).
