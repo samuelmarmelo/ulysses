@@ -5,7 +5,7 @@ const root = process.cwd();
 const shells = [
   "index.html", "operacao/index.html", "turismo/index.html", "frota/index.html", "sobre/index.html",
   "politica-de-privacidade.html", "politica-de-cookies.html", "termos-de-uso.html", "mapa-do-site.html", "ulog-apoio-terrestre/index.html",
-  ...["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"].map((slug) => `frota/${slug}/index.html`),
+  ...["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "caveirao-iii", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"].map((slug) => `frota/${slug}/index.html`),
 ];
 const failures = [];
 for (const shell of shells) {

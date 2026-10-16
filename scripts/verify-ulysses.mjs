@@ -79,7 +79,7 @@ for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "b
   const referenced = servicesSource.match(new RegExp(`/img/ulysses/atlas/services(?:-\\d{4})?/${asset}\\.webp`))?.[0];
   check(Boolean(referenced) && await exists(`public${referenced}`), `asset: imagem de solução ${asset} ausente`);
 }
-for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "sd-ceara", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
+for (const slug of ["bote-caveirao", "dona-laura-viii", "oceanic-32", "rinter-ii", "caveirao-iii", "caveirao-ii", "ulysses-iii", "ulysses-iv", "ulysses-v"]) {
   check(await exists(`dist/frota/${slug}/index.html`), `build: página da embarcação ${slug} ausente`);
   check(viteConfig.includes(`frota/${slug}/index.html`), `build: entrada Vite da embarcação ${slug} ausente`);
 }
