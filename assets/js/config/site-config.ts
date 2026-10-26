@@ -33,8 +33,9 @@ export const CONTACT_CONFIG = {
   baseName: "Jurujuba Iate Clube",
   baseCity: "Jurujuba, Niterói –\u2060\u00A0RJ",
   footerLocationLabel: "Jurujuba Iate Clube – Jurujuba, Niterói –\u2060\u00A0RJ",
-  footerMapHref: "https://www.google.com/maps/search/?api=1&query=Jurujuba+Iate+Clube%2C+Niter%C3%B3i+-+RJ",
-  footerMapEmbed: "https://www.google.com/maps?q=Jurujuba%20Iate%20Clube%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
+  // Link do Google Maps enviado pelo cliente em 2026-10-26; o embed usa as coordenadas do mesmo lugar.
+  footerMapHref: "https://maps.app.goo.gl/qi9Bcfegoto1Hb386",
+  footerMapEmbed: "https://www.google.com/maps?q=Jurujuba%20Iate%20Clube%40-22.9291922%2C-43.1151724&ll=-22.9291922%2C-43.1151724&z=16&output=embed",
   instagramUrl: "https://www.instagram.com/ulyssesapoio/",
   instagramHandle: "@ulyssesapoio",
 } as const;

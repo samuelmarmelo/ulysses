@@ -316,6 +316,9 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Mapa do Jurujuba Iate Clube
+- fix(mapa): "Abrir no Google Maps" do rodapé e "Base de operações" do painel de contato usam o link enviado pelo cliente (`maps.app.goo.gl/qi9Bcfegoto1Hb386`). O mapa incorporado do rodapé centraliza nas coordenadas do clube (-22.9291922, -43.1151724).
+
 ### 2026-10-26 — Rancho na ULOG e em Operação
 - content(ulog): card "Suporte logístico" passa a citar a entrega de rancho (alimentação) da terra aos navios, com veículos em terra e embarcações de apoio (informação do cliente: rancho = comida levada da terra aos navios maiores). Texto antigo comentado com `ARQUIVADO 2026-10-26`.
 - content(operacao): a lista da seção ULOG ganhou o item "Entrega de rancho (alimentação) da terra aos navios, com veículos e embarcações de apoio".
