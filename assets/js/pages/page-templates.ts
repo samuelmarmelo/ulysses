@@ -21,7 +21,7 @@ interface LegalDocument {
 }
 
 const PRIVACY_CONTENT = String.raw`
-<p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede em Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24346-098, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
+<p>A <strong>Ulysses Apoio Marítimo</strong> ("<em>nós</em>", "<em>nossa</em>" ou "<em>empresa</em>"), com sede em Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24320-330, é responsável pelo tratamento dos seus dados pessoais de acordo com esta Política de Privacidade e com a Lei Geral de Proteção de Dados Pessoais (LGPD – Lei n.º 13.709/2018).</p>
 
 <p>Ao utilizar nosso site ou serviços, você concorda com os termos desta política. Caso não concorde, pedimos que não utilize nossos serviços.</p>
 <h2>1. Quais dados coletamos</h2>
@@ -108,7 +108,7 @@ const PRIVACY_CONTENT = String.raw`
 <ul>
   <li><strong>E-mail:</strong> <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a></li>
   <li><strong>WhatsApp:</strong> <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></li>
-  <li><strong>Endereço:</strong> Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24346-098</li>
+  <li><strong>Endereço:</strong> Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24320-330</li>
 </ul>
 <p>Você também pode apresentar reclamação perante a <strong>Autoridade Nacional de Proteção de Dados (ANPD)</strong>: <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">www.gov.br/anpd</a>.</p>
 `;
@@ -193,7 +193,7 @@ const COOKIES_CONTENT = String.raw`
 const TERMS_CONTENT = String.raw`
 <p>Bem-vindo ao site da <strong>Ulysses Apoio Marítimo</strong>. Ao acessar ou utilizar nosso site e serviços, você declara ter lido, compreendido e concordado com os presentes Termos de Uso. Caso não concorde com algum destes termos, pedimos que não utilize nossos serviços.</p>
 <h2>1. Identificação da empresa</h2>
-<p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede em Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24346-098.</p>
+<p><strong>Ulysses Apoio Marítimo</strong>, pessoa jurídica de direito privado, com sede em Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –&#8288;&nbsp;RJ, CEP&nbsp;24320-330.</p>
 <p>Contato: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a> | <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></p>
 
 <h2>2. Objeto</h2>

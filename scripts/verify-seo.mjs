@@ -15,8 +15,8 @@ for (const shell of shells) {
     if (!html.includes(marker)) failures.push(`${shell}: ${marker} ausente`);
   }
   if (!html.includes('Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu')) failures.push(`${shell}: endereço da sede (Itaipu) ausente no SEO`);
-  if (!html.includes('24346-098')) failures.push(`${shell}: CEP 24346-098 ausente no SEO`);
-  if (html.includes('Tv. José Mauricio') || html.includes('24370-195') || html.includes('Rua Dep. Jorge Cury') || html.includes('Rua Lauro Sodré') || html.includes('24370-000') || html.includes('-22.9377') || html.includes('-43.1269')) failures.push(`${shell}: endereço/coordenadas antigas ainda presentes`);
+  if (!html.includes('24320-330')) failures.push(`${shell}: CEP 24320-330 ausente no SEO`);
+  if (html.includes('24346-098') || html.includes('Tv. José Mauricio') || html.includes('24370-195') || html.includes('Rua Dep. Jorge Cury') || html.includes('Rua Lauro Sodré') || html.includes('24370-000') || html.includes('-22.9377') || html.includes('-43.1269')) failures.push(`${shell}: endereço/coordenadas antigas ainda presentes`);
 }
 if (!fs.existsSync(path.join(root, "public/sitemap.xml"))) failures.push("public/sitemap.xml ausente");
 if (!fs.existsSync(path.join(root, "public/robots.txt"))) failures.push("public/robots.txt ausente");

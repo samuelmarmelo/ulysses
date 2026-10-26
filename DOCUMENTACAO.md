@@ -316,6 +316,9 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — CEP da sede confirmado
+- fix(endereco): CEP da sede em Itaipu (Rua Deputado Jorge Cury, Lote 18, Quadra 36) passa a 24320-330, confirmado pelo cliente. Atualizado em `CONTACT_CONFIG`, documentos legais, JSON-LD dos 19 shells e `replace-legacy-placeholders.mjs`; `verify-seo.mjs` exige o CEP novo e bloqueia o antigo 24346-098.
+
 ### 2026-10-26 — Mapa do Jurujuba Iate Clube
 - fix(mapa): "Abrir no Google Maps" do rodapé e "Base de operações" do painel de contato usam o link enviado pelo cliente (`maps.app.goo.gl/qi9Bcfegoto1Hb386`). O mapa incorporado do rodapé centraliza nas coordenadas do clube (-22.9291922, -43.1151724).
 
