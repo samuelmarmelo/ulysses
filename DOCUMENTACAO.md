@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Capa de Turismo com a Oceanic 32
+- content(turismo): a Hero de `/turismo/` usa a foto da lancha Oceanic 32 (`revision/oceanic32-turismo.webp`, 1350×949), como pediu o cliente. `tourism/hero-baia.webp` fica na pasta (soft delete). `verify-ulysses.mjs` atualizado.
+- A foto tem 1350 px de largura: em telas de 1920 px ela é ampliada. Pedir ao cliente o original em alta resolução.
+- Pendente (fotos do cliente): enseada da Praia Vermelha (destino 01; a foto atual mostra embarcação errada), Urca (destino 03; o barco não tem mais o toldo na frente), enseada de Itaipu com a pedra (destino 06; a atual mostra o canal), Ulysses III reformado e duas fotos da equipe trabalhando com uniforme Ulysses para a seção História (dia do remo).
+
 ### 2026-10-26 — Diferenciais de Operação Marítima
 - content(operacao): card "Frota própria" usa a foto da frota reunida da Hero da home (`hero-fleet-v5.webp`), como pediu o cliente. `frota-propria.webp` fica na pasta (soft delete).
 - content(operacao): o card 03 deixou de ser "Estrutura terrestre" e passou a "Equipe multidisciplinar", com a descrição "Equipe especializada, com 20 anos de operações marítimas." (dado do cliente). Slug `equipe-multidisciplinar`; `verify-ulysses.mjs` atualizado.
