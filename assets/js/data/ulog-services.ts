@@ -23,7 +23,9 @@ export const ULOG_SERVICES: readonly UlogService[] = [
   {
     id: "suporte-logistico",
     title: "Suporte logístico",
-    description: "Organização logística para mobilização e preparação das operações marítimas da Ulysses.",
+    // ARQUIVADO 2026-10-26: description "Organização logística para mobilização e preparação das operações marítimas da Ulysses."
+    // 2026-10-26: rancho = alimentação levada da terra aos navios (informação do cliente).
+    description: "Organização logística das operações e entrega de rancho (alimentação) da terra aos navios, com veículos em terra e embarcações de apoio.",
     image: ulogPhoto("ulog-prancha-embarcacao-motor-popa", "Embarcação com motor de popa fixada em caminhão prancha durante a movimentação na base", 1600, 1200),
   },
 ];
