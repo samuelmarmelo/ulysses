@@ -6,6 +6,7 @@ const ULOG_SERVICES = [
   "Transporte terrestre de equipamentos e recursos",
   "Armazenamento e organização de equipamentos",
   "Preparação e mobilização para a operação marítima",
+  "Entrega de rancho (alimentação) da terra aos navios, com veículos e embarcações de apoio",
 ] as const;
 
 function escapeHtml(value: string): string {

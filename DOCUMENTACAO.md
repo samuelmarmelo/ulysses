@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Rancho na ULOG e em Operação
+- content(ulog): card "Suporte logístico" passa a citar a entrega de rancho (alimentação) da terra aos navios, com veículos em terra e embarcações de apoio (informação do cliente: rancho = comida levada da terra aos navios maiores). Texto antigo comentado com `ARQUIVADO 2026-10-26`.
+- content(operacao): a lista da seção ULOG ganhou o item "Entrega de rancho (alimentação) da terra aos navios, com veículos e embarcações de apoio".
+- Pendente: foto de entrega de rancho (com a Jenifer, no Atendimento) e foto das peças na caçamba da picape para o card "Suporte logístico".
+
 ### 2026-10-26 — Ajustes da revisão de código
 - fix(textos): só o que o cliente informou. Rodapé sem a frase "Daqui partem…"; poitas com "lançamento no local da operação"; seção ULOG de Operação cita "Itaipu, Niterói" em vez do endereço completo no meio da frase; "Estrutura terrestre integrada ao mar" fala da ULOG em Itaipu (base de operações = Iate Clube).
 - fix(legal): Política de Cookies com data de atualização 26/10/2026, como Privacidade e Termos.
