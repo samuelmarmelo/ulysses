@@ -22,15 +22,18 @@ export const CONTACT_CONFIG = {
   phoneDisplaySecondary: "+55 21 97015-3751",
   phoneHrefSecondary: "https://wa.me/5521970153751",
   email: "ulysses@ulyssesapoio.com.br",
-  locationLabel: "Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098",
-  locationTitle: "Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098",
-  mapHref: "https://www.google.com/maps/search/?api=1&query=Rua+Dep.+Jorge+Cury%2C+21+%E2%80%93+Itaipu%2C+Niter%C3%B3i+%E2%80%93+RJ+24346-098",
-  mapEmbed: "https://www.google.com/maps?q=Rua%20Dep.%20Jorge%20Cury%2C%2021%20%E2%80%93%20Itaipu%2C%20Niter%C3%B3i%20%E2%80%93%20RJ%2C%2024346-098&output=embed",
-  // Sede oficial (Jurujuba): rodapé, painel de contato, SEO e documentos legais.
-  // location*/map* acima = base ULOG em Itaipu (página ULOG e seção ULOG de Operação).
-  footerLocationLabel: "Tv. José Mauricio, 72 – Jurujuba, Niterói – RJ, CEP 24370-195",
-  footerMapHref: "https://maps.app.goo.gl/WzMQj3Ta9yysPTJ38",
-  footerMapEmbed: "https://www.google.com/maps?q=Tv.%20Jos%C3%A9%20Mauricio%2C%2072%20%E2%80%93%20Jurujuba%2C%20Niter%C3%B3i%20%E2%80%93%20RJ%2C%2024370-195&output=embed",
+  // Sede da empresa e base terrestre da ULOG (Itaipu): página ULOG, seção ULOG de Operação, SEO e documentos legais.
+  // Endereço confirmado pelo cliente em 2026-10-26 ("Base é diferente de Sede": sede em Itaipu).
+  locationLabel: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098",
+  locationTitle: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098",
+  mapHref: "https://www.google.com/maps/search/?api=1&query=Rua+Deputado+Jorge+Cury%2C+Lote+18%2C+Quadra+36+-+Itaipu%2C+Niter%C3%B3i+-+RJ",
+  mapEmbed: "https://www.google.com/maps?q=Rua%20Deputado%20Jorge%20Cury%2C%20Lote%2018%2C%20Quadra%2036%20-%20Itaipu%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
+  // Base de operações (Jurujuba Iate Clube): rodapé e painel de contato. Base ≠ sede.
+  baseName: "Jurujuba Iate Clube",
+  baseCity: "Jurujuba, Niterói – RJ",
+  footerLocationLabel: "Jurujuba Iate Clube – Jurujuba, Niterói – RJ",
+  footerMapHref: "https://www.google.com/maps/search/?api=1&query=Jurujuba+Iate+Clube%2C+Niter%C3%B3i+-+RJ",
+  footerMapEmbed: "https://www.google.com/maps?q=Jurujuba%20Iate%20Clube%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
   instagramUrl: "https://www.instagram.com/ulyssesapoio/",
   instagramHandle: "@ulyssesapoio",
 } as const;
