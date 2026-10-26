@@ -21,7 +21,7 @@ export const ULOG_PHOTOS: readonly Photo[] = [
   // ARQUIVADO 2026-10-16 a pedido do cliente: photo("ulog-base-patio-galpoes-aerea", "base", "Pátio e galpões", "Vista aérea do pátio da base com galpões cobertos e carretas de embarcação", 1600, 1200),
   photo("ulog-escritorio-estacoes-trabalho", "escritorio", "Estações de trabalho", "Escritório da base com estações de trabalho e parede azul com a marca do Grupo UBM", 1600, 1200),
   photo("ulog-operacao-munck-cais-aerea", "operacoes", "Munck em operação no cais", "Vista aérea de caminhão munck descarregando bote laranja no cais, com o píer e a baía ao fundo", 1600, 1200),
-  // ARQUIVADO 2026-10-26 a pedido do cliente (a Saveiro da foto não faz mais parte da frota): photo("ulog-picape-bote-patio", "base", "Picape e bote no pátio", "Picape branca com a marca Ulysses estacionada ao lado de um bote inflável no pátio da base", 1600, 1200),
+  // ARQUIVADO 2026-10-26 a pedido do cliente ("não tem mais a Saveiro"): photo("ulog-picape-bote-patio", "base", "Picape e bote no pátio", "Picape branca com a marca Ulysses estacionada ao lado de um bote inflável no pátio da base", 1600, 1200),
   photo("ulog-icamento-bote-equipe-caminhoes", "operacoes", "Carregamento em equipe", "Equipe de macacão laranja acompanha o içamento de um bote com guindaste munck entre caminhões", 1600, 1200),
   photo("ulog-motor-popa-base", "base", "Manutenção de motores na base", "Embarcação com motor de popa Yamaha sobre carreta no pátio da base", 1020, 1360),
   photo("ulog-sala-reuniao-grupo-ubm", "escritorio", "Sala de reunião", "Sala administrativa com mesa de reunião e parede com as marcas Grupo UBM, Ulysses e ULOG", 1600, 1200),

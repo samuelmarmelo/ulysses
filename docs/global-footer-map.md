@@ -1,5 +1,7 @@
 # Mapa no rodapé global
 
+> **Atualizado em 2026-10-26:** o título do rodapé passou a ser a base de operações, **Jurujuba Iate Clube**, com o mapa apontando para o clube; a sede (Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu) aparece na linha "Sede e ULOG". Ver `docs/cookie-banner-e-sede.md`. O texto abaixo é o registro histórico.
+
 O componente `assets/js/components/site-footer.ts` concentra o rodapé institucional e o widget incorporado do Google Maps. O título exibido no rodapé é **Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098**, com hífen convencional e sem quebra artificial em larguras usuais. O mapa continua utilizando a localização institucional em Itaipu, Niterói ( Rua Dep. Jorge Cury, 21 – Itaipu, Niterói – RJ, CEP 24346-098 ).
 
 O mapa é carregado de forma preguiçosa (`loading="lazy"`), possui título acessível e é acompanhado por um link alternativo para a pesquisa da localização no Google Maps. O componente foi integrado à homepage, às páginas de Operação, Turismo, Frota e detalhes de embarcação. As páginas institucionais também o recebem no retorno comum de seus modelos.

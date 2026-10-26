@@ -24,7 +24,7 @@ export const CONTACT_CONFIG = {
   email: "ulysses@ulyssesapoio.com.br",
   // \u00A0 = espaço inquebrável; \u2060 = junção sem quebra depois do travessão: o CEP e a UF nunca ficam sozinhos na última linha (regra contra palavras viúvas).
   // Sede da empresa e base terrestre da ULOG (Itaipu): página ULOG, seção ULOG de Operação, SEO e documentos legais.
-  // Endereço confirmado pelo cliente em 2026-10-26 ("Base é diferente de Sede": sede em Itaipu).
+  // Endereço informado pelo cliente em 2026-10-26 ("Base é diferente de Sede": sede em Itaipu). CEP 24346-098 herdado da mesma rua: a confirmar com o cliente.
   locationLabel: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024346-098",
   locationTitle: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024346-098",
   mapHref: "https://www.google.com/maps/search/?api=1&query=Rua+Deputado+Jorge+Cury%2C+Lote+18%2C+Quadra+36+-+Itaipu%2C+Niter%C3%B3i+-+RJ",
