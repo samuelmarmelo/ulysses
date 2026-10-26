@@ -14,9 +14,9 @@ for (const shell of shells) {
   for (const marker of ["rel=\"canonical\"", "property=\"og:title\"", "property=\"og:description\"", "property=\"og:image\"", "name=\"twitter:card\"", "name=\"twitter:image\"", "name=\"robots\"", "application/ld+json"]) {
     if (!html.includes(marker)) failures.push(`${shell}: ${marker} ausente`);
   }
-  if (!html.includes('Tv. José Mauricio, 72 – Jurujuba')) failures.push(`${shell}: endereço da sede (Jurujuba) ausente no SEO`);
-  if (!html.includes('24370-195')) failures.push(`${shell}: CEP 24370-195 ausente no SEO`);
-  if (html.includes('Rua Dep. Jorge Cury') || html.includes('Rua Lauro Sodré') || html.includes('24370-000') || html.includes('-22.9377') || html.includes('-43.1269')) failures.push(`${shell}: endereço/coordenadas antigas ainda presentes`);
+  if (!html.includes('Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu')) failures.push(`${shell}: endereço da sede (Itaipu) ausente no SEO`);
+  if (!html.includes('24346-098')) failures.push(`${shell}: CEP 24346-098 ausente no SEO`);
+  if (html.includes('Tv. José Mauricio') || html.includes('24370-195') || html.includes('Rua Dep. Jorge Cury') || html.includes('Rua Lauro Sodré') || html.includes('24370-000') || html.includes('-22.9377') || html.includes('-43.1269')) failures.push(`${shell}: endereço/coordenadas antigas ainda presentes`);
 }
 if (!fs.existsSync(path.join(root, "public/sitemap.xml"))) failures.push("public/sitemap.xml ausente");
 if (!fs.existsSync(path.join(root, "public/robots.txt"))) failures.push("public/robots.txt ausente");

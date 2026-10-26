@@ -25,10 +25,15 @@ Carregar a tag do Google com Consent Mode v2 negado por padrão, **antes** do `m
 
 O banner já chama `gtag("consent", "update", …)` com `granted` ou `denied` quando `window.gtag` existe, inclusive no carregamento seguinte com escolha salva. A Content-Security-Policy de `vercel.json` precisa liberar o script inline ou receber hash/nonce na hora de ativar.
 
-## Endereço da sede
+## Sede × base de operações
 
-Endereço oficial: **Tv. José Mauricio, 72 – Jurujuba, Niterói – RJ, CEP 24370-195** (`CONTACT_CONFIG.footer*` em `site-config.ts`). Aparece no rodapé, no painel de contato de Operação e Turismo (rótulo "Sede"), nos dados estruturados de SEO (`generate-mpa-seo.mjs`, validado por `verify-seo.mjs`) e na Política de Privacidade e nos Termos de Uso.
+Regra do cliente (2026-10-26): **base é diferente de sede**.
 
-O endereço de Itaipu (`CONTACT_CONFIG.location*`/`map*`) continua só onde se refere à base ULOG: página `/ulog-apoio-terrestre/` e seção ULOG de Operação.
+| Papel | Endereço | Onde fica no código | Onde aparece |
+|---|---|---|---|
+| **Sede** da empresa e base terrestre da **ULOG** | Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098 | `CONTACT_CONFIG.location*` / `map*` | Dados estruturados de SEO (`generate-mpa-seo.mjs`, validado por `verify-seo.mjs`), Política de Privacidade, Termos de Uso, rodapé ("Sede e ULOG"), painel de contato ("Sede e ULOG"), página ULOG e seção ULOG de Operação |
+| **Base de operações** | Jurujuba Iate Clube – Jurujuba, Niterói – RJ | `CONTACT_CONFIG.baseName`, `baseCity`, `footer*` | Título e mapa do rodapé, painel de contato ("Base de operações") e mapa opcional do painel |
 
-Políticas atualizadas em 6 de outubro de 2026. A seção "Consentimento" da Política de Cookies passou a descrever o funcionamento real do aviso (consentimento só por clique, validade de 12 meses, revogação pelo rodapé).
+- O mapa do rodapé aponta para o Jurujuba Iate Clube por busca no Google Maps (nome do clube). Quando o cliente enviar o endereço completo do clube, trocar `footerLocationLabel` e as URLs `footerMap*`.
+- O CEP 24346-098 já era usado para a Rua Deputado Jorge Cury; o cliente informou o lote e a quadra sem CEP. Confirmar com o cliente.
+- Endereço anterior (Tv. José Mauricio, 72 – Jurujuba, CEP 24370-195) saiu do site em 2026-10-26 a pedido do cliente; `verify-seo.mjs` falha se ele voltar.

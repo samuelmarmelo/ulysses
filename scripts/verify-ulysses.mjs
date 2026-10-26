@@ -52,7 +52,7 @@ check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmen
 check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
 check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
 check(siteFooter.includes("CONTACT_CONFIG.footerMapEmbed") && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
-check(siteFooter.includes("CONTACT_CONFIG.footerLocationLabel"), "rodapé: título de localização com hífen ausente");
+check(siteFooter.includes("CONTACT_CONFIG.baseName") && siteFooter.includes("CONTACT_CONFIG.locationLabel"), "rodapé: base de operações (Iate Clube) ou sede (Itaipu) ausente");
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(atlasStyles.includes('.atlas-site-footer h2{max-width:none') && atlasStyles.includes('white-space:nowrap') && atlasStyles.includes('@media (max-width:480px){.atlas-site-footer h2{white-space:normal'), "rodapé: título em linha única com adaptação móvel ausente");

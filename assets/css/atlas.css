@@ -83,6 +83,7 @@ html[data-page="fleet"] .atlas-header{background:rgba(3,21,37,.96);box-shadow:0 
 .atlas-site-footer__label{margin:0 0 .8rem;color:#8accde;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .atlas-site-footer h2{max-width:none;margin:0;color:#fff;letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere}
 .atlas-site-footer__content>p:not(.atlas-site-footer__label){max-width:44ch;margin:1.1rem 0;color:#acc4cd}
+.atlas-site-footer__content>p strong{color:#fff;font-weight:600}.atlas-site-footer__content>p a{color:#fff;text-decoration:underline;text-decoration-color:rgba(138,204,222,.6);text-underline-offset:.2em}.atlas-site-footer__content>p a:hover,.atlas-site-footer__content>p a:focus-visible{color:#8accde}
 .atlas-site-footer__map-link{display:inline-flex;gap:.55rem;margin-top:.4rem;color:#fff;font-weight:700;text-decoration:none}
 .atlas-site-footer__map-link:hover,.atlas-site-footer__map-link:focus-visible{color:#8accde}
 .atlas-site-footer__links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:2rem}

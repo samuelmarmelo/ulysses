@@ -316,6 +316,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Sede em Itaipu e base de operações no Jurujuba Iate Clube
+- fix(endereco): regra do cliente "base é diferente de sede". **Sede** e ULOG: Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ (`CONTACT_CONFIG.location*`). **Base de operações**: Jurujuba Iate Clube (`CONTACT_CONFIG.baseName`, `baseCity`, `footer*`), também no mapa do rodapé.
+- Rodapé: título "Jurujuba Iate Clube" (antes o endereço saía repetido no `h2` e no `p`) e linha "Sede e ULOG" com link para o mapa de Itaipu. Painel de contato: "Base de operações" e "Sede e ULOG".
+- Política de Privacidade e Termos de Uso com a sede em Itaipu (data de atualização 26/10/2026). JSON-LD dos 19 shells regenerado; `verify-seo.mjs` exige a sede de Itaipu e falha se o endereço antigo (Tv. José Mauricio, 72) voltar.
+- Pendente com o cliente: endereço completo do Jurujuba Iate Clube e confirmação do CEP 24346-098 para o lote 18, quadra 36. Detalhes em `docs/cookie-banner-e-sede.md`.
+
 ### 2026-10-16 — SD Ceará passa a se chamar Caveirão III
 - content(frota): embarcação renomeada a pedido do cliente. Slug `sd-ceara` → `caveirao-iii` em `data/fleet.ts`, `data/landing-content.ts`, `vite.config.ts`, `scripts/generate-mpa-seo.mjs`, `verify-seo.mjs`, `verify-ulysses.mjs` e sitemap. Nova página `/frota/caveirao-iii`.
 - Redirecionamento 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` em `vercel.json` (preserva links e indexação).
