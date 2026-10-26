@@ -22,16 +22,17 @@ export const CONTACT_CONFIG = {
   phoneDisplaySecondary: "+55 21 97015-3751",
   phoneHrefSecondary: "https://wa.me/5521970153751",
   email: "ulysses@ulyssesapoio.com.br",
+  // \u00A0 = espaço inquebrável; \u2060 = junção sem quebra depois do travessão: o CEP e a UF nunca ficam sozinhos na última linha (regra contra palavras viúvas).
   // Sede da empresa e base terrestre da ULOG (Itaipu): página ULOG, seção ULOG de Operação, SEO e documentos legais.
   // Endereço confirmado pelo cliente em 2026-10-26 ("Base é diferente de Sede": sede em Itaipu).
-  locationLabel: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098",
-  locationTitle: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098",
+  locationLabel: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024346-098",
+  locationTitle: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024346-098",
   mapHref: "https://www.google.com/maps/search/?api=1&query=Rua+Deputado+Jorge+Cury%2C+Lote+18%2C+Quadra+36+-+Itaipu%2C+Niter%C3%B3i+-+RJ",
   mapEmbed: "https://www.google.com/maps?q=Rua%20Deputado%20Jorge%20Cury%2C%20Lote%2018%2C%20Quadra%2036%20-%20Itaipu%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
   // Base de operações (Jurujuba Iate Clube): rodapé e painel de contato. Base ≠ sede.
   baseName: "Jurujuba Iate Clube",
-  baseCity: "Jurujuba, Niterói – RJ",
-  footerLocationLabel: "Jurujuba Iate Clube – Jurujuba, Niterói – RJ",
+  baseCity: "Jurujuba, Niterói –\u2060\u00A0RJ",
+  footerLocationLabel: "Jurujuba Iate Clube – Jurujuba, Niterói –\u2060\u00A0RJ",
   footerMapHref: "https://www.google.com/maps/search/?api=1&query=Jurujuba+Iate+Clube%2C+Niter%C3%B3i+-+RJ",
   footerMapEmbed: "https://www.google.com/maps?q=Jurujuba%20Iate%20Clube%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
   instagramUrl: "https://www.instagram.com/ulyssesapoio/",
