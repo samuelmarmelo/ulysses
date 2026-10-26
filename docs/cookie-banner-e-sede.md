@@ -31,9 +31,9 @@ Regra do cliente (2026-10-26): **base é diferente de sede**.
 
 | Papel | Endereço | Onde fica no código | Onde aparece |
 |---|---|---|---|
-| **Sede** da empresa e base terrestre da **ULOG** | Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24346-098 | `CONTACT_CONFIG.location*` / `map*` | Dados estruturados de SEO (`generate-mpa-seo.mjs`, validado por `verify-seo.mjs`), Política de Privacidade, Termos de Uso, rodapé ("Sede e ULOG"), painel de contato ("Sede e ULOG"), página ULOG e seção ULOG de Operação |
+| **Sede** da empresa e base terrestre da **ULOG** | Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24320-330 | `CONTACT_CONFIG.location*` / `map*` | Dados estruturados de SEO (`generate-mpa-seo.mjs`, validado por `verify-seo.mjs`), Política de Privacidade, Termos de Uso, rodapé ("Sede e ULOG"), painel de contato ("Sede e ULOG"), página ULOG e seção ULOG de Operação |
 | **Base de operações** | Jurujuba Iate Clube – Jurujuba, Niterói – RJ | `CONTACT_CONFIG.baseName`, `baseCity`, `footer*` | Título e mapa do rodapé, painel de contato ("Base de operações") e mapa opcional do painel |
 
 - O link do mapa é o enviado pelo cliente em 2026-10-26 (`https://maps.app.goo.gl/qi9Bcfegoto1Hb386`); o mapa incorporado do rodapé usa as coordenadas do mesmo ponto (-22.9291922, -43.1151724). Rua e número do clube não foram informados: o texto segue "Jurujuba Iate Clube – Jurujuba, Niterói – RJ".
-- O CEP 24346-098 já era usado para a Rua Deputado Jorge Cury; o cliente informou o lote e a quadra sem CEP. Confirmar com o cliente.
+- CEP da sede 24320-330, confirmado pelo cliente em 2026-10-26 (antes o site usava 24346-098, que `verify-seo.mjs` agora bloqueia).
 - Endereço anterior (Tv. José Mauricio, 72 – Jurujuba, CEP 24370-195) saiu do site em 2026-10-26 a pedido do cliente; `verify-seo.mjs` falha se ele voltar.

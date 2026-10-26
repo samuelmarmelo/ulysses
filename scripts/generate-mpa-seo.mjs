@@ -70,7 +70,7 @@ const jsonLd = () => {
       streetAddress: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu",
       addressLocality: "Niterói",
       addressRegion: "RJ",
-      postalCode: "24346-098",
+      postalCode: "24320-330",
       addressCountry: "BR",
     },
     areaServed: { "@type": "Place", name: "Baía de Guanabara, Rio de Janeiro e Niterói" },
