@@ -316,6 +316,14 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — ULOG: Logística Terrestre, poitas e legendas
+- content(ulog): a ULOG passa a se apresentar como "Logística Terrestre" (não "Integrada"): kicker do Hero, título do bloco "Da base ao mar", alt do logo, kicker da seção ULOG em Operação, `<title>` e descrição de SEO. O endereço de Itaipu continua; a ULOG é descrita como base terrestre na sede da empresa.
+- feat(ulog): nova seção "Fabricação e lançamento de poitas" (`#poitas`), entre "Do pátio ao cais" e "Equipe em campo". Texto só com o que o cliente informou (poitas de concreto sob encomenda, conforme demanda e modelo, e lançamento no local). Dados em `data/ulog-poitas.ts`; cards de texto reaproveitam `.atlas-ulog-service-card`. Fotos das etapas aguardam o portfólio do cliente.
+- content(ulog): "Equipe em campo" — legenda "Operação na boia" virou "Manutenção de sinalização".
+- content(ulog): galeria "A base por dentro" — o card "Picape e bote no pátio" saiu (a Saveiro não faz mais parte da frota; linha comentada com `ARQUIVADO 2026-10-26`, arquivo mantido) e "Motor de popa na base" virou "Manutenção de motores na base".
+- Etapa "Planejamento de operações" (reunião de operação antecipada, com foco em segurança) já escrita e comentada em `data/ulog-process.ts`; entra quando chegar a foto da reunião com Michel e Bruno.
+- Pendente (fotos do cliente): Triton descarregando material no estaleiro (card 03, Apoio terrestre), peças na caçamba da picape (card 04, Suporte logístico), foto atualizada de manutenção de sinalização em boia (Equipe em campo), etapas de fabricação e lançamento de poitas e reunião de segurança.
+
 ### 2026-10-26 — Capa de Turismo com a Oceanic 32
 - content(turismo): a Hero de `/turismo/` usa a foto da lancha Oceanic 32 (`revision/oceanic32-turismo.webp`, 1350×949), como pediu o cliente. `tourism/hero-baia.webp` fica na pasta (soft delete). `verify-ulysses.mjs` atualizado.
 - A foto tem 1350 px de largura: em telas de 1920 px ela é ampliada. Pedir ao cliente o original em alta resolução.

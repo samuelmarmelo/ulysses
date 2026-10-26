@@ -89,7 +89,7 @@ export function renderSiteHeader(rawPage?: string): string {
   const links = NAVIGATION_BY_PAGE[page];
   const isUlog = page === "ulog";
   const logoPath = isUlog ? "/img/ulysses/logo-ulog-white.webp" : BRAND_CONFIG.logoPath;
-  const logoAlt = isUlog ? "ULOG – Apoio terrestre Ulysses" : BRAND_CONFIG.logoAlt;
+  const logoAlt = isUlog ? "ULOG – Logística Terrestre Ulysses" : BRAND_CONFIG.logoAlt;
   const headerClass = isUlog ? "atlas-header atlas-header--ulog" : "atlas-header";
   const logoWidth = isUlog ? 892 : 218;
   const logoHeight = isUlog ? 460 : 71;

@@ -2,6 +2,14 @@
 import { ulogPhoto, type ProcessStep } from "../contracts/ulog.contract";
 
 export const ULOG_PROCESS: readonly ProcessStep[] = [
+  // AGUARDANDO FOTO (2026-10-26, pedido do cliente): reunião de segurança com Michel e Bruno falando e a equipe assistindo.
+  // Quando a foto chegar (WebP em public/img/ulysses/ulog/), ativar como primeira etapa:
+  // {
+  //   id: "planejamento",
+  //   title: "Planejamento de operações",
+  //   description: "Reunião de operação antecipada com a equipe, com foco em segurança, antes de cada mobilização.",
+  //   image: ulogPhoto("ulog-reuniao-operacao-antecipada", "<descrever a foto>", <largura>, <altura>),
+  // },
   {
     id: "preparacao",
     title: "Preparação na base",
