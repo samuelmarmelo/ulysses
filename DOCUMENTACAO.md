@@ -316,6 +316,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Deploy na Cloudflare Pages
+- chore(deploy): o site também é publicado pela Cloudflare Pages, ligada ao repositório (branch de produção `main`). Configuração: comando `pnpm run build`, saída `dist`, Node 24 (`.node-version`).
+- `public/_headers` repete os cabeçalhos de segurança e de cache do `vercel.json`; `public/_redirects` repete o 301 de `/frota/sd-ceara` para `/frota/caveirao-iii`. **Regra:** mudou cabeçalho ou redirecionamento no `vercel.json`, muda também nesses dois arquivos.
+- A Pages serve `/politica-de-privacidade` a partir do `.html` e `/frota/` a partir do `index.html` da pasta, sem precisar dos rewrites do `vercel.json`.
+- Canonical, Open Graph e sitemap continuam apontando para `ulyssesapoiomaritmo.vercel.app` até o cliente definir o domínio definitivo.
+
 ### 2026-10-26 — CEP da sede confirmado
 - fix(endereco): CEP da sede em Itaipu (Rua Deputado Jorge Cury, Lote 18, Quadra 36) passa a 24320-330, confirmado pelo cliente. Atualizado em `CONTACT_CONFIG`, documentos legais, JSON-LD dos 19 shells e `replace-legacy-placeholders.mjs`; `verify-seo.mjs` exige o CEP novo e bloqueia o antigo 24346-098.
 
