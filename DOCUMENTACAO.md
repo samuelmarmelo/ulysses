@@ -316,6 +316,13 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Diferenciais de Operação Marítima
+- content(operacao): card "Frota própria" usa a foto da frota reunida da Hero da home (`hero-fleet-v5.webp`), como pediu o cliente. `frota-propria.webp` fica na pasta (soft delete).
+- content(operacao): o card 03 deixou de ser "Estrutura terrestre" e passou a "Equipe multidisciplinar", com a descrição "Equipe especializada, com 20 anos de operações marítimas." (dado do cliente). Slug `equipe-multidisciplinar`; `verify-ulysses.mjs` atualizado.
+- content(operacao): card "Conhecimento local" com o diferencial descrito pelo cliente: entrar em locais da Baía de Guanabara onde ninguém navega, como áreas assoreadas e de navegação difícil.
+- Textos antigos comentados com `ARQUIVADO 2026-10-26` em `data/operation-differentials.ts`.
+- Pendente (fotos do cliente): equipe especializada (card 03), área assoreada ou lagoa de navegação difícil (card 04), panorâmica da base de Itaipu (seção ULOG), Triton à beira da lagoa por drone (seção "Estrutura terrestre integrada ao mar"), Oceanic 32 em operação sem a boia de turismo e Ulysses III após a docagem.
+
 ### 2026-10-26 — Cards da Hero da home
 - content(home): o rótulo acima de "Operação Marítima" passa a ser "Ulysses Comercial" (antes "Comercial").
 - content(home): o card da ULOG passa a "Logística Terrestre" (antes "Logística Integrada"), conforme o nome da ULOG pedido pelo cliente.
