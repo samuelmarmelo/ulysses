@@ -1,0 +1,3 @@
+# Cloudflare Pages: mesmos redirecionamentos do vercel.json.
+/frota/sd-ceara /frota/caveirao-iii 301
+/frota/sd-ceara/ /frota/caveirao-iii 301
