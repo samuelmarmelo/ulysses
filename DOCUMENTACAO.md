@@ -316,6 +316,9 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Endereços sem palavra sozinha na última linha
+- style(endereco): nos endereços de `CONTACT_CONFIG` e dos documentos legais, "– RJ" e "CEP 24346-098" usam espaço inquebrável (` ` / `&nbsp;`) e junção sem quebra depois do travessão (`⁠` / `&#8288;`). No celular, o CEP e a UF não ficam mais sozinhos na última linha (regra contra palavras viúvas). Conferido em 390 px no rodapé, no painel de contato e na página ULOG.
+
 ### 2026-10-26 — ULOG: Logística Terrestre, poitas e legendas
 - content(ulog): a ULOG passa a se apresentar como "Logística Terrestre" (não "Integrada"): kicker do Hero, título do bloco "Da base ao mar", alt do logo, kicker da seção ULOG em Operação, `<title>` e descrição de SEO. O endereço de Itaipu continua; a ULOG é descrita como base terrestre na sede da empresa.
 - feat(ulog): nova seção "Fabricação e lançamento de poitas" (`#poitas`), entre "Do pátio ao cais" e "Equipe em campo". Texto só com o que o cliente informou (poitas de concreto sob encomenda, conforme demanda e modelo, e lançamento no local). Dados em `data/ulog-poitas.ts`; cards de texto reaproveitam `.atlas-ulog-service-card`. Fotos das etapas aguardam o portfólio do cliente.
