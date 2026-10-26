@@ -52,7 +52,10 @@ check(mainScript.includes("renderSegmentPage"), "rotas: renderização de segmen
 check(mainScript.includes("renderFleetPage") && fleetPage.includes('class="atlas-fleet atlas-fleet--catalog"'), "frota: página de catálogo reutilizável ausente");
 check(fleetGrid.includes('class="atlas-fleet-grid"') && fleetGrid.includes('class="atlas-card"'), "frota: componente de grade Atlas reutilizável ausente");
 check(siteFooter.includes("CONTACT_CONFIG.footerMapEmbed") && siteFooter.includes('loading="lazy"'), "rodapé: widget Google Maps acessível ausente");
-check(siteFooter.includes("CONTACT_CONFIG.baseName") && siteFooter.includes("CONTACT_CONFIG.locationLabel"), "rodapé: base de operações (Iate Clube) ou sede (Itaipu) ausente");
+check(siteFooter.includes("<h2>${escapeHtml(CONTACT_CONFIG.baseName)}</h2>") && siteFooter.includes("Sede e ULOG:") && siteFooter.includes("CONTACT_CONFIG.locationLabel"), "rodapé: título da base de operações (Iate Clube) ou linha da sede (Itaipu) ausente");
+check(segmentPage.includes("oceanic32-turismo.webp") && segmentPage.includes("A ULOG, em Itaipu"), "operação/turismo: capa Oceanic ou texto da ULOG ausente");
+const ulogPageSource = await read("assets/js/components/ulog-page.ts");
+check(ulogPageSource.includes("${renderPoitasSection()}") && ulogPageSource.includes("ULOG · Logística Terrestre"), "ULOG: seção de poitas ou nome Logística Terrestre ausente");
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
 check(atlasStyles.includes('.atlas-site-footer h2{max-width:none') && atlasStyles.includes('white-space:nowrap') && atlasStyles.includes('@media (max-width:480px){.atlas-site-footer h2{white-space:normal'), "rodapé: título em linha única com adaptação móvel ausente");

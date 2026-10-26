@@ -15,11 +15,11 @@ export const ULOG_POITAS_STEPS: readonly UlogPoitaStep[] = [
   {
     id: "fabricacao",
     title: "Fabricação sob encomenda",
-    description: "Poitas de concreto produzidas de acordo com a demanda e o modelo de cada cliente.",
+    description: "Poitas de concreto produzidas de acordo com a demanda e o modelo de cada operação.",
   },
   {
     id: "lancamento",
     title: "Lançamento",
-    description: "A equipe da Ulysses faz o lançamento da poita no ponto definido para a operação.",
+    description: "A equipe da Ulysses faz o lançamento no local da operação.",
   },
 ];

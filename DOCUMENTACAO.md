@@ -316,6 +316,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Ajustes da revisão de código
+- fix(textos): só o que o cliente informou. Rodapé sem a frase "Daqui partem…"; poitas com "lançamento no local da operação"; seção ULOG de Operação cita "Itaipu, Niterói" em vez do endereço completo no meio da frase; "Estrutura terrestre integrada ao mar" fala da ULOG em Itaipu (base de operações = Iate Clube).
+- fix(legal): Política de Cookies com data de atualização 26/10/2026, como Privacidade e Termos.
+- chore(scripts): `replace-legacy-placeholders.mjs` usa a sede nova; `verify-ulysses.mjs` passa a conferir o título do rodapé, a linha "Sede e ULOG", a capa Oceanic de Turismo e a seção de poitas da ULOG.
+- docs: nota de atualização em `docs/global-footer-map.md`; `<noscript>` da ULOG alinhado ao nome "Logística Terrestre".
+
 ### 2026-10-26 — Endereços sem palavra sozinha na última linha
 - style(endereco): nos endereços de `CONTACT_CONFIG` e dos documentos legais, "– RJ" e "CEP 24346-098" usam espaço inquebrável (` ` / `&nbsp;`) e junção sem quebra depois do travessão (`⁠` / `&#8288;`). No celular, o CEP e a UF não ficam mais sozinhos na última linha (regra contra palavras viúvas). Conferido em 390 px no rodapé, no painel de contato e na página ULOG.
 

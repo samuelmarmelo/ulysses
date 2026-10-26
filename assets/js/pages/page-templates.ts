@@ -256,7 +256,7 @@ const TERMS_CONTENT = String.raw`
 
 const LEGAL_DOCUMENTS: Record<LegalKey, LegalDocument> = {
   privacy: { href: "/politica-de-privacidade", label: "Política de Privacidade", title: "Política de Privacidade", meta: "Última atualização: <time datetime=\"2026-10-26\">Outubro de 2026</time> · Em conformidade com a LGPD (Lei n.º 13.709/2018)", content: PRIVACY_CONTENT },
-  cookies: { href: "/politica-de-cookies", label: "Política de Cookies", title: "Política de Cookies", meta: "Última atualização: <time datetime=\"2026-10-06\">Outubro de 2026</time> · Em conformidade com a LGPD e ePrivacy", content: COOKIES_CONTENT },
+  cookies: { href: "/politica-de-cookies", label: "Política de Cookies", title: "Política de Cookies", meta: "Última atualização: <time datetime=\"2026-10-26\">Outubro de 2026</time> · Em conformidade com a LGPD e ePrivacy", content: COOKIES_CONTENT },
   terms: { href: "/termos-de-uso", label: "Termos de Uso", title: "Termos de Uso e Condições", meta: "Última atualização: <time datetime=\"2026-10-26\">Outubro de 2026</time>", content: TERMS_CONTENT },
 };
 
