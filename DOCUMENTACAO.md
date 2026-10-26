@@ -316,6 +316,11 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-26 — Cards da Hero da home
+- content(home): o rótulo acima de "Operação Marítima" passa a ser "Ulysses Comercial" (antes "Comercial").
+- content(home): o card da ULOG passa a "Logística Terrestre" (antes "Logística Integrada"), conforme o nome da ULOG pedido pelo cliente.
+- Pendente: a foto de fundo da Hero (`hero-fleet-v5.webp`) mostra o Caveirão de ré; trocar quando o cliente enviar a nova foto da frota.
+
 ### 2026-10-26 — Sede em Itaipu e base de operações no Jurujuba Iate Clube
 - fix(endereco): regra do cliente "base é diferente de sede". **Sede** e ULOG: Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ (`CONTACT_CONFIG.location*`). **Base de operações**: Jurujuba Iate Clube (`CONTACT_CONFIG.baseName`, `baseCity`, `footer*`), também no mapa do rodapé.
 - Rodapé: título "Jurujuba Iate Clube" (antes o endereço saía repetido no `h2` e no `p`) e linha "Sede e ULOG" com link para o mapa de Itaipu. Painel de contato: "Base de operações" e "Sede e ULOG".
