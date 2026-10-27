@@ -316,6 +316,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-27 · Deploy só na Vercel
+- chore(deploy): a pedido do cliente, o site volta a ser publicado só pela Vercel (o deploy da Vercel não depende do GitHub Actions). A Cloudflare Pages deixa de publicar a cada push na `main`.
+- `public/_headers`, `public/_redirects` e `.node-version` foram movidos para `archive/cloudflare-pages/` (soft delete), para a Vercel não servir esses arquivos como estáticos. Cabeçalhos e redirecionamentos continuam no `vercel.json`.
+
 ### 2026-10-27 · Ulysses III reformada
 - content(frota): foto nova da Ulysses III reformada, enviada pelo cliente (`revision/ulysses-iii-reformado.webp`, 1792×1358). Entra no card e na página da embarcação em `/frota/`, na capa de `/sobre/` e na seção "Estrutura terrestre integrada ao mar" de `/operacao/`. A foto anterior (`revision/ulysses-iii-2026.webp`) fica na pasta (soft delete). Sai da lista de pendentes "Ulysses III reformado / após a docagem".
 
