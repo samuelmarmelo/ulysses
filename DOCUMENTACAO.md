@@ -316,6 +316,9 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-27 · Ulysses III reformada
+- content(frota): foto nova da Ulysses III reformada, enviada pelo cliente (`revision/ulysses-iii-reformado.webp`, 1792×1358). Entra no card e na página da embarcação em `/frota/`, na capa de `/sobre/` e na seção "Estrutura terrestre integrada ao mar" de `/operacao/`. A foto anterior (`revision/ulysses-iii-2026.webp`) fica na pasta (soft delete). Sai da lista de pendentes "Ulysses III reformado / após a docagem".
+
 ### 2026-10-27 — Foto da Praia de Itaipu em Turismo
 - content(turismo): o card "Itaipu" (destino 06) usa a foto aérea da Praia de Itaipu enviada pelo cliente (`tourism/itaipu-praia.webp`, 1600×900). A foto anterior (`tourism/itaipu.webp`, que mostrava o canal) fica na pasta (soft delete). Sai da lista de fotos pendentes a "enseada de Itaipu com a pedra".
 

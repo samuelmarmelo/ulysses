@@ -7,7 +7,7 @@ import { getIcon } from "../utils/icons";
 export function renderSobrePage(): string {
   return `${renderSiteHeader("home")}<main id="conteudo">
 <section class="atlas-segment-hero atlas-segment-hero--tourism">
-  <img src="/img/ulysses/atlas/revision/ulysses-iii-2026.webp" alt="Embarcação Ulysses III na Baía de Guanabara" fetchpriority="high">
+  <img src="/img/ulysses/atlas/revision/ulysses-iii-reformado.webp" alt="Embarcação Ulysses III reformada, com a marca Ulysses Apoio Marítimo no casco, atracada no cais" fetchpriority="high">
   <div class="atlas-segment-hero__veil"></div>
   <div class="atlas-segment-hero__content">
     <a href="/" class="atlas-back">← Voltar ao início</a>
