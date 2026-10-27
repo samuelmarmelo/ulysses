@@ -316,6 +316,9 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-27 — Foto da Praia de Itaipu em Turismo
+- content(turismo): o card "Itaipu" (destino 06) usa a foto aérea da Praia de Itaipu enviada pelo cliente (`tourism/itaipu-praia.webp`, 1600×900). A foto anterior (`tourism/itaipu.webp`, que mostrava o canal) fica na pasta (soft delete). Sai da lista de fotos pendentes a "enseada de Itaipu com a pedra".
+
 ### 2026-10-26 — Deploy na Cloudflare Pages
 - chore(deploy): o site também é publicado pela Cloudflare Pages, ligada ao repositório (branch de produção `main`). Configuração: comando `pnpm run build`, saída `dist`, Node 24 (`.node-version`).
 - `public/_headers` repete os cabeçalhos de segurança e de cache do `vercel.json`; `public/_redirects` repete o 301 de `/frota/sd-ceara` para `/frota/caveirao-iii`. **Regra:** mudou cabeçalho ou redirecionamento no `vercel.json`, muda também nesses dois arquivos.

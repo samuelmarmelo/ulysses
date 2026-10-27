@@ -53,8 +53,9 @@ export const tourismDestinations: TourismDestination[] = [
   {
     slug: "itaipu",
     name: "Itaipu",
-    image: "/img/ulysses/atlas/tourism/itaipu.webp",
-    alt: "Itaipu vista durante um passeio de barco",
+    // ARQUIVADO 2026-10-27 (cliente pediu a enseada de Itaipu com a pedra; a anterior mostrava o canal): image: "/img/ulysses/atlas/tourism/itaipu.webp", alt: "Itaipu vista durante um passeio de barco",
+    image: "/img/ulysses/atlas/tourism/itaipu-praia.webp",
+    alt: "Vista aérea da Praia de Itaipu, com guarda-sóis na areia, o costão e uma ilha ao fundo",
     eyebrow: "Destino 06",
     description: "Natureza, mar e litoral de Niterói em uma experiência feita sob medida.",
   },
