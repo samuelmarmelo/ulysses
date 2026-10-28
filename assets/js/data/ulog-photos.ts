@@ -14,6 +14,7 @@ function photo(id: string, category: UlogPhotoCategory, caption: string, alt: st
 }
 
 export const ULOG_PHOTOS: readonly Photo[] = [
+  photo("ulog-tambores-lubrificante-embarcacao", "operacoes", "Carga de lubrificantes", "Tambores e baldes de lubrificante paletizados no convés de uma embarcação de apoio, com a equipe a bordo", 1060, 1200), // 2026-10-28: foto do cliente.
   photo("ulog-caminhao-munck-bote-icado", "operacoes", "Bote içado para o transporte", "Caminhão munck com bote inflável suspenso sobre a carroceria e a equipe acompanhando no pátio", 1600, 1200),
   // ARQUIVADO 2026-10-16 a pedido do cliente: photo("ulog-base-vista-aerea-superior", "base", "A base vista de cima", "Vista aérea superior da base ULOG em Itaipu, com galpões cobertos em formato de U ao redor do pátio", 1360, 1020),
   photo("ulog-area-convivencia-base", "escritorio", "Área coberta de convivência", "Área coberta de convivência da base com mesa, cadeiras e churrasqueira ao lado do escritório", 1600, 1200),

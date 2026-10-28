@@ -316,6 +316,16 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-10-28 · Fotos novas da ULOG
+- content(ulog): quatro fotos enviadas pelo cliente, otimizadas em WebP (versão grande e `-800`) em `public/img/ulysses/ulog/`:
+  - card "Apoio terrestre": picape Ulysses e equipe levando carga ao navio no estaleiro (`ulog-triton-descarga-estaleiro`);
+  - card "Suporte logístico": embarcação de apoio carregada de rancho à noite (`ulog-rancho-embarcacao-noite`);
+  - "Equipe em campo", legenda "Manutenção de sinalização": técnico na boia amarela (`ulog-manutencao-boia-amarela`);
+  - galeria "A base por dentro", categoria Operações: carga de lubrificantes no convés (`ulog-tambores-lubrificante-embarcacao`).
+- As fotos de rancho e lubrificantes foram recortadas para tirar o carimbo de data e endereço do celular. As fotos anteriores ficam na pasta e comentadas com `ARQUIVADO 2026-10-28`.
+- A foto do Mascote 5 com banhistas, enviada junto, não entrou na ULOG (decisão do cliente).
+- Continuam pendentes: peças na caçamba da picape, poitas (fabricação e lançamento) e reunião de segurança com Michel e Bruno.
+
 ### 2026-10-27 · Deploy só na Vercel
 - chore(deploy): a pedido do cliente, o site volta a ser publicado só pela Vercel (o deploy da Vercel não depende do GitHub Actions). A Cloudflare Pages deixa de publicar a cada push na `main`.
 - `public/_headers`, `public/_redirects` e `.node-version` foram movidos para `archive/cloudflare-pages/` (soft delete), para a Vercel não servir esses arquivos como estáticos. Cabeçalhos e redirecionamentos continuam no `vercel.json`.
