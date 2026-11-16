@@ -316,6 +316,13 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-11-16 · Fotos da seção História em Turismo
+- content(turismo): a galeria de "História que navega com a gente" (`/turismo/#historia`) troca as duas fotos, como pediu o cliente: colaborador com o uniforme novo da Ulysses posicionando uma poita no Bote Caveirão (`tourism/historia-equipe-uniforme.webp`, de `Enviadas pelo cliente/OUTUBRO 2026 - fotos Ulysses III Novo reformado/IMG_6611.HEIC`) e canoas havaianas no dia do remo (`tourism/historia-dia-do-remo.webp`, quadro do vídeo `2024/ULYSSES/Mídias/4-DEZEMBRO/CANOAGEM/IMG_5215.MOV`). As duas têm 1080×1350. Script reprodutível: `scripts/prepare-historia-photos.py`.
+- `historia-equipe.webp` e `historia-passeio.webp` ficam na pasta (soft delete); a marcação antiga está comentada com `ARQUIVADO 2026-11-16` em `segment-page.ts`. `verify-ulysses.mjs` passa a exigir os dois arquivos novos.
+- Fotos com o uniforme antigo ("Ulysses Apoio Serviços Marítimos" ou "Ulysses Navegações") não entram, conforme o cliente.
+- Itaipu (destino 06), Ulysses III reformada e foto 03 de "O suporte que começa em terra" já estavam publicadas na Vercel desde 27 e 28/10. O link `ulyssesapoiomaritimo.pages.dev` continua com a versão anterior a 27/10, porque a publicação automática da Cloudflare Pages foi desligada: conferir o site sempre por `ulyssesapoiomaritmo.vercel.app`.
+- Continuam pendentes (fotos do cliente): Urca (destino 03) com o barco sem o toldo na frente e peças na caçamba da picape para o card "Suporte logístico". Não foram encontradas no Drive Impactei nem no acervo da ULOG.
+
 ### 2026-10-28 · Fotos novas da ULOG
 - content(ulog): quatro fotos enviadas pelo cliente, otimizadas em WebP (versão grande e `-800`) em `public/img/ulysses/ulog/`:
   - card "Apoio terrestre": picape Ulysses e equipe levando carga ao navio no estaleiro (`ulog-triton-descarga-estaleiro`);
