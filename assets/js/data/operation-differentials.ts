@@ -16,7 +16,8 @@ export const operationDifferentials: ContentCard[] = [
     // 2026-10-26: foto da frota reunida, a mesma da Hero da home (pedido do cliente).
     // ARQUIVADO 2026-10-26: image "/img/ulysses/atlas/operation-differentials/frota-propria.webp", alt "Embarcação Ulysses em atividade de apoio marítimo".
     // ARQUIVADO 2026-11-17 (nova foto da Hero enviada pelo cliente): image "/img/ulysses/atlas/hero-fleet-v5.webp".
-    image: "/img/ulysses/atlas/hero-fleet-v6.webp",
+    // ARQUIVADO 2026-11-17 (versão ampliada da mesma foto): image "/img/ulysses/atlas/hero-fleet-v6.webp".
+    image: "/img/ulysses/atlas/hero-fleet-v7.webp",
     alt: "Frota Ulysses reunida navegando na Baía de Guanabara",
     eyebrow: "Diferencial 02",
     description: "Embarcações adequadas a diferentes escalas de mobilização.",

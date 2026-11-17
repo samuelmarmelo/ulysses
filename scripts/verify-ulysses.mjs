@@ -22,7 +22,7 @@ check(!designSystem.includes("montserrat-500"), "fontes: variante não autorizad
 check(designSystem.includes("line-height: 1.5em"), "tipografia: line-height global padronizado ausente");
 
 check(landing.includes('class="atlas-hero"'), "Atlas: Hero corporativa ausente");
-check(landing.includes('hero-fleet-v6.webp') && landing.includes('width="1672" height="942"'), "Hero: ativo WebP de frota otimizado ou dimensões declaradas ausentes");
+check(landing.includes('hero-fleet-v7.webp') && landing.includes('width="1920" height="1082"'), "Hero: ativo WebP de frota otimizado ou dimensões declaradas ausentes");
 check(landing.includes('href="/operacao/"') && landing.includes('href="/turismo/"'), "Atlas: entradas de Operação e Turismo ausentes");
 check(!landing.includes('class="atlas-differentials"') && !landing.includes('class="atlas-map"'), "Atlas: homepage deve conter apenas a Hero dual");
 check(segmentPage.includes('operationDifferentials') && segmentPage.includes('variant: "operation"'), "Operação: diferenciais ilustrados não foram integrados");

@@ -5,7 +5,7 @@ const root = process.cwd();
 const origin = "https://ulyssesapoiomaritmo.vercel.app";
 // Imagem social gerada por scripts/generate-og-image.py. Versão nova = nome novo
 // (/img/* tem cache imutável de 1 ano; redes cacheiam a URL).
-const OG_IMAGE_FILE = "og-image-rev14.jpg";
+const OG_IMAGE_FILE = "og-image-rev15.jpg";
 const image = `${origin}/img/${OG_IMAGE_FILE}`;
 const imageAlt = "Ulysses Apoio Marítimo: operações marítimas conduzidas com inteligência operacional na Baía de Guanabara";
 const routes = [

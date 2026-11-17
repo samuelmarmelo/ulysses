@@ -301,7 +301,7 @@ Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` co
 
 O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
 
-**Imagem social atual: `public/img/og-image-rev14.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v6.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
+**Imagem social atual: `public/img/og-image-rev15.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v7.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
 
 **Regra:** mudou a identidade visual, regenera a OG. Toda versão nova ganha nome novo, porque `/img/*` tem cache imutável de 1 ano no `vercel.json` e as redes cacheiam a URL. Para trocar:
 1. Ajustar `OUTPUT_NAME` no script.
@@ -315,6 +315,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ---
 
 ## Histórico de Alterações
+
+### 2026-11-17 · Hero da home em resolução maior
+- content(home): a foto da frota da Hero foi ampliada pelo cliente (upscale, 2000×1127) e entra como `atlas/hero-fleet-v7.webp` (1920×1082, WebP qualidade 80, cerca de 350 KB). Mesmo conteúdo da v6, sem o cursor. O card "Frota própria" de Operação acompanha.
+- feat(og): imagem social regenerada como `public/img/og-image-rev15.jpg`; scripts, `verify-template.mjs`, os 19 shells e o shell arquivado de `/frota/sd-ceara` apontam para rev15. `hero-fleet-v6.webp` e `og-image-rev14.jpg` ficam na pasta (soft delete). Sai a pendência "pedir a Hero em alta resolução".
 
 ### 2026-11-17 · Nova foto de fundo da Hero da home
 - content(home): a Hero usa a nova foto da frota enviada pelo cliente, com a frota reunida e a Ulysses III reformada (`atlas/hero-fleet-v6.webp`, 1672×942). O cursor do mouse que aparecia na captura foi apagado com textura da água ao lado. O original tem 1297×731: em telas grandes a foto é ampliada; pedir ao cliente o arquivo em alta resolução.
