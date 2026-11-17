@@ -20,11 +20,11 @@ const main = await readFile(resolve(root, "assets/js/main.ts"), "utf8");
 const navbar = await readFile(resolve(root, "assets/js/components/navbar.ts"), "utf8");
 const siteConfig = await readFile(resolve(root, "assets/js/config/site-config.ts"), "utf8");
 const designSystem = await readFile(resolve(root, "assets/css/design-system.css"), "utf8");
-const socialImagePath = resolve(root, "public/img/og-image-rev13.jpg");
+const socialImagePath = resolve(root, "public/img/og-image-rev14.jpg");
 try {
   await access(socialImagePath);
 } catch {
-  failures.push("social: public/img/og-image-rev13.jpg ausente");
+  failures.push("social: public/img/og-image-rev14.jpg ausente");
 }
 check(templates.includes("export function renderPage"), "templates: renderPage ausente");
 check(main.includes('import "../css/style.css";'), "main.ts: style.css não é importado globalmente");
