@@ -317,7 +317,7 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ## Histórico de Alterações
 
 ### 2026-11-17 · Nova foto de fundo da Hero da home
-- content(home): a Hero usa a nova foto da frota enviada pelo cliente, com nove embarcações e a Ulysses III reformada (`atlas/hero-fleet-v6.webp`, 1672×942). O cursor do mouse que aparecia na captura foi apagado com textura da água ao lado. O original tem 1297×731: em telas grandes a foto é ampliada; pedir ao cliente o arquivo em alta resolução.
+- content(home): a Hero usa a nova foto da frota enviada pelo cliente, com a frota reunida e a Ulysses III reformada (`atlas/hero-fleet-v6.webp`, 1672×942). O cursor do mouse que aparecia na captura foi apagado com textura da água ao lado. O original tem 1297×731: em telas grandes a foto é ampliada; pedir ao cliente o arquivo em alta resolução.
 - content(operacao): o card "Frota própria" segue usando a mesma foto da Hero (pedido de 26/10), agora `hero-fleet-v6.webp`.
 - feat(og): imagem social regenerada como `public/img/og-image-rev14.jpg` a partir da foto nova; `generate-og-image.py`, `generate-mpa-seo.mjs`, `verify-template.mjs` e os 19 shells apontam para rev14. `hero-fleet-v5.webp` e `og-image-rev13.jpg` ficam na pasta (soft delete).
 - Resolve a pendência de 26/10 "a foto de fundo da Hero mostra o Caveirão de ré".
