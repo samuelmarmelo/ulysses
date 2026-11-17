@@ -316,6 +316,8 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-11-17 · Enseada de Itaipu em Turismo
+- content(turismo): o card "Itaipu" (destino 06) usa a vista aérea da enseada enviada pelo cliente, com a praia em destaque, os molhes de pedra, o costão e a ilha (`tourism/itaipu-enseada.webp`, 1448×1086, WebP). Nome novo porque `/img/*` tem cache imutável. `tourism/itaipu-praia.webp` fica na pasta (soft delete) e a linha anterior está comentada com `ARQUIVADO 2026-11-17` em `data/tourism.ts`. `verify-ulysses.mjs` exige o arquivo novo.
 ### 2026-11-16 · Fotos da seção História em Turismo
 - content(turismo): a galeria de "História que navega com a gente" (`/turismo/#historia`) troca as duas fotos, como pediu o cliente: colaborador com o uniforme novo da Ulysses posicionando uma poita no Bote Caveirão (`tourism/historia-equipe-uniforme.webp`, de `Enviadas pelo cliente/OUTUBRO 2026 - fotos Ulysses III Novo reformado/IMG_6611.HEIC`) e canoas havaianas no dia do remo (`tourism/historia-dia-do-remo.webp`, quadro do vídeo `2024/ULYSSES/Mídias/4-DEZEMBRO/CANOAGEM/IMG_5215.MOV`). As duas têm 1080×1350. Script reprodutível: `scripts/prepare-historia-photos.py`.
 - `historia-equipe.webp` e `historia-passeio.webp` ficam na pasta (soft delete); a marcação antiga está comentada com `ARQUIVADO 2026-11-16` em `segment-page.ts`. `verify-ulysses.mjs` passa a exigir os dois arquivos novos.
