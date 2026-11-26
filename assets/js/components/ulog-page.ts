@@ -6,7 +6,7 @@ import { renderMediaMosaic } from "./media-mosaic";
 import { renderSiteFooter } from "./site-footer";
 import { renderSiteHeader } from "./site-header";
 import { getIcon } from "../utils/icons";
-import { isValidCaptionedImage, isValidService, validList } from "../contracts/ulog.contract";
+import { isValidCaptionedImage, isValidImage, isValidService, validList } from "../contracts/ulog.contract";
 import { ULOG_SERVICES } from "../data/ulog-services";
 import { ULOG_PROCESS } from "../data/ulog-process";
 import { ULOG_TEAM } from "../data/ulog-team";
@@ -98,13 +98,20 @@ function renderPhotosSection(): string {
 
 /* ══════════════════════════════════════════════════════════
    FABRICAÇÃO E LANÇAMENTO DE POITAS — serviço sob encomenda (Safe Widget)
-   Sem etapas válidas, a seção não é emitida. Fotos: aguardando portfólio do cliente.
+   Sem etapas válidas, a seção não é emitida. Fotos do cliente (2026-11-26); etapa sem foto vira card só com texto.
 ════════════════════════════════════════════════════════════ */
 function renderPoitasSection(): string {
   const steps = ULOG_POITAS_STEPS.filter((step) => step?.title?.trim() && step?.description?.trim());
   if (!steps.length) return "";
   const cards = steps
-    .map((step, index) => `<article class="atlas-ulog-service-card"><span class="atlas-ulog-service-card__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></article>`)
+    .map((step, index) => {
+      const number = String(index + 1).padStart(2, "0");
+      // Com foto válida, mesmo card dos serviços (foto + texto); sem foto, card só com texto.
+      if (step.image && isValidImage(step.image)) {
+        return `<article class="atlas-ulog-service-card atlas-ulog-service-card--foto"><figure class="atlas-ulog-service-card__media">${renderResponsiveImage(step.image, { sizes: "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 30vw" })}</figure><div class="atlas-ulog-service-card__body"><span class="atlas-ulog-service-card__index" aria-hidden="true">${number}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></div></article>`;
+      }
+      return `<article class="atlas-ulog-service-card"><span class="atlas-ulog-service-card__index" aria-hidden="true">${number}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></article>`;
+    })
     .join("");
   return `<section class="atlas-ulog-services atlas-ulog-poitas" id="poitas" aria-labelledby="ulog-poitas-title"><div class="atlas-ulog-section-heading"><p class="atlas-ulog-kicker">Sob encomenda</p><h2 id="ulog-poitas-title">Fabricação e lançamento de poitas.</h2><p>${escapeHtml(ULOG_POITAS_INTRO)}</p></div><div class="atlas-ulog-service-grid">${cards}</div></section>`;
 }
