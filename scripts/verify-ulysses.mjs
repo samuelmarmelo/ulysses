@@ -78,6 +78,21 @@ check(!viteConfig.includes('frota/ulysses-open/index.html'), "build: página Uly
 for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/index.html", "dist/turismo/index.html", "public/img/ulysses/atlas/operation-differentials/logistica-integrada.webp", "public/img/ulysses/atlas/operation-differentials/frota-propria.webp", "public/img/ulysses/atlas/operation-differentials/estrutura-terrestre.webp", "public/img/ulysses/atlas/operation-differentials/conhecimento-local.webp", "public/img/ulysses/atlas/tourism/hero-baia.webp", "public/img/ulysses/atlas/tourism/historia-fundo.webp", "public/img/ulysses/atlas/tourism/historia-equipe.webp", "public/img/ulysses/atlas/tourism/historia-passeio.webp", "public/img/ulysses/atlas/tourism/praia-vermelha.webp", "public/img/ulysses/atlas/tourism/cagarras.webp", "public/img/ulysses/atlas/tourism/urca.webp", "public/img/ulysses/atlas/tourism/rio-branco.webp", "public/img/ulysses/atlas/tourism/adao-eva.webp", "public/img/ulysses/atlas/tourism/itaipu.webp", "public/img/ulysses/atlas/tourism/itaipu-enseada.webp", "public/img/ulysses/atlas/tourism/historia-equipe-uniforme.webp", "public/img/ulysses/atlas/tourism/historia-dia-do-remo.webp", "public/img/ulysses/atlas/revision/operacao-plataforma.webp", "public/img/ulysses/atlas/revision/operacao-institucional.webp", "public/img/ulysses/atlas/revision/equipe-rinter.webp", "public/img/ulysses/atlas/revision/oceanic32-turismo.webp", "public/img/ulysses/atlas/revision/ulysses-iii-2026.webp", "public/img/ulysses/atlas/revision/ulysses-iii-reformado.webp", "public/img/ulysses/atlas/og-ulysses.jpg"]) {
   check(await exists(file), `asset/build: ${file} ausente`);
 }
+// 2026-11-26: arquivos das alterações do cliente (Operação, ULOG, Turismo) e ligação do vídeo ambiente.
+for (const file of [
+  "public/video/ulog-base-itaipu-vista-aerea.mp4",
+  "public/img/ulysses/ulog/ulog-base-itaipu-vista-aerea-poster.webp",
+  "public/img/ulysses/atlas/revision/ulog-picape-triton-mangueiras-operacao-maritima.webp",
+  "public/img/ulysses/ulog/ulog-poitas-concreto-formas-fabricacao-base.webp",
+  "public/img/ulysses/ulog/ulog-poita-concreto-lancamento-bote-equipe.webp",
+  "public/img/ulysses/ulog/ulog-poita-concreto-lancamento-bote-equipe-800.webp",
+  "public/img/ulysses/atlas/tourism/historia-lancha-passeio-turismo-baia-guanabara.webp",
+  "dist/video/ulog-base-itaipu-vista-aerea.mp4",
+]) {
+  check(await exists(file), `asset/build: ${file} ausente`);
+}
+check((await read("assets/js/main.ts")).includes('safeInit("ambient-video", initAmbientVideos)'), "ULOG: vídeo ambiente não inicializado no main.ts");
+check(ulogPageSource.includes("renderAmbientVideo(ULOG_BASE_VIDEO)"), "ULOG: vídeo aéreo da base fora da seção de serviços");
 for (const asset of ["transporte", "mergulho", "salvatagem", "monitoramento", "batimetria", "sinalizacao"]) {
   // Confere o arquivo que services.ts realmente referencia (pasta services/ ou services-AAAA/).
   const referenced = servicesSource.match(new RegExp(`/img/ulysses/atlas/services(?:-\\d{4})?/${asset}\\.webp`))?.[0];
