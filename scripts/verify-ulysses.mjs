@@ -88,6 +88,9 @@ for (const file of [
   "public/img/ulysses/ulog/ulog-poita-concreto-lancamento-bote-equipe-800.webp",
   "public/img/ulysses/atlas/tourism/historia-lancha-passeio-turismo-baia-guanabara.webp",
   "dist/video/ulog-base-itaipu-vista-aerea.mp4",
+  "public/video/ulog-base-itaipu-vista-aerea-curto.mp4",
+  "public/img/ulysses/ulog/ulog-base-itaipu-vista-aerea-curto-poster.webp",
+  "dist/video/ulog-base-itaipu-vista-aerea-curto.mp4",
 ]) {
   check(await exists(file), `asset/build: ${file} ausente`);
 }
