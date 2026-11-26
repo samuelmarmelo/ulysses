@@ -316,6 +316,10 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 
 ## Histórico de Alterações
 
+### 2026-11-26 · Vídeo da base da ULOG mais leve
+- content(ulog): o cliente achou o vídeo ainda pesado. Entra um clipe curto em vai-e-volta (5 s do giro do drone sobre a base, para frente e de trás para frente, loop sem salto): `public/video/ulog-base-itaipu-vista-aerea-curto.mp4`, H.264 432×540 (4:5), 10 s, 370 KB (antes 2,1 MB). Pôster `ulog/ulog-base-itaipu-vista-aerea-curto-poster.webp`.
+- GIF testado e descartado: mesmo com 300 px e 3 s ficava em 1,4 MB. A versão longa e o pôster antigo ficam na pasta (soft delete).
+
 ### 2026-11-26 · Alterações pedidas pelo cliente (documento de 26/11)
 - content(home): os cards da Hero ficam na ordem Operação Marítima, ULOG, Turismo (Turismo por último).
 - content(operacao): o bloco "Estrutura terrestre integrada ao mar" troca a Ulysses III pela picape Mitsubishi Triton da Ulysses com mangueiras na caçamba (opção 1 das duas enviadas). Arquivo `atlas/revision/ulog-picape-triton-mangueiras-operacao-maritima.webp` (1200×1600), recortado em quadrado por CSS (`.atlas-segment-structure__media--picape`). A linha anterior fica comentada com `ARQUIVADO 2026-11-26`.
