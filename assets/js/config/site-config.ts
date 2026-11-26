@@ -27,6 +27,8 @@ export const CONTACT_CONFIG = {
   // Endereço informado pelo cliente em 2026-10-26 ("Base é diferente de Sede": sede em Itaipu). CEP 24320-330 confirmado pelo cliente em 2026-10-26.
   locationLabel: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024320-330",
   locationTitle: "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói –\u2060\u00A0RJ, CEP\u00A024320-330",
+  // Título curto da sede no rodapé da página ULOG (h2 sem quebra de linha no desktop).
+  sedeName: "Itaipu, Niterói –⁠ RJ",
   mapHref: "https://www.google.com/maps/search/?api=1&query=Rua+Deputado+Jorge+Cury%2C+Lote+18%2C+Quadra+36+-+Itaipu%2C+Niter%C3%B3i+-+RJ",
   mapEmbed: "https://www.google.com/maps?q=Rua%20Deputado%20Jorge%20Cury%2C%20Lote%2018%2C%20Quadra%2036%20-%20Itaipu%2C%20Niter%C3%B3i%20-%20RJ&output=embed",
   // Base de operações (Jurujuba Iate Clube): rodapé e painel de contato. Base ≠ sede.
