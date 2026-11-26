@@ -10,17 +10,16 @@ export interface SiteFooterOptions {
 
 /** Bloco de endereço + mapa. Os dois endereços sempre aparecem; muda só a ordem e qual lugar o mapa mostra. */
 function renderFooterLocation(focus: SiteFooterFocus): { content: string; map: string } {
-  const c = CONTACT_CONFIG;
   const mapsLink = (href: string) => `<a class="atlas-site-footer__map-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Abrir no Google Maps <span aria-hidden="true">↗</span></a>`;
   if (focus === "sede") {
     return {
-      content: `<p class="atlas-site-footer__label">Sede e ULOG</p><h2>${escapeHtml(c.sedeName)}</h2><p><a href="${escapeHtml(c.mapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.locationLabel)}</a></p><p><strong>Base de operações:</strong> <a href="${escapeHtml(c.footerMapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.footerLocationLabel)}</a></p>${mapsLink(c.mapHref)}`,
-      map: `<iframe title="Mapa da sede e da ULOG, base terrestre da Ulysses em Itaipu, Niterói" src="${escapeHtml(c.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`,
+      content: `<p class="atlas-site-footer__label">Sede e ULOG</p><h2>${escapeHtml(CONTACT_CONFIG.sedeName)}</h2><p><a href="${escapeHtml(CONTACT_CONFIG.mapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(CONTACT_CONFIG.locationLabel)}</a></p><p><strong>Base de operações:</strong> <a href="${escapeHtml(CONTACT_CONFIG.footerMapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(CONTACT_CONFIG.footerLocationLabel)}</a></p>${mapsLink(CONTACT_CONFIG.mapHref)}`,
+      map: `<iframe title="Mapa da sede e da ULOG, base terrestre da Ulysses em Itaipu, Niterói" src="${escapeHtml(CONTACT_CONFIG.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`,
     };
   }
   return {
-    content: `<p class="atlas-site-footer__label">Base de operações</p><h2>${escapeHtml(c.baseName)}</h2><p>${escapeHtml(c.baseCity)}.</p><p><strong>Sede e ULOG:</strong> <a href="${escapeHtml(c.mapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.locationLabel)}</a></p>${mapsLink(c.footerMapHref)}`,
-    map: `<iframe title="Mapa da base de operações da Ulysses no Jurujuba Iate Clube, Niterói" src="${escapeHtml(c.footerMapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`,
+    content: `<p class="atlas-site-footer__label">Base de operações</p><h2>${escapeHtml(CONTACT_CONFIG.baseName)}</h2><p>${escapeHtml(CONTACT_CONFIG.baseCity)}.</p><p><strong>Sede e ULOG:</strong> <a href="${escapeHtml(CONTACT_CONFIG.mapHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(CONTACT_CONFIG.locationLabel)}</a></p>${mapsLink(CONTACT_CONFIG.footerMapHref)}`,
+    map: `<iframe title="Mapa da base de operações da Ulysses no Jurujuba Iate Clube, Niterói" src="${escapeHtml(CONTACT_CONFIG.footerMapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`,
   };
 }
 

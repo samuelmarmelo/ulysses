@@ -55,6 +55,7 @@ check(siteFooter.includes("CONTACT_CONFIG.footerMapEmbed") && siteFooter.include
 check(siteFooter.includes("<h2>${escapeHtml(CONTACT_CONFIG.baseName)}</h2>") && siteFooter.includes("Sede e ULOG:") && siteFooter.includes("CONTACT_CONFIG.locationLabel"), "rodapé: título da base de operações (Iate Clube) ou linha da sede (Itaipu) ausente");
 check(segmentPage.includes("oceanic32-turismo.webp") && segmentPage.includes("A ULOG, em Itaipu"), "operação/turismo: capa Oceanic ou texto da ULOG ausente");
 const ulogPageSource = await read("assets/js/components/ulog-page.ts");
+check(siteFooter.includes('focus === "sede"') && siteFooter.includes("CONTACT_CONFIG.mapEmbed") && siteFooter.includes("<strong>Base de operações:</strong>") && ulogPageSource.includes('renderSiteFooter({ focus: "sede" })'), "rodapé: variante da ULOG (sede em Itaipu primeiro, mapa de Itaipu) ausente");
 check(ulogPageSource.includes("${renderPoitasSection()}") && ulogPageSource.includes("ULOG · Logística Terrestre"), "ULOG: seção de poitas ou nome Logística Terrestre ausente");
 check([landing, segmentPage, vesselPage, fleetPage, pageTemplates].every((source) => source.includes("renderSiteFooter")), "rodapé: componente global não integrado a todas as páginas ativas");
 check(atlasStyles.includes(".atlas-site-footer__map") && atlasStyles.includes("@media (max-width:760px){.atlas-site-footer"), "rodapé: estilos responsivos do mapa ausentes");
