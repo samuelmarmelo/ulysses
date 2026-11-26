@@ -19,6 +19,7 @@ import { renderSobrePage } from "./components/sobre-page";
 import { renderUlogPage } from "./components/ulog-page";
 import { initPhotoGallery } from "./components/photo-gallery";
 import { initPhotoMarquees } from "./components/photo-marquee";
+import { initAmbientVideos } from "./components/ambient-video";
 import { renderVesselPage } from "./components/vessel-page";
 import { safeInit } from "./utils/safe-widget";
 import { mountCookieBanner } from "./components/cookie-banner";
@@ -143,6 +144,7 @@ async function boot(): Promise<void> {
     initSectionObserver();
     safeInit("photo-gallery", initPhotoGallery);
     safeInit("photo-marquee", initPhotoMarquees);
+    safeInit("ambient-video", initAmbientVideos);
     return;
   }
 
