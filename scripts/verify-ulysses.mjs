@@ -82,7 +82,7 @@ for (const file of ["dist/index.html", "dist/frota/index.html", "dist/operacao/i
 for (const file of [
   "public/video/ulog-base-itaipu-vista-aerea.mp4",
   "public/img/ulysses/ulog/ulog-base-itaipu-vista-aerea-poster.webp",
-  "public/img/ulysses/atlas/revision/ulog-picape-triton-mangueiras-operacao-maritima.webp",
+  "public/img/ulysses/atlas/revision/ulog-picape-triton-mangueiras-operacao-maritima-v2.webp",
   "public/img/ulysses/ulog/ulog-poitas-concreto-formas-fabricacao-base.webp",
   "public/img/ulysses/ulog/ulog-poita-concreto-lancamento-bote-equipe.webp",
   "public/img/ulysses/ulog/ulog-poita-concreto-lancamento-bote-equipe-800.webp",
