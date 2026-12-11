@@ -284,6 +284,8 @@ Essa separação mantém o template verde quando nenhum cPanel está conectado. 
 
 Cada versão para a Hostinger sai como release no GitHub (tag `vX.Y.Z`), com o zip anexado. Para publicar: baixar o zip do release, abrir o Gerenciador de Arquivos da Hostinger, enviar o zip para `public_html/` e extrair ali (não numa subpasta). Arquivos antigos do site anterior que não existam no zip continuam no servidor: limpar `public_html/` antes, guardando um backup.
 
+O release também traz `ulysses-hostinger-codigo-fonte-v<versão>.zip` (gerado com `git archive`), para o deploy de aplicativo/framework da Hostinger, que recusa o site pronto ("Estrutura de projeto inválida ou framework não compatível") e faz o build sozinho. Nesse fluxo: framework Vite, comando de build `npm run build`, pasta de saída `dist`, Node 20.19 ou mais novo (escolher no painel da Hostinger). O `build` não depende do pnpm (usa `npm run`, que existe em qualquer Node) e termina copiando o `.htaccess` para `dist/` (`scripts/copy-htaccess.mjs`), exceto na Vercel e no GitHub Actions.
+
 O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json` e, como o `cleanUrls` do Vercel, manda `/x.html` e `/x/index.html` (301) para a URL limpa. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` continuam apontando para a origem definida em `scripts/generate-mpa-seo.mjs`: ao publicar num domínio próprio, trocar essa origem antes de gerar o pacote.
 
 ## Personalização Rápida por Cliente
