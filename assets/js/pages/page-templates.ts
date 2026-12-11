@@ -114,7 +114,7 @@ const PRIVACY_CONTENT = String.raw`
 `;
 
 const COOKIES_CONTENT = String.raw`
-<p>Esta Política de Cookies explica o que são cookies, quais utilizamos em nosso site <strong>ulyssesapoiomaritmo.vercel.app</strong>, para que servem e como você pode gerenciá-los. Esta política complementa nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
+<p>Esta Política de Cookies explica o que são cookies, quais utilizamos em nosso site <strong>www.ulyssesapoio.com.br</strong>, para que servem e como você pode gerenciá-los. Esta política complementa nossa <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
 <h2>1. O que são cookies?</h2>
 <p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo (computador, tablet ou celular) quando você visita um site. Eles permitem que o site "lembre" suas ações e preferências por um período de tempo, facilitando sua experiência de navegação.</p>
 <p>Além de cookies, também podemos usar tecnologias similares como <em>pixels</em>, <em>web beacons</em> e <em>localStorage</em>.</p>
@@ -197,7 +197,7 @@ const TERMS_CONTENT = String.raw`
 <p>Contato: <a href="mailto:ulysses@ulyssesapoio.com.br">ulysses@ulyssesapoio.com.br</a> | <a href="https://wa.me/5521980306966">+55 21 98030-6966</a></p>
 
 <h2>2. Objeto</h2>
-<p>Os presentes Termos regulam o acesso e uso do site <strong>ulyssesapoiomaritmo.vercel.app</strong> e dos serviços disponibilizados pela empresa, incluindo, mas não se limitando a: apoio marítimo, logística operacional e experiências náuticas.</p>
+<p>Os presentes Termos regulam o acesso e uso do site <strong>www.ulyssesapoio.com.br</strong> e dos serviços disponibilizados pela empresa, incluindo, mas não se limitando a: apoio marítimo, logística operacional e experiências náuticas.</p>
 
 <h2>3. Acesso ao site</h2>
 <p>O acesso ao site é gratuito. A empresa reserva-se o direito de, a qualquer tempo, sem aviso prévio:</p>

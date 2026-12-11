@@ -2,33 +2,55 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const origin = "https://ulyssesapoiomaritmo.vercel.app";
-// Imagem social gerada por scripts/generate-og-image.py. Versão nova = nome novo
-// (/img/* tem cache imutável de 1 ano; redes cacheiam a URL).
+// Domínio de produção (Vercel). SITE_ORIGIN sobrescreve só para testes locais.
+const origin = (process.env.SITE_ORIGIN || "https://www.ulyssesapoio.com.br").replace(/\/+$/, "");
+// Imagem social geral (home e páginas legais), gerada por scripts/generate-og-image.py.
+// Versão nova = nome novo (/img/* tem cache imutável de 1 ano; redes cacheiam a URL).
 const OG_IMAGE_FILE = "og-image-rev15.jpg";
-const image = `${origin}/img/${OG_IMAGE_FILE}`;
 const imageAlt = "Ulysses Apoio Marítimo: operações marítimas conduzidas com inteligência operacional na Baía de Guanabara";
+// Imagens por página, geradas por scripts/generate-og-pages.py em public/img/og/.
+const OG_PAGE_REV = "rev1";
+const pageImage = (name, alt) => ({ file: `og/${name}-${OG_PAGE_REV}.jpg`, alt });
 const routes = [
   { file: "index.html", path: "/", title: "Ulysses Apoio Marítimo | Operações na Baía de Guanabara", description: "Logística integrada, frota própria e apoio marítimo na Baía de Guanabara. Conheça as soluções e embarcações da Ulysses." },
-  { file: "operacao/index.html", path: "/operacao", title: "Operação Marítima | Ulysses Apoio Marítimo", description: "Operação marítima integrada, frota própria e apoio especializado na Baía de Guanabara." },
-  { file: "turismo/index.html", path: "/turismo", title: "Turismo Náutico | Ulysses Apoio Marítimo", description: "Passeios e experiências no mar com embarcações Ulysses na Baía de Guanabara." },
-  { file: "frota/index.html", path: "/frota", title: "Frota | Ulysses Apoio Marítimo", description: "Conheça a frota de embarcações da Ulysses para operação marítima, apoio e turismo náutico." },
-  { file: "sobre/index.html", path: "/sobre", title: "Sobre | Ulysses Apoio Marítimo", description: "Inovando soluções marítimas integradas há 15 anos na Baía de Guanabara. Conheça a história da Ulysses." },
-  { file: "ulog-apoio-terrestre/index.html", path: "/ulog-apoio-terrestre", title: "ULOG Logística Terrestre | Ulysses", description: "Conheça a ULOG, logística terrestre da Ulysses em Itaipu, Niterói: transporte, armazenamento, apoio em terra e fabricação de poitas." },
+  { file: "operacao/index.html", path: "/operacao", title: "Operação Marítima | Ulysses Apoio Marítimo", description: "Operação marítima integrada na Baía de Guanabara, com frota própria e apoio terrestre da ULOG em Itaipu, Niterói.", image: pageImage("og-operacao", "Embarcação de grande porte em operação na Baía de Guanabara, com a marca Ulysses Apoio Marítimo e o texto Operação marítima integrada") },
+  { file: "turismo/index.html", path: "/turismo", title: "Turismo Náutico | Ulysses Apoio Marítimo", description: "Passeios e experiências exclusivas para grupos a bordo das embarcações Ulysses, na Baía de Guanabara e no litoral carioca.", image: pageImage("og-turismo", "Lancha Oceanic 32 ancorada com banhistas na esteira flutuante, com a marca Ulysses e o texto Experiências no mar") },
+  { file: "frota/index.html", path: "/frota", title: "Frota | Ulysses Apoio Marítimo", description: "Conheça as 9 embarcações da Ulysses Apoio Marítimo: traineiras, lanchas e botes para operação marítima, apoio e turismo náutico.", image: pageImage("og-frota", "Frota Ulysses navegando na Baía de Guanabara, com a marca Ulysses e o texto Frota Ulysses") },
+  { file: "sobre/index.html", path: "/sobre", title: "Sobre | Ulysses Apoio Marítimo", description: "Conheça a história da Ulysses Apoio Marítimo, fundada em 2013 em Itaipu, Niterói, e sua atuação em operações marítimas na Baía de Guanabara.", image: pageImage("og-sobre", "Traineira Ulysses III atracada no cais, com a marca Ulysses e o texto Nossa história") },
+  { file: "ulog-apoio-terrestre/index.html", path: "/ulog-apoio-terrestre", title: "ULOG Logística Terrestre | Ulysses", description: "Conheça a ULOG, logística terrestre da Ulysses em Itaipu, Niterói: transporte, armazenamento, apoio em terra e fabricação de poitas.", image: pageImage("og-ulog", "Vista aérea do pátio e dos galpões da base ULOG em Itaipu, com a marca Ulysses e o texto Logística terrestre") },
   { file: "politica-de-privacidade.html", path: "/politica-de-privacidade", title: "Política de Privacidade | Ulysses Apoio Marítimo", description: "Saiba como a Ulysses Apoio Marítimo trata e protege dados pessoais em conformidade com a LGPD." },
   { file: "politica-de-cookies.html", path: "/politica-de-cookies", title: "Política de Cookies | Ulysses Apoio Marítimo", description: "Entenda como a Ulysses utiliza cookies e tecnologias similares em seu site." },
   { file: "termos-de-uso.html", path: "/termos-de-uso", title: "Termos de Uso | Ulysses Apoio Marítimo", description: "Termos e condições de uso do site e dos serviços da Ulysses Apoio Marítimo." },
   { file: "mapa-do-site.html", path: "/mapa-do-site", title: "Mapa do Site | Ulysses Apoio Marítimo", description: "Todas as páginas do site da Ulysses Apoio Marítimo: operação, turismo, frota, ULOG e documentos legais." },
 ];
-const vessels = [
-  ["bote-caveirao", "Bote Caveirão"], ["dona-laura-viii", "Dona Laura VIII"], ["oceanic-32", "Oceanic 32"], ["rinter-ii", "Rinter II"], ["caveirao-iii", "Caveirão III"], ["caveirao-ii", "Caveirão II"], ["ulysses-iii", "Ulysses III"], ["ulysses-iv", "Ulysses IV"], ["ulysses-v", "Ulysses V"],
-];
-for (const [slug, name] of vessels) routes.push({ file: `frota/${slug}/index.html`, path: `/frota/${slug}`, title: `${name} | Frota Ulysses`, description: `Conheça a embarcação ${name} e suas aplicações na frota da Ulysses Apoio Marítimo.` });
+// Embarcações: nome e aplicação vêm de assets/js/data/fleet.ts (fonte única).
+const fleetSource = fs.readFileSync(path.join(root, "assets/js/data/fleet.ts"), "utf8");
+const vessels = [...fleetSource.matchAll(/slug: "([^"]+)", name: "([^"]+)",[^\n]*?application: "([^"]+)"/g)].map(([, slug, name, application]) => ({ slug, name, application }));
+if (vessels.length !== 9) throw new Error(`fleet.ts: esperava 9 embarcações, encontrou ${vessels.length}`);
+for (const { slug, name, application } of vessels) {
+  routes.push({
+    file: `frota/${slug}/index.html`,
+    path: `/frota/${slug}`,
+    title: `${name} | Frota Ulysses Apoio Marítimo`,
+    description: `${name}: ${application.charAt(0).toLowerCase()}${application.slice(1)} Frota da Ulysses Apoio Marítimo na Baía de Guanabara.`,
+    image: pageImage(`og-frota-${slug}`, `${name}, embarcação da frota Ulysses, com a marca Ulysses Apoio Marítimo`),
+  });
+}
 
-const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const escapeText = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+const image = `${origin}/img/${OG_IMAGE_FILE}`;
 const metadata = (entry) => {
   const url = `${origin}${entry.path === "/" ? "/" : entry.path}`;
+  const ogImage = entry.image ? `${origin}/img/${entry.image.file}` : image;
+  const ogAlt = entry.image ? entry.image.alt : imageAlt;
+  if (entry.image && !fs.existsSync(path.join(root, "public/img", entry.image.file))) throw new Error(`Imagem OG ausente: public/img/${entry.image.file} (rode python scripts/generate-og-pages.py)`);
   const lines = [
+    `    <title>${escapeText(entry.title)}</title>`,
+    `    <meta name="description" content="${escape(entry.description)}" />`,
+    `    <link rel="icon" href="/favicon.ico" sizes="any" />`,
+    `    <link rel="icon" type="image/png" href="/favicon.png" />`,
+    `    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
     `    <meta name="robots" content="index, follow, max-image-preview:large" />`,
     `    <link rel="canonical" href="${url}" />`,
     `    <meta property="og:type" content="website" />`,
@@ -37,18 +59,17 @@ const metadata = (entry) => {
     `    <meta property="og:title" content="${escape(entry.title)}" />`,
     `    <meta property="og:description" content="${escape(entry.description)}" />`,
     `    <meta property="og:url" content="${url}" />`,
-    `    <meta property="og:image" content="${image}" />`,
-    `    <meta property="og:image:secure_url" content="${image}" />`,
+    `    <meta property="og:image" content="${ogImage}" />`,
+    `    <meta property="og:image:secure_url" content="${ogImage}" />`,
     `    <meta property="og:image:type" content="image/jpeg" />`,
     `    <meta property="og:image:width" content="1200" />`,
     `    <meta property="og:image:height" content="630" />`,
-    `    <meta property="og:image:alt" content="${escape(imageAlt)}" />`,
+    `    <meta property="og:image:alt" content="${escape(ogAlt)}" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${escape(entry.title)}" />`,
     `    <meta name="twitter:description" content="${escape(entry.description)}" />`,
-    `    <meta name="twitter:url" content="${url}" />`,
-    `    <meta name="twitter:image" content="${image}" />`,
-    `    <meta name="twitter:image:alt" content="${escape(imageAlt)}" />`,
+    `    <meta name="twitter:image" content="${ogImage}" />`,
+    `    <meta name="twitter:image:alt" content="${escape(ogAlt)}" />`,
   ];
   return lines.join("\n");
 };
@@ -95,6 +116,8 @@ const jsonLd = () => {
   return `    <script type="application/ld+json">${JSON.stringify(payload)}</script>`;
 };
 const stripSeo = (html) => html
+  .replace(/\s*<title>[\s\S]*?<\/title>/gim, "")
+  .replace(/\s*<meta name="description"[^>]*>/gim, "")
   .replace(/\s*<link rel="canonical"[^>]*>/gim, "")
   .replace(/\s*<link rel="(?:icon|apple-touch-icon|shortcut icon|mask-icon)"[^>]*>/gim, "")
   .replace(/\s*<meta (?:property="og:[^"]+"|name="twitter:[^"]+"|name="robots")[^>]*>/gim, "")

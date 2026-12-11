@@ -13,7 +13,7 @@ const [index, landing, segmentPage, vesselPage, fleetSource, tourismData, operat
 ]);
 
 check(index.includes("Ulysses Apoio Marítimo"), "index: marca Ulysses ausente");
-check(index.includes("https://ulyssesapoiomaritmo.vercel.app/"), "index: URL canônica ausente");
+check(index.includes("<link rel=\"canonical\" href=\"https://www.ulyssesapoio.com.br/\""), "index: URL canônica (www.ulyssesapoio.com.br) ausente");
 check(index.includes('property="og:image"'), "index: og:image explícita ausente");
 check(!index.includes("fonts.googleapis.com"), "index: dependência Google Fonts ainda presente");
 check(designSystem.includes("montserrat-regular.woff2"), "fontes: Montserrat Regular autohospedada ausente");

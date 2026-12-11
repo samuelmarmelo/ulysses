@@ -13,7 +13,7 @@ const replacements = [
   ["Nome da Empresa", "Ulysses Apoio Marítimo"],
   ["contato@seusite.com.br", "ulysses@ulyssesapoio.com.br"],
   ["privacidade@seusite.com.br", "ulysses@ulyssesapoio.com.br"],
-  ["seusite.com.br", "https://ulyssesapoiomaritmo.vercel.app"],
+  ["seusite.com.br", "https://www.ulyssesapoio.com.br"],
   ["5521911111111", "5521980306966"],
   ["+55 21 91111-1111", "+55 21 98030-6966"],
   ["Rua Lorem Ipsum, 123, Cidade – UF, CEP 00000-000", "Rua Deputado Jorge Cury, Lote 18, Quadra 36 – Itaipu, Niterói – RJ, CEP 24320-330"],
