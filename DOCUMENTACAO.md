@@ -284,7 +284,7 @@ Essa separação mantém o template verde quando nenhum cPanel está conectado. 
 
 Cada versão para a Hostinger sai como release no GitHub (tag `vX.Y.Z`), com o zip anexado. Para publicar: baixar o zip do release, abrir o Gerenciador de Arquivos da Hostinger, enviar o zip para `public_html/` e extrair ali (não numa subpasta). Arquivos antigos do site anterior que não existam no zip continuam no servidor: limpar `public_html/` antes, guardando um backup.
 
-O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json`. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` continuam apontando para a origem definida em `scripts/generate-mpa-seo.mjs`: ao publicar num domínio próprio, trocar essa origem antes de gerar o pacote.
+O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json` e, como o `cleanUrls` do Vercel, manda `/x.html` e `/x/index.html` (301) para a URL limpa. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` continuam apontando para a origem definida em `scripts/generate-mpa-seo.mjs`: ao publicar num domínio próprio, trocar essa origem antes de gerar o pacote.
 
 ## Personalização Rápida por Cliente
 

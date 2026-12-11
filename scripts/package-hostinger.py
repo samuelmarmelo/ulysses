@@ -16,6 +16,7 @@ e quebra a extração, por isso o pacote é gerado aqui.
 """
 import hashlib
 import json
+import os
 import sys
 import zipfile
 from pathlib import Path
@@ -38,20 +39,33 @@ def main() -> int:
     version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"ulysses-hostinger-v{version}.zip"
+    tmp = out.with_name(out.name + ".tmp")
 
-    files = sorted(p for p in DIST.rglob("*") if p.is_file())
-    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    # O .htaccess da raiz substitui qualquer .htaccess que venha em dist/.
+    files = sorted(p for p in DIST.rglob("*") if p.is_file() and p != DIST / ".htaccess")
+    with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for path in files:
             zf.write(path, path.relative_to(DIST).as_posix())
         zf.write(HTACCESS, ".htaccess")
 
-    with zipfile.ZipFile(out) as zf:
-        names = set(zf.namelist())
+    with zipfile.ZipFile(tmp) as zf:
+        all_names = zf.namelist()
+        names = set(all_names)
         bad = [n for n in names if "\\" in n or n.startswith("/") or ".." in n.split("/")]
         missing = [n for n in REQUIRED if n not in names]
-        if bad or missing or zf.testzip() is not None:
-            print(f"ERRO: pacote inválido. Caminhos ruins: {bad[:5]} Faltando: {missing}")
-            return 1
+        dupes = len(all_names) - len(names)
+        ok = not (bad or missing or dupes) and zf.testzip() is None
+    if not ok:
+        print(f"ERRO: pacote inválido. Caminhos ruins: {bad[:5]} Faltando: {missing} Duplicados: {dupes}")
+        tmp.unlink()
+        return 1
+
+    try:
+        os.replace(tmp, out)
+    except PermissionError:
+        print(f"ERRO: {out.name} está aberto em outro programa. Feche e rode de novo.")
+        tmp.unlink()
+        return 1
 
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     size_mb = out.stat().st_size / 1_048_576
