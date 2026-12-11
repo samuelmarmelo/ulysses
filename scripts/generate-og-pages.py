@@ -14,7 +14,10 @@ Ao trocar a revisão, atualizar OG_PAGE_REV em scripts/generate-mpa-seo.mjs.
 Requer Pillow e as fontes do projeto (node_modules + public/fonts).
 """
 import importlib.util
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # não deixa scripts/__pycache__ ao importar a arte geral
 
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 
