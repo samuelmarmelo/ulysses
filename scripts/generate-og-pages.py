@@ -10,10 +10,11 @@ páginas legais continuam com a arte geral (scripts/generate-og-image.py).
 
 Os nomes dos arquivos levam a revisão (-rev1). Versão nova = nome novo, porque
 /img/* tem cache imutável de 1 ano no vercel.json e as redes cacheiam a URL.
-Ao trocar a revisão, atualizar OG_PAGE_REV em scripts/generate-mpa-seo.mjs.
+A revisão vem de OG_PAGE_REV em scripts/generate-mpa-seo.mjs.
 Requer Pillow e as fontes do projeto (node_modules + public/fonts).
 """
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,10 @@ sys.dont_write_bytecode = True  # não deixa scripts/__pycache__ ao importar a a
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-REV = "rev1"
+# Revisão lida de OG_PAGE_REV em generate-mpa-seo.mjs (fonte única). Mudou a arte,
+# suba a revisão lá (rev1 -> rev2): nome novo fura o cache imutável de /img/*.
+_seo = (ROOT / "scripts/generate-mpa-seo.mjs").read_text(encoding="utf8")
+REV = re.search(r'const OG_PAGE_REV = "([^"]+)"', _seo).group(1)
 W, H = 1200, 630
 OUT_DIR = ROOT / "public/img/og"
 
