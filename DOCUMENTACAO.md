@@ -278,6 +278,14 @@ O workflow `.github/workflows/deployCpanel.yml` sempre executa checkout, instala
 
 Essa separação mantém o template verde quando nenhum cPanel está conectado. Falha de conexão não publica arquivos e não transforma um build válido em erro de infraestrutura; o resumo final indica se o deploy foi executado ou pulado. Para ativar a publicação, cadastre as três secrets FTP no repositório e, opcionalmente, `SITE_URL` para o health check.
 
+## Pacote zip para Hostinger (upload manual)
+
+`pnpm run package:hostinger` roda o build e gera `release/ulysses-hostinger-v<versão>.zip` (pasta ignorada pelo Git). O zip traz o conteúdo de `dist/` na raiz e o `.htaccess` da raiz do repositório, que o Vite não copia para `dist/`. O script confere que os caminhos usam `/`, que `index.html`, `.htaccess`, `robots.txt` e `sitemap.xml` estão presentes e imprime o SHA-256.
+
+Cada versão para a Hostinger sai como release no GitHub (tag `vX.Y.Z`), com o zip anexado. Para publicar: baixar o zip do release, abrir o Gerenciador de Arquivos da Hostinger, enviar o zip para `public_html/` e extrair ali (não numa subpasta). Arquivos antigos do site anterior que não existam no zip continuam no servidor: limpar `public_html/` antes, guardando um backup.
+
+O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json`. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` continuam apontando para a origem definida em `scripts/generate-mpa-seo.mjs`: ao publicar num domínio próprio, trocar essa origem antes de gerar o pacote.
+
 ## Personalização Rápida por Cliente
 
 ### Substituições obrigatórias nos shells e templates:
