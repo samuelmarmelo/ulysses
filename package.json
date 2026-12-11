@@ -1,6 +1,6 @@
 {
   "name": "ulysses-apoio-maritimo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.15.9",
@@ -12,7 +12,7 @@
     "prepare:assets": "node scripts/prepare-asset-compatibility.mjs",
     "prepare:seo": "node scripts/generate-mpa-seo.mjs",
     "og": "python scripts/generate-og-image.py",
-    "build": "node scripts/generate-mpa-seo.mjs && node scripts/prepare-asset-compatibility.mjs && vite build --config vite.config.ts",
+    "build": "node scripts/generate-mpa-seo.mjs && node scripts/prepare-asset-compatibility.mjs && vite build --config vite.config.ts && node scripts/copy-htaccess.mjs",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "package:hostinger": "pnpm run build && python -I scripts/package-hostinger.py",
     "typecheck": "tsc -p tsconfig.json --noEmit",
