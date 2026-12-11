@@ -286,7 +286,7 @@ Cada versão para a Hostinger sai como release no GitHub (tag `vX.Y.Z`), com o z
 
 O release também traz `ulysses-hostinger-codigo-fonte-v<versão>.zip` (gerado com `git archive`), para o deploy de aplicativo/framework da Hostinger, que recusa o site pronto ("Estrutura de projeto inválida ou framework não compatível") e faz o build sozinho. Nesse fluxo: framework Vite, comando de build `npm run build`, pasta de saída `dist`, Node 20.19 ou mais novo (escolher no painel da Hostinger). O `build` não depende do pnpm (usa `npm run`, que existe em qualquer Node) e termina copiando o `.htaccess` para `dist/` (`scripts/copy-htaccess.mjs`), exceto na Vercel e no GitHub Actions.
 
-O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json` e, como o `cleanUrls` do Vercel, manda `/x.html` e `/x/index.html` (301) para a URL limpa. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` continuam apontando para a origem definida em `scripts/generate-mpa-seo.mjs`: ao publicar num domínio próprio, trocar essa origem antes de gerar o pacote.
+O `.htaccess` repete o redirect 301 de `/frota/sd-ceara` para `/frota/caveirao-iii` do `vercel.json` e, como o `cleanUrls` do Vercel, manda `/x.html` e `/x/index.html` (301) para a URL limpa. Pastas como `/frota` recebem a barra final (`/frota/`) pelo próprio Apache/LiteSpeed. As URLs canônicas e o `sitemap.xml` apontam para a origem definida em `scripts/generate-mpa-seo.mjs` (`https://www.ulyssesapoio.com.br` desde 2026-12-11). Em 2026-12-11 ficou decidido que o site segue na Vercel e não usa releases: o pacote da Hostinger fica no repositório só como referência.
 
 ## Personalização Rápida por Cliente
 
@@ -311,7 +311,11 @@ Atualizar o bloco `<script type="application/ld+json">` no shell `index.html` co
 
 O template publica metadata social completa em todos os shells, inclusive nas páginas de governança: `og:title`, `og:description`, `og:url`, `og:type`, `og:site_name`, `og:locale`, `og:image`, dimensões e texto alternativo, além de `twitter:card`, `twitter:title`, `twitter:description`, `twitter:url`, `twitter:image` e `twitter:image:alt`. Isso permite que WhatsApp, LinkedIn, Facebook e X gerem previews consistentes sem depender de JavaScript ou de scripts de terceiros.
 
-**Imagem social atual: `public/img/og-image-rev15.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v7.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
+**Domínio:** as URLs canônicas, `og:url`, `og:image`, o JSON-LD, o `sitemap.xml` e o `robots.txt` usam `https://www.ulyssesapoio.com.br` (produção na Vercel; o domínio sem `www` redireciona para ele). A origem fica em `scripts/generate-mpa-seo.mjs`; `SITE_ORIGIN=... node scripts/generate-mpa-seo.mjs` troca só para testes locais. O gerador também escreve o `<title>`, a `meta description` e os favicons (`/favicon.ico`, `/favicon.png`, `/apple-touch-icon.png`) de cada shell, para título da aba e título social nunca divergirem.
+
+**Imagens por página (`public/img/og/`):** Operação, Turismo, Frota, Sobre, ULOG e cada uma das 9 embarcações têm imagem própria (1200×630, JPEG, até 160 KB), com a foto da página, o logo Ulysses e o nome da página. Geradas por `scripts/generate-og-pages.py` (`pnpm run og:pages`); a revisão fica no nome (`-rev1`) e em `OG_PAGE_REV` do gerador de SEO. As embarcações usam o nome e a aplicação de `assets/js/data/fleet.ts`. Home e páginas legais continuam com a arte geral abaixo.
+
+**Imagem social geral: `public/img/og-image-rev15.jpg`** (1200×630, JPEG progressivo), gerada por `scripts/generate-og-image.py` (`pnpm run og`) a partir de `hero-fleet-v7.webp`, do logo e das fontes Archivo e Montserrat, com o texto do slide 1 do APT rev11.
 
 **Regra:** mudou a identidade visual, regenera a OG. Toda versão nova ganha nome novo, porque `/img/*` tem cache imutável de 1 ano no `vercel.json` e as redes cacheiam a URL. Para trocar:
 1. Ajustar `OUTPUT_NAME` no script.
@@ -325,6 +329,12 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 ---
 
 ## Histórico de Alterações
+
+### 2026-12-11 · SEO no domínio definitivo e imagens de compartilhamento por página
+- feat(seo): canonical, Open Graph, Twitter, JSON-LD, sitemap e robots passam de `ulyssesapoiomaritmo.vercel.app` para `https://www.ulyssesapoio.com.br`, o domínio que já serve o site na Vercel. Os documentos legais citam o domínio novo.
+- feat(seo): `generate-mpa-seo.mjs` escreve também `<title>`, `meta description` e favicons em cada shell (antes os favicons eram removidos e não voltavam). Descrições revistas sem números não confirmados: a Sobre cita a fundação em 2013 em vez de "15 anos"; a Frota cita as 9 embarcações do `fleet.ts`.
+- feat(og): 14 imagens de compartilhamento por página em `public/img/og/` (`scripts/generate-og-pages.py`, `pnpm run og:pages`). Sai a tag não padrão `twitter:url`.
+- `verify-seo.mjs` exige um `<title>` e uma `description` por shell, favicons, canonical no domínio novo, nenhuma URL `vercel.app` e o arquivo da `og:image` em `public/`. `verify-ulysses.mjs` confere o canonical novo da home.
 
 ### 2026-11-26 · Vídeo da base da ULOG mais leve
 - content(ulog): o cliente achou o vídeo ainda pesado. Entra um clipe curto em vai-e-volta (5 s do giro do drone sobre a base, para frente e de trás para frente, loop sem salto): `public/video/ulog-base-itaipu-vista-aerea-curto.mp4`, H.264 432×540 (4:5), 10 s, 370 KB (antes 2,1 MB). Pôster `ulog/ulog-base-itaipu-vista-aerea-curto-poster.webp`.
@@ -383,7 +393,7 @@ As URLs canônicas e o `sitemap.xml` usam caminhos limpos sem `.html`. O `vercel
 - chore(deploy): o site também é publicado pela Cloudflare Pages, ligada ao repositório (branch de produção `main`). Configuração: comando `pnpm run build`, saída `dist`, Node 24 (`.node-version`).
 - `public/_headers` repete os cabeçalhos de segurança e de cache do `vercel.json`; `public/_redirects` repete o 301 de `/frota/sd-ceara` para `/frota/caveirao-iii`. **Regra:** mudou cabeçalho ou redirecionamento no `vercel.json`, muda também nesses dois arquivos.
 - A Pages serve `/politica-de-privacidade` a partir do `.html` e `/frota/` a partir do `index.html` da pasta, sem precisar dos rewrites do `vercel.json`.
-- Canonical, Open Graph e sitemap continuam apontando para `ulyssesapoiomaritmo.vercel.app` até o cliente definir o domínio definitivo.
+- Canonical, Open Graph e sitemap continuam apontando para `ulyssesapoiomaritmo.vercel.app` até o cliente definir o domínio definitivo. (Atualizado em 2026-12-11: domínio definitivo `www.ulyssesapoio.com.br`.)
 
 ### 2026-10-26 — CEP da sede confirmado
 - fix(endereco): CEP da sede em Itaipu (Rua Deputado Jorge Cury, Lote 18, Quadra 36) passa a 24320-330, confirmado pelo cliente. Atualizado em `CONTACT_CONFIG`, documentos legais, JSON-LD dos 19 shells e `replace-legacy-placeholders.mjs`; `verify-seo.mjs` exige o CEP novo e bloqueia o antigo 24346-098.
