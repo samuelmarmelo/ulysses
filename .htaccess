@@ -66,6 +66,9 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), 
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Paridade com o redirect 301 do vercel.json (SD Ceará virou Caveirão III).
+  RewriteRule ^frota/sd-ceara/?$ /frota/caveirao-iii [L,R=301]
+
   # Mantém as URLs canônicas sem .html no Apache, alinhadas ao Vercel.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
